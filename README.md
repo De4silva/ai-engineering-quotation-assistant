@@ -4,7 +4,7 @@ Educational final project for a fictional engineering consultancy. The real-worl
 
 ## Status
 
-Approved specification recorded. Implementation, automated tests, cloud runtime verification, and deployment are not yet complete. This repository is not a working application yet.
+Foundation code added: FastAPI pricing preview, Decimal calculation, financial/API tests, Docker, and Codespaces configuration. AI, persistence, approvals, and document export remain pending. Consult GitHub Actions for executed test evidence; interactive cloud runtime and deployment are not yet verified.
 
 ## Problem and scope
 
@@ -148,4 +148,4 @@ Deliverable checklist:
 
 ## Setup instructions
 
-Pending verified runtime setup. No commands are presented as working until executed successfully in the selected cloud environment. Next prerequisites: repository connector access, cloud runtime availability, and later provider credentials entered through appropriate secret stores.
+Repository write access is verified. See [Documentation.md](Documentation.md) for cloud setup commands and [architecture](docs/architecture.md). The .devcontainer configuration prepares Codespaces; do not start billable resources without checking quota and budget. GitHub Actions is configured to execute tests and a container smoke test. Runtime verification results must be checked before claiming completion.

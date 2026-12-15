@@ -1,0 +1,1 @@
+"""Educational engineering quotation assistant."""

@@ -1,0 +1,11 @@
+services:
+  web:
+    build: .
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      PORT: "8080"
+    init: true
+    restart: "no"
+# Foundation only. The database, auth, RAG, and external integration will be
+# added as they are implemented. Run this inside a cloud development runtime.
