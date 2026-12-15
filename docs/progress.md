@@ -49,3 +49,12 @@ exist, but their presence is not completion of the whole assignment.
 A dedicated Supabase project and assigned demonstration users, Gemini API credentials,
 Google Drive OAuth configuration, and a hosting budget are not yet provided.
 No managed project or paid subscription has been provisioned.
+
+## Managed setup update
+
+- Supabase project Healthy, schema and synthetic master data initialized; 15 services and five customers verified.
+- Both demo users created by the student; engineering and administration roles assigned and verified in app_metadata.
+- Non-secret project connection defaults added to Codespaces configuration.
+- Raw database password support added without URI concatenation.
+- Next prerequisite: two Codespaces secrets (PGPASSWORD and SUPABASE_PUBLISHABLE_KEY).
+- Actual managed application sign-in/database connectivity remains unverified until the cloud runtime receives these secrets.
