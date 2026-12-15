@@ -1,60 +1,44 @@
 # Project progress
 
-Reports distinguish implementation, tests, and real provider verification. This is not a predicted grade.
+This tracker distinguishes implementation, executed checks, and provider acceptance. It is not a predicted grade.
 
-## Implemented
+## Verified foundation
 
-- Versioned synthetic catalog (15 services, five customers), customer/service-group discounts.
-- Decimal calculations and explicit missing-discount decisions.
-- Immutable quotation content revisions, review/return/approve rules and audit records.
-- PostgreSQL transactional aggregate persistence, schema version 1, restart-safe reads.
-- Fixed lock order, atomic discount/profile/audit writes, stale-edit rejection.
-- Supabase asymmetric JWT verification with issuer/audience/expiry checks.
-- Roles read from signed app_metadata.quotation_role, never user_metadata or request bodies.
-- Authenticated workflow API and English browser workspace for engineering/administration.
-- Browser access token kept in memory; passwords not persisted by application code.
-- Docker Compose includes PostgreSQL with a named volume and no public database port.
-- GitHub Actions tests against disposable PostgreSQL, including concurrent edits and API review workflow.
+- Synthetic catalog: 15 services, five customers, customer/service-group discounts.
+- Decimal pricing, explicit missing-discount decisions, immutable content revisions and approval workflow.
+- Transactional PostgreSQL persistence and audited discount changes.
+- Real managed Supabase database connection from GitHub Codespaces.
+- Real Supabase sign-in as engineering and administration; signed roles enforced by backend.
+- Managed browser acceptance: engineer creates request, administration overrides discount with reason, submits, engineer approves, administration reads approved revision and audit.
+- Cloud CI: 50 tests plus Compose configuration, Docker build and container health smoke in prior passing runs. Consult the current PR workflow before merging new changes.
+- Source, README, Documentation.md, architecture and Compose are in GitHub. Presence does not mean final acceptance.
 
-## Verification
+See [managed workflow acceptance](verification-managed-workflow.md), [runtime recovery](verification-cloud-runtime.md) and earlier commit-specific verification documents.
 
-Cloud CI passed all 47 tests against disposable PostgreSQL, plus Compose validation, Docker build and container health check. Tested commit: cedfea26ce25328d0858bfa40e9bd330670a85a3. [Run](https://github.com/De4silva/ai-engineering-quotation-assistant/actions/runs/49510132789). See verification documents
-for commit-specific evidence. Browser interaction and a real Supabase login are not verified
-until the external project is configured. A mock JWT test is not provider integration proof.
+## Current branch changes
 
-## Requirements still incomplete
+PR #2 removes an optional nested Docker feature that prevented Codespaces startup, documents cloud acceptance, and updates the refresh control to reread selected quotation details. The refresh UX correction awaits live acceptance after loading the new script. The Codespace is a private development preview, not production hosting.
 
-| Course item | Remaining |
-| --- | --- |
-| RAG, 20% | Knowledge documents, chunking, embeddings, pgvector persistence, retrieval/citations, insufficient-info handling, evaluation |
-| LangChain agent/tools, 20% | Real agent, >=3 tools, external tool integration, agent execution evidence |
-| Structured output | Pydantic API schemas exist; agent-generated structured output pending |
-| External integration, 20% | Google Drive authentication/upload/link and real end-to-end test |
-| FastAPI/architecture/Docker, 20% | Real managed configuration, browser verification, deployment, full-stack smoke test |
-| Size/unnecessary code, 10% | Keep single-company scope, avoid unrelated workflows |
-| Presentation/documentation, 10% | Final setup, results, decisions and demo walkthrough |
+## Requirement and grading tracker
 
-All deliverables remain in GitHub. README, Documentation.md, architecture, Compose and source
-exist, but their presence is not completion of the whole assignment.
+| Item | Weight | Remaining |
+| --- | --- | --- |
+| RAG | 20% | Knowledge corpus, chunking, embeddings, pgvector, retrieval/citations, insufficient-info behavior, evaluation |
+| LangChain agent/tools | 20% | Actual agent, >=3 tools including external API/MCP, execution evidence |
+| Structured output | Mandatory | API Pydantic schemas exist; validated agent output pending |
+| External integration | 20% | Google Drive authentication, upload/link, retry behavior and real end-to-end test |
+| FastAPI/architecture/Docker | 20% | Full-stack Compose acceptance, production cloud deployment and remaining security/browser cases |
+| Scope/code size | 10% | Maintain single-company educational scope and review unnecessary code |
+| Presentation/docs | 10% | Final reproducible setup, measured results, challenges/decisions, walkthrough and submission review |
 
 ## Next
 
-1. Verify persistence/auth code in cloud CI.
-2. Prepare AI/RAG, PDF and external export components.
-3. Configure external providers when user access is required.
-4. Validate real login, AI calls, Drive upload, Hebrew PDF and final cloud deployment.
+1. Merge the reviewed cloud-runtime/refresh correction when authorized and verify the updated refresh interaction.
+2. Build the synthetic knowledge corpus, RAG pipeline and LangChain structured-output agent.
+3. Obtain Gemini credentials when real model calls are ready; never paste credentials in chat.
+4. Implement and visually verify Hebrew PDFs, configure Drive integration, test deployment after budget/access approval.
+5. Execute evaluation and finish all required deliverables. Instructor approval for the non-furniture scenario remains a separate prerequisite.
 
-## User actions not yet completed
+## User prerequisites
 
-A dedicated Supabase project and assigned demonstration users, Gemini API credentials,
-Google Drive OAuth configuration, and a hosting budget are not yet provided.
-No managed project or paid subscription has been provisioned.
-
-## Managed setup update
-
-- Supabase project Healthy, schema and synthetic master data initialized; 15 services and five customers verified.
-- Both demo users created by the student; engineering and administration roles assigned and verified in app_metadata.
-- Non-secret project connection defaults added to Codespaces configuration.
-- Raw database password support added without URI concatenation.
-- Next prerequisite: two Codespaces secrets (PGPASSWORD and SUPABASE_PUBLISHABLE_KEY).
-- Actual managed application sign-in/database connectivity remains unverified until the cloud runtime receives these secrets.
+Supabase project, demo users and the two Codespaces secrets are configured and verified. PR #2 merge approval remains pending. Gemini credentials, Google Drive authorization and hosting access/budget are still needed at their integration milestones. No paid resource is authorized by this tracker.
