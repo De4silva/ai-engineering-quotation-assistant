@@ -25,18 +25,13 @@ class PreviewInput(BaseModel):
 
 @app.get("/health")
 def health() -> dict[str, str]:
-    return {"status": "ok", "stage": "catalog-and-domain", "mode": "synthetic-demo"}
+    return {"status": "ok", "stage": "persistent-workflow", "mode": "synthetic-demo"}
 
 
 @app.get("/", response_class=HTMLResponse)
 def index() -> str:
-    return """<!doctype html><html lang="en"><meta charset="utf-8">
-<title>AI Engineering Quotation Assistant</title>
-<h1>AI Engineering Quotation Assistant</h1>
-<p>Educational prototype. Synthetic data only.</p>
-<p>Catalog-based pricing preview is available. Approval rules are domain-tested but
-not exposed over HTTP yet. Authentication, persistence, AI, and PDF export remain pending.</p>
-<p><a href="/docs">Open API documentation</a></p></html>"""
+    from importlib.resources import files
+    return files("app").joinpath("static/index.html").read_text(encoding="utf-8")
 
 
 @app.post("/api/pricing/preview")
@@ -133,3 +128,10 @@ def catalog_preview(request: CatalogPreviewInput) -> CatalogPreviewOutput:
         return output
     except PricingError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+# Workflow routes require verified identity and a configured database.
+from importlib.resources import files as package_files
+from fastapi.staticfiles import StaticFiles
+from app.quotation_api import router as quotation_router
+app.mount("/static", StaticFiles(directory=str(package_files("app").joinpath("static"))), name="static")
+app.include_router(quotation_router)

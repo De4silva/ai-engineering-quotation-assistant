@@ -1,4 +1,4 @@
-name: Foundation checks
+name: Cloud application checks
 on:
   push:
   pull_request:
@@ -8,6 +8,23 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16-bookworm
+        env:
+          POSTGRES_USER: quotation_test
+          POSTGRES_PASSWORD: disposable-ci-only
+          POSTGRES_DB: quotation_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U quotation_test -d quotation_test"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 20
+    env:
+      TEST_DATABASE_URL: postgresql://quotation_test:disposable-ci-only@127.0.0.1:5432/quotation_test
+      DEMO_DB_PASSWORD: disposable-compose-config-only
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

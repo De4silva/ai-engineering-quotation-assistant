@@ -1,53 +1,51 @@
-# Progress and next actions
+# Project progress
 
-This file is maintained at each implementation milestone. Status means implemented evidence, not predicted grading points. See verification.md for executed checks.
+Reports distinguish implementation, tests, and real provider verification. This is not a predicted grade.
 
-## Completed before this milestone
+## Implemented
 
-- Approved educational scope and fictional-company constraints recorded.
-- Private GitHub repository and connector write access verified.
-- FastAPI foundation, deterministic pricing, Docker/Compose, Codespaces configuration.
-- Foundation CI: 11 tests passed, container build and HTTP health smoke test passed.
+- Versioned synthetic catalog (15 services, five customers), customer/service-group discounts.
+- Decimal calculations and explicit missing-discount decisions.
+- Immutable quotation content revisions, review/return/approve rules and audit records.
+- PostgreSQL transactional aggregate persistence, schema version 1, restart-safe reads.
+- Fixed lock order, atomic discount/profile/audit writes, stale-edit rejection.
+- Supabase asymmetric JWT verification with issuer/audience/expiry checks.
+- Roles read from signed app_metadata.quotation_role, never user_metadata or request bodies.
+- Authenticated workflow API and English browser workspace for engineering/administration.
+- Browser access token kept in memory; passwords not persisted by application code.
+- Docker Compose includes PostgreSQL with a named volume and no public database port.
+- GitHub Actions tests against disposable PostgreSQL, including concurrent edits and API review workflow.
 
-## Completed and cloud-verified in this milestone
+## Verification
 
-- Fifteen synthetic catalog services in a packaged CSV; five synthetic customers.
-- Customer/service-group discount lookup, including an intentionally missing discount.
-- Catalog-backed pricing preview with a Pydantic response and explicit missing information.
-- Immutable pricing/customer snapshots and role-checked approval domain operations.
-- Required discount reasons, explicit optional profile saving, and audit events.
-- Revision checks, review/return/approve logic, export eligibility guard.
-- Financial, catalog/API, and domain workflow tests.
+New persistence/auth/UI code requires its own successful CI run. See verification documents
+for commit-specific evidence. Browser interaction and a real Supabase login are not verified
+until the external project is configured. A mock JWT test is not provider integration proof.
 
-Cloud verification: [35 passing tests, Compose validation, Docker build and health smoke test](https://github.com/De4silva/ai-engineering-quotation-assistant/actions/runs/49508112355), commit 448af6170c33e58257ab91abacddecbb5358c5bf.
+## Requirements still incomplete
 
-## Important implementation boundary
+| Course item | Remaining |
+| --- | --- |
+| RAG, 20% | Knowledge documents, chunking, embeddings, pgvector persistence, retrieval/citations, insufficient-info handling, evaluation |
+| LangChain agent/tools, 20% | Real agent, >=3 tools, external tool integration, agent execution evidence |
+| Structured output | Pydantic API schemas exist; agent-generated structured output pending |
+| External integration, 20% | Google Drive authentication/upload/link and real end-to-end test |
+| FastAPI/architecture/Docker, 20% | Real managed configuration, browser verification, deployment, full-stack smoke test |
+| Size/unnecessary code, 10% | Keep single-company scope, avoid unrelated workflows |
+| Presentation/documentation, 10% | Final setup, results, decisions and demo walkthrough |
 
-Workflow state and audit events are currently in-memory test/demo objects.
-No quotation creation/approval HTTP endpoints are exposed before real authentication
-and persistent transactions are implemented. A domain Actor is not authentication.
-No AI structured-output requirement is claimed complete by the preview schema.
+All deliverables remain in GitHub. README, Documentation.md, architecture, Compose and source
+exist, but their presence is not completion of the whole assignment.
 
-## Course requirement tracker
+## Next
 
-| Requirement / grading area | Current evidence | Remaining |
-| --- | --- | --- |
-| RAG (20%) | Design recorded | Source docs, chunking, embeddings, storage, retrieval, citations, insufficient-evidence behavior, evaluation |
-| LangChain agent/tools (20%) | Tool responsibilities designed; calculation domain exists | Real LangChain agent, >=3 registered tools, agent execution tests |
-| Pydantic output | Typed catalog preview | Validated agent structured output |
-| External integration (20%) | Drive export designed | OAuth setup, real API upload, UI link, end-to-end and retry tests |
-| FastAPI/architecture/Docker (20%) | API previews, diagram, Docker and foundation cloud CI | Persistent PostgreSQL, authentication, workflow endpoints/UI, full Compose and deployment |
-| Size/unnecessary code (10%) | One application; domain separated from delivery | Keep scope constrained through completion |
-| Presentation/documentation (10%) | README, Documentation.md, architecture and progress files | Final verified setup guide, implementation decisions, demo script, results |
-| Deliverables | Repository and initial required document/config files exist | Complete implementation and update all deliverables to final behavior |
+1. Verify persistence/auth code in cloud CI.
+2. Prepare AI/RAG, PDF and external export components.
+3. Configure external providers when user access is required.
+4. Validate real login, AI calls, Drive upload, Hebrew PDF and final cloud deployment.
 
-## Next implementation sequence
+## User actions not yet completed
 
-1. Persistent PostgreSQL schema/migrations and transaction-safe revisions/audit.
-2. Verified identity and server-side roles; workflow API and engineer/administration UI.
-3. RAG knowledge fixtures, embeddings/retrieval, and agent with Pydantic output.
-4. Hebrew PDF, Drive API, managed deployment, end-to-end validation and documentation.
-
-Credentials for managed services and budget remain unconfigured. Codespaces has
-not been started. GitHub Actions provides the verified cloud test environment.
-No development work is required on the student's computer.
+A dedicated Supabase project and assigned demonstration users, Gemini API credentials,
+Google Drive OAuth configuration, and a hosting budget are not yet provided.
+No managed project or paid subscription has been provisioned.

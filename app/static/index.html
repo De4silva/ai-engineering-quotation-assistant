@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Engineering Quotation Assistant</title>
+<link rel="stylesheet" href="/static/style.css"></head>
+<body><header><div><span class="eyebrow">FICTIONAL COMPANY · EDUCATIONAL DEMO</span>
+<h1>Engineering Quotation Assistant</h1><p>Prepare, review and approve engineering service quotations.</p></div>
+<button id="logout" hidden>Sign out</button></header>
+<main><p id="notice" role="status" aria-live="polite"></p>
+<section id="signin"><h2>Sign in to your workspace</h2>
+<p>Use your assigned engineering or administration account.</p>
+<form id="login"><label>Email<input name="email" type="email" autocomplete="username" required></label>
+<label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+<button type="submit">Sign in</button></form>
+<p>Sign-in requires the project's Supabase configuration. No account is created by this form.</p></section>
+<div id="workspace" hidden><p id="identity"></p>
+<section id="newquote" hidden><h2>New quotation request</h2><form id="create">
+<label>Customer<select id="customer" required></select></label>
+<label>Project name<input id="project" maxlength="200" required></label>
+<label>Project location<input id="location" maxlength="300" required></label>
+<h3>Select services and billable quantities</h3><div id="services"></div>
+<button type="submit">Create draft for administration</button></form></section>
+<div class="columns"><section><h2>Quotations</h2><button id="reload">Refresh list</button><div id="quotes"></div></section>
+<section id="detail"><h2>Quotation details</h2><p>Select a quotation to review it.</p></section></div>
+</div></main><script src="/static/app.js" defer></script></body></html>

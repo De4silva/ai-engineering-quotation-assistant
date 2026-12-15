@@ -54,3 +54,42 @@ No cloud deployment, OAuth account connection, or paid provisioning has been per
 | Authentication/authorization | Pending |
 | RAG quality | Pending |
 | External API end-to-end | Pending |
+
+## Persistent workflow milestone
+
+PostgreSQL initialization: `python -m app.database --init-demo`. It creates schema
+`quotation_app`, records schema version 1 and inserts fictional master data only
+when absent. It does not overwrite existing catalog data. Do not use the test
+database reset code on a shared database.
+
+Compose now includes PostgreSQL. Set a URL-safe DEMO_DB_PASSWORD in the cloud
+environment before `docker compose up --build`. A named volume preserves data;
+do not run `docker compose down -v` unless the demo data is disposable.
+
+The repository stores typed JSONB aggregates containing content revisions and audit
+events, with one quote-row update per transaction. This keeps the educational data
+model small while preserving snapshots. A singleton master-data row lock deliberately
+serializes writes in this single-company demo. This is a correctness-first choice,
+not a claim of high-volume scalability. PostgreSQL row locks reject stale concurrent
+edits after the first transaction commits.
+
+Authentication requires SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY. Use asymmetric
+Supabase signing keys (RS256/ES256); legacy shared-secret tokens are deliberately
+unsupported. Assign `app_metadata.quotation_role` to `engineer` or
+`administration` through a trusted Supabase administration operation. End users
+must not be able to set their own app_metadata. The API verifies issuer, audience,
+expiry and signature. Immediate session revocation and refresh-token rotation are
+outside this educational initial implementation: the UI keeps an access token in
+memory and requires sign-in again when expired.
+
+The HTTP workflow now wraps the tested domain service with authenticated roles,
+PostgreSQL transactions and UUID identifiers. UI restrictions are convenience only;
+server-side role and revision checks remain authoritative.
+
+Persistent tables are inside a dedicated schema with PUBLIC schema access revoked.
+Do not expose this schema through the Supabase Data API or grant browser roles direct
+table access. DATABASE_URL is server-only. The app is single-company, not multi-tenant.
+
+Pending verification: real Supabase account sign-in, interaction of the browser UI,
+and managed PostgreSQL deployment. CI uses generated RSA test keys and a disposable
+PostgreSQL instance; this is not a live provider integration.
