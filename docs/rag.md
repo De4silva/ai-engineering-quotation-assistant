@@ -37,9 +37,9 @@ Unit tests cover corpus coverage, section boundaries, stable IDs, overlapping wi
 
 CI now uses the official pgvector project's pg16 image for its disposable database. Runtime Compose remains unchanged at this stage; it must gain and verify vector support before full RAG Compose acceptance.
 
-Thirty evaluation cases are prepared in evaluations/knowledge-cases.json, including Hebrew and unanswerable/adversarial requests. They have NOT been evaluated. No recall, grounding accuracy or 90% target achievement is claimed.
+Thirty development cases were run against real Gemini embeddings and managed pgvector: expected-document Recall@5 was 22/22 for answerable cases, including Hebrew. All eight unanswerable cases also returned context. This does not measure answer correctness or refusal quality. See evaluations/retrieval-results.json and docs/verification-rag-foundation.md. The 90% grounded-answer target remains unevaluated.
 
-Still needed: real embedding API calls, managed ingestion/search acceptance, a grounded answer generator with citation validation, LangChain agent/tools and structured output, retrieval/answer evaluation and UI integration. This PR implements a RAG foundation, not completion of the mandatory RAG or agent requirements.
+Still needed: authenticated API acceptance, a grounded answer generator with citation/answerability validation, LangChain agent/tools and structured output, held-out retrieval and answer evaluation, and UI integration. This PR implements a RAG foundation, not completion of the mandatory RAG or agent requirements.
 
 ## Primary references checked
 
