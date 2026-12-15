@@ -36,9 +36,31 @@ class PostgresRepository:
             raise RuntimeError("DATABASE_URL is not configured")
         self.dsn = dsn
 
+    @classmethod
+    def from_environment(cls):
+        dsn = os.getenv("DATABASE_URL", "")
+        if dsn:
+            return cls(dsn)
+        required = ("PGHOST", "PGUSER", "PGDATABASE", "PGPASSWORD")
+        if not all(os.getenv(name) for name in required):
+            raise RuntimeError("Database connection environment is incomplete")
+        # libpq consumes PGPASSWORD directly; never concatenate it into a URI.
+        dsn = psycopg.conninfo.make_conninfo(
+            host=os.environ["PGHOST"], user=os.environ["PGUSER"],
+            dbname=os.environ["PGDATABASE"], port=os.getenv("PGPORT", "5432"),
+            sslmode=os.getenv("PGSSLMODE", "require"))
+        return cls(dsn)
+
     def connect(self):
-        return psycopg.connect(self.dsn, connect_timeout=10,
-                               options="-c statement_timeout=15000 -c lock_timeout=10000")
+        connection = psycopg.connect(self.dsn, connect_timeout=10)
+        try:
+            # Apply after connection for compatibility with session poolers.
+            connection.execute("SET statement_timeout = '15s'")
+            connection.execute("SET lock_timeout = '10s'")
+        except Exception:
+            connection.close()
+            raise
+        return connection
 
     def initialize(self, seed_demo: bool = False) -> None:
         sql = files("app").joinpath("data/schema.sql").read_text(encoding="utf-8")
@@ -123,5 +145,5 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if not args.init_demo:
         parser.error("Use --init-demo explicitly for this educational database")
-    PostgresRepository(os.environ["DATABASE_URL"]).initialize(seed_demo=True)
+    PostgresRepository.from_environment().initialize(seed_demo=True)
     print(json.dumps({"schema": 1, "seed": "synthetic-demo", "status": "ready"}))

@@ -18,10 +18,10 @@ REVISION = TypeAdapter(QuoteRevision)
 
 
 def repository() -> PostgresRepository:
-    dsn = os.getenv("DATABASE_URL", "")
-    if not dsn:
-        raise HTTPException(503, "Database is not configured")
-    return PostgresRepository(dsn)
+    try:
+        return PostgresRepository.from_environment()
+    except RuntimeError:
+        raise HTTPException(503, "Database is not configured") from None
 
 
 class Input(BaseModel):
