@@ -9,7 +9,7 @@ This file is maintained at each implementation milestone. Status means implement
 - FastAPI foundation, deterministic pricing, Docker/Compose, Codespaces configuration.
 - Foundation CI: 11 tests passed, container build and HTTP health smoke test passed.
 
-## Added in this milestone (execution evidence pending CI)
+## Completed and cloud-verified in this milestone
 
 - Fifteen synthetic catalog services in a packaged CSV; five synthetic customers.
 - Customer/service-group discount lookup, including an intentionally missing discount.
@@ -18,6 +18,8 @@ This file is maintained at each implementation milestone. Status means implement
 - Required discount reasons, explicit optional profile saving, and audit events.
 - Revision checks, review/return/approve logic, export eligibility guard.
 - Financial, catalog/API, and domain workflow tests.
+
+Cloud verification: [35 passing tests, Compose validation, Docker build and health smoke test](https://github.com/De4silva/ai-engineering-quotation-assistant/actions/runs/49508112355), commit 448af6170c33e58257ab91abacddecbb5358c5bf.
 
 ## Important implementation boundary
 
