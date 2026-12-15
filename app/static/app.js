@@ -49,7 +49,11 @@ async function list(){
   const quotes=await api("/api/quotes");$("quotes").replaceChildren(...quotes.map(q=>{
     const b=el("button",q.project_name+" · v"+q.revision+" · "+q.status);b.onclick=()=>show(q.quote_id).catch(e=>notice(e.message));return b;}));
 }
-$("reload").onclick=()=>list().catch(e=>notice(e.message));
+$("reload").onclick=async()=>{
+  const id=selectedQuote?.quote_id;
+  try{await list();if(id)await show(id);notice("Quotations refreshed.");}
+  catch(error){notice(error.message);}
+};
 async function action(name, extra={}){
   try{await api("/api/quotes/"+selectedQuote.quote_id+"/"+name,{expected_revision:selectedQuote.revision,...extra});
     await list();await show(selectedQuote.quote_id);notice("Quotation updated.");

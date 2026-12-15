@@ -4,7 +4,7 @@ Educational final project for a fictional engineering consultancy. The real-worl
 
 ## Status
 
-PostgreSQL persistence, authenticated workflow endpoints, signed-role checks, and an English workspace have been added. Real Supabase configuration and browser acceptance remain pending, as do RAG, LangChain, PDF, Drive export and deployment. See [progress](docs/progress.md) for the requirement-by-requirement tracker. Consult GitHub Actions for executed test evidence; interactive cloud runtime and deployment are not yet verified.
+Cloud development, managed PostgreSQL persistence, real Supabase sign-in for both roles, and the browser workflow from engineering request through administration pricing to engineer approval are verified. RAG, LangChain, Hebrew PDF, Drive export and production deployment remain pending. See [progress](docs/progress.md) and [managed workflow acceptance](docs/verification-managed-workflow.md) for evidence and limitations.
 
 ## Problem and scope
 
@@ -132,7 +132,7 @@ All deliverables belong in this repository, not in separate submission locations
 | RAG quality | 20% | Specified; not implemented |
 | Agent and tools | 20% | Specified; not implemented |
 | External integration | 20% | Specified; not connected |
-| FastAPI, architecture, Docker | 20% | Specified; not implemented |
+| FastAPI, architecture, Docker | 20% | API and managed browser workflow verified; Docker CI passed; full Compose acceptance and production deployment pending |
 | Project size / unnecessary code | 10% | Scope constrained; assess during implementation |
 | Presentation and documentation | 10% | Specification recorded; final documentation pending |
 
