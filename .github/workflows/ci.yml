@@ -10,7 +10,7 @@ jobs:
     timeout-minutes: 10
     services:
       postgres:
-        image: postgres:16-bookworm
+        image: pgvector/pgvector:pg16
         env:
           POSTGRES_USER: quotation_test
           POSTGRES_PASSWORD: disposable-ci-only

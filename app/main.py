@@ -135,3 +135,6 @@ from fastapi.staticfiles import StaticFiles
 from app.quotation_api import router as quotation_router
 app.mount("/static", StaticFiles(directory=str(package_files("app").joinpath("static"))), name="static")
 app.include_router(quotation_router)
+
+from app.knowledge_api import router as knowledge_router
+app.include_router(knowledge_router)
