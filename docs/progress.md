@@ -18,7 +18,7 @@ Reports distinguish implementation, tests, and real provider verification. This 
 
 ## Verification
 
-New persistence/auth/UI code requires its own successful CI run. See verification documents
+Cloud CI passed all 47 tests against disposable PostgreSQL, plus Compose validation, Docker build and container health check. Tested commit: cedfea26ce25328d0858bfa40e9bd330670a85a3. [Run](https://github.com/De4silva/ai-engineering-quotation-assistant/actions/runs/49510132789). See verification documents
 for commit-specific evidence. Browser interaction and a real Supabase login are not verified
 until the external project is configured. A mock JWT test is not provider integration proof.
 
