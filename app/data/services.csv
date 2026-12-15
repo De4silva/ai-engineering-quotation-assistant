@@ -1,0 +1,16 @@
+code,group,name_en,name_he,unit,base_price,price_version,scope_key
+SCF-001,scaffolding,Scaffold plan for stairwell,תוכנית לפיגום בחדר מדרגות,plan,1000,demo-v1,scaffold-plan
+SCF-002,scaffolding,Temporary crane tie platform plan,תוכנית למשטח זמני לקשירת מנוף,plan,1400,demo-v1,platform-plan
+SCF-003,scaffolding,Facade scaffold plan,תוכנית לפיגום חזית,plan,1800,demo-v1,scaffold-plan
+SCF-004,scaffolding,Temporary access platform plan,תוכנית למשטח גישה זמני,plan,1300,demo-v1,platform-plan
+SCF-005,scaffolding,Scaffold site visit,ביקור לבדיקת נתוני פיגום,visit,600,demo-v1,site-visit
+SAF-001,safety,Stair flight railing plan,תוכנית למעקה בגרם מדרגות,plan,800,demo-v1,railing-plan
+SAF-002,safety,Hoist passage railing plan,תוכנית למעקה במעבר מעלית משא,plan,900,demo-v1,railing-plan
+SAF-003,safety,Opening closure mesh plan,תוכנית לסגירת פתחים ברשת,plan,700,demo-v1,opening-plan
+SAF-004,safety,Temporary edge protection plan,תוכנית להגנת קצה זמנית,plan,1000,demo-v1,railing-plan
+SAF-005,safety,Safety scope site visit,ביקור לאיסוף נתוני מעקות,visit,550,demo-v1,site-visit
+CON-001,consultation,Engineering consultation,ייעוץ הנדסי,hour,400,demo-v1,consultation
+CON-002,consultation,Project coordination meeting,ישיבת תיאום פרויקט,hour,350,demo-v1,consultation
+CON-003,consultation,Document review,סקירת מסמכי פרויקט,hour,450,demo-v1,document-review
+CON-004,consultation,Engineering site visit,ביקור ייעוץ הנדסי באתר,visit,750,demo-v1,site-visit
+CON-005,consultation,Clarification meeting,ישיבת הבהרות,hour,300,demo-v1,consultation

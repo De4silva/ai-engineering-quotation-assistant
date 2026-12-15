@@ -2,6 +2,9 @@
 
 ## Current implementation
 
+Catalog and workflow milestone: see [progress](docs/progress.md). Catalog-backed preview uses server-side synthetic prices; customer discount decisions and review rules are implemented in an in-memory domain layer with audit events and revision guards. Workflow mutations are not exposed through HTTP until authentication and persistence are ready.
+
+
 Foundation only: FastAPI health endpoint, pure pricing preview, Decimal calculations, validation, financial/API tests, Docker image, Compose configuration, and a Codespaces dev container. These files are not evidence that tests have passed: consult the corresponding GitHub Actions run.
 
 The preview accepts explicit price inputs to test arithmetic. It is not a saved quotation API and does not perform catalog matching, authentication, approvals, persistence, AI generation, or exports. Do not treat its results as approved customer offers.
@@ -18,7 +21,7 @@ The preview accepts explicit price inputs to test arithmetic. It is not a saved 
 
 ## Components still pending
 
-PostgreSQL models/migrations, synthetic master data, Supabase Auth, engineer selection UI, administration UI, revision/audit records, LangChain/Pydantic agent output, RAG ingestion/retrieval, Gemini connection, Hebrew PDF rendering, Google Drive export, managed cloud deployment, and evaluation results.
+PostgreSQL models/migrations, persistent master data and revision/audit records, Supabase Auth, engineer selection UI, administration UI, LangChain/Pydantic agent output, RAG ingestion/retrieval, Gemini connection, Hebrew PDF rendering, Google Drive export, managed cloud deployment, and evaluation results.
 
 ## Cloud development instructions
 

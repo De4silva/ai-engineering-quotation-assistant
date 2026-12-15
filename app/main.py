@@ -4,6 +4,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, ConfigDict, Field
 from app.pricing import PricingError, PricingLine, calculate_quote
+from app.catalog import Selection, load_demo_catalog
 
 app = FastAPI(title="AI Engineering Quotation Assistant", version="0.1.0")
 
@@ -24,7 +25,7 @@ class PreviewInput(BaseModel):
 
 @app.get("/health")
 def health() -> dict[str, str]:
-    return {"status": "ok", "stage": "foundation", "mode": "synthetic-demo"}
+    return {"status": "ok", "stage": "catalog-and-domain", "mode": "synthetic-demo"}
 
 
 @app.get("/", response_class=HTMLResponse)
@@ -33,8 +34,8 @@ def index() -> str:
 <title>AI Engineering Quotation Assistant</title>
 <h1>AI Engineering Quotation Assistant</h1>
 <p>Educational prototype. Synthetic data only.</p>
-<p>Foundation stage: pricing preview is available; AI, approval workflow,
-authentication, database persistence, and PDF export are not implemented yet.</p>
+<p>Catalog-based pricing preview is available. Approval rules are domain-tested but
+not exposed over HTTP yet. Authentication, persistence, AI, and PDF export remain pending.</p>
 <p><a href="/docs">Open API documentation</a></p></html>"""
 
 
@@ -60,3 +61,75 @@ def pricing_preview(request: PreviewInput) -> dict:
         "vat_amount": str(result.vat_amount),
         "total": str(result.total),
     }
+
+
+class ServiceSelectionInput(BaseModel):
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
+    service_code: str = Field(min_length=1, max_length=80)
+    quantity: Decimal = Field(gt=0, le=1000000, max_digits=13, decimal_places=6)
+
+
+class CatalogPreviewInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    customer_id: str = Field(min_length=1, max_length=80)
+    selections: list[ServiceSelectionInput] = Field(min_length=1, max_length=500)
+
+
+class MissingDiscount(BaseModel):
+    service_group: str
+    message: str
+
+
+class CatalogPreviewOutput(BaseModel):
+    synthetic_demo: bool = True
+    preview_only: bool = True
+    customer_id: str
+    lines: list[dict]
+    missing_information: list[MissingDiscount]
+    subtotal: str | None = None
+    vat_amount: str | None = None
+    total: str | None = None
+    vat_percent: str = "18"
+    currency: str = "ILS"
+
+
+@app.get("/api/catalog")
+def catalog_services() -> dict:
+    catalog = load_demo_catalog()
+    return {"synthetic_demo": True, "services": [
+        {"code": s.code, "group": s.group, "name_en": s.name_en, "name_he": s.name_he,
+         "unit": s.unit, "base_price": str(s.base_price), "price_version": s.price_version}
+        for s in catalog.services]}
+
+
+@app.get("/api/customers")
+def demo_customers() -> dict:
+    return {"synthetic_demo": True, "customers": [
+        {"customer_id": c.customer_id, "name": c.name}
+        for c in load_demo_catalog().customers]}
+
+
+@app.post("/api/quotations/preview", response_model=CatalogPreviewOutput)
+def catalog_preview(request: CatalogPreviewInput) -> CatalogPreviewOutput:
+    catalog = load_demo_catalog()
+    try:
+        lines = catalog.resolve(request.customer_id, tuple(
+            Selection(item.service_code, item.quantity) for item in request.selections))
+        missing_groups = sorted({line.service.group for line in lines if line.discount is None})
+        output = CatalogPreviewOutput(customer_id=request.customer_id,
+            lines=[{"service_code": line.service.code, "service_group": line.service.group,
+                    "quantity": str(line.quantity), "base_unit_price": str(line.service.base_price),
+                    "discount_percent": None if line.discount is None else str(line.discount),
+                    "price_version": line.service.price_version} for line in lines],
+            missing_information=[MissingDiscount(service_group=g,
+                message="Administration must enter a discount or explicitly approve 0%.")
+                for g in missing_groups])
+        if not missing_groups:
+            totals = calculate_quote([line.pricing_line() for line in lines], Decimal("18"))
+            output.subtotal, output.vat_amount, output.total = (
+                str(totals.subtotal), str(totals.vat_amount), str(totals.total))
+            for row, calculated in zip(output.lines, totals.lines):
+                row["net_total"] = str(calculated.net_total)
+        return output
+    except PricingError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc

@@ -4,7 +4,7 @@ Educational final project for a fictional engineering consultancy. The real-worl
 
 ## Status
 
-Foundation code added: FastAPI pricing preview, Decimal calculation, financial/API tests, Docker, and Codespaces configuration. AI, persistence, approvals, and document export remain pending. Consult GitHub Actions for executed test evidence; interactive cloud runtime and deployment are not yet verified.
+Catalog-backed pricing, synthetic customers/services, and in-memory approval/revision domain rules have been added. Workflow HTTP endpoints and persistent approvals, AI, authentication, and document export remain pending. See [progress](docs/progress.md) for the requirement-by-requirement tracker. Consult GitHub Actions for executed test evidence; interactive cloud runtime and deployment are not yet verified.
 
 ## Problem and scope
 
