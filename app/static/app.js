@@ -1,5 +1,7 @@
 "use strict";
 let token = "", role = "", selectedQuote = null, workspaceData = null;
+let pdfUrl = null, documentDirty = false;
+function clearPdf(){if(pdfUrl)URL.revokeObjectURL(pdfUrl);pdfUrl=null;}
 const $ = id => document.getElementById(id);
 const el = (tag, text) => {const n=document.createElement(tag); if(text!==undefined)n.textContent=text; return n;};
 function notice(message){$("notice").textContent=message;}
@@ -13,7 +15,7 @@ async function api(path, body){
     throw Error(typeof result.detail==="string"?result.detail:"Check the entered values.");
   }return result;
 }
-function signout(){token="";role="";selectedQuote=null;workspaceData=null;
+function signout(){clearPdf();documentDirty=false;token="";role="";selectedQuote=null;workspaceData=null;
   $("workspace").hidden=true;$("signin").hidden=false;$("logout").hidden=true;
   $("detail").replaceChildren(el("h2","Quotation details"));$("quotes").replaceChildren();$("services").replaceChildren();}
 $("logout").onclick=signout;
@@ -56,6 +58,7 @@ $("reload").onclick=async()=>{
   catch(error){notice(error.message);}
 };
 async function action(name, extra={}){
+  if(documentDirty){notice("Save the document wording before changing this quotation.");return;}
   try{await api("/api/quotes/"+selectedQuote.quote_id+"/"+name,{expected_revision:selectedQuote.revision,...extra});
     await list();await show(selectedQuote.quote_id);notice("Quotation updated.");
   }catch(error){notice(error.message);}
@@ -63,7 +66,7 @@ async function action(name, extra={}){
 function reasonAction(name){const reason=window.prompt("Reason for this action:");if(reason&&reason.trim())action(name,{reason});}
 function actionButton(label, callback){const b=el("button",label);b.onclick=callback;return b;}
 async function show(id){
-  const q=await api("/api/quotes/"+id);selectedQuote=q;const panel=$("detail");
+  const q=await api("/api/quotes/"+id);selectedQuote=q;clearPdf();documentDirty=false;const panel=$("detail");
   panel.replaceChildren(el("h2",q.project_name),el("p",q.customer.name+" · "+q.project_location));
   const status=el("span",q.status+" · revision "+q.revision);status.className="badge";panel.append(status);
   const table=el("table"),head=el("tr");["Service","Qty","Base price","Discount","Net line"].forEach(x=>head.append(el("th",x)));table.append(head);
@@ -90,6 +93,7 @@ async function show(id){
     actionButton("Approve this revision",()=>action("approve")),
     actionButton("Request changes",()=>reasonAction("request-changes")));
   if(role==="administration" && q.status==="Approved")panel.append(actionButton("Create new draft revision",()=>reasonAction("revise")));
+  renderDocument(q,panel);
   const ai=el("section"), aiForm=el("form"), question=el("textarea"), output=el("div");
   ai.append(el("h3","Quotation assistant"),el("p","Read-only draft assistance with source excerpts. Prices below come from the saved quotation."));
   question.required=true;question.maxLength=2000;question.setAttribute("aria-label","Question about this quotation");
@@ -112,4 +116,75 @@ async function show(id){
   };
   const audit=el("details");audit.append(el("summary","Activity history"));
   const history=el("ul");q.audit.forEach(a=>history.append(el("li",a.timestamp+" · "+a.action+" · revision "+a.revision+(a.reason?" · "+a.reason:""))));audit.append(history);panel.append(audit);
+}
+
+function renderDocument(q,panel){
+  const section=el("section");section.append(el("h3","Customer document · Hebrew"));
+  const editable=role==="administration" && ["Draft","Changes Requested"].includes(q.status);
+  const output=el("div");
+  async function generate(draft){
+    if(documentDirty){notice("Save the document wording before creating a PDF.");return;}
+    output.replaceChildren(el("p","Preparing PDF…"));
+    try{
+      const response=await fetch("/api/quotes/"+q.quote_id+"/document.pdf?expected_revision="+q.revision+"&draft="+draft,
+        {headers:{Authorization:"Bearer "+token}});
+      if(!response.ok){
+        if(response.status===401){signout();throw Error("Session expired. Please sign in again.");}
+        const error=await response.json();throw Error(typeof error.detail==="string"?error.detail:"PDF could not be generated.");
+      }
+      const blob=await response.blob();
+      if(selectedQuote?.quote_id!==q.quote_id || selectedQuote?.revision!==q.revision)return;
+      clearPdf();pdfUrl=URL.createObjectURL(blob);
+      const link=el("a",draft?"Open draft PDF":"Open approved PDF");link.href=pdfUrl;link.target="_blank";link.rel="noopener";
+      link.download="quotation-"+q.quote_id+"-v"+q.revision+(draft?"-DRAFT":"")+".pdf";output.replaceChildren(link);
+    }catch(error){output.replaceChildren(el("p",error.message));}
+  }
+  function display(content){
+    section.replaceChildren(el("h3","Customer document · Hebrew"));
+    section.append(el("p","Scope, exclusions, issue date and terms belong to this saved revision. Engineering approval covers the saved content."));
+    const form=el("form");
+    function field(label,value,{type="textarea",limit=3000}={}){
+      const wrap=el("label",label),input=el(type==="textarea"?"textarea":"input");
+      if(type!=="textarea")input.type=type;input.value=value;input.required=true;input.disabled=!editable;
+      input.setAttribute("aria-label",label);input.dir=type==="textarea"?"rtl":"ltr";
+      if(type==="textarea")input.maxLength=limit;input.oninput=()=>{documentDirty=true;};
+      wrap.append(input);form.append(wrap);return input;
+    }
+    const date=field("Issue date",content.issued_on,{type:"date"});
+    const days=field("Validity in days",content.validity_days,{type:"number"});days.min="1";days.max="365";days.step="1";
+    const lines=content.lines.map(line=>{
+      const scope=field(line.service_code+" · Included scope",line.scope_he,{limit:2000});
+      const exclusions=field(line.service_code+" · Exclusions",line.exclusions_he,{limit:2000});
+      return {service_code:line.service_code,scope,exclusions};
+    });
+    const terms=field("Terms and clarifications",content.terms_he);
+    if(editable){
+      const reason=field("Reason for document revision","",{type:"text"});reason.maxLength=1000;
+      const save=el("button","Save document as new revision");save.type="submit";form.append(save);
+      form.onsubmit=async event=>{
+        event.preventDefault();save.disabled=true;
+        try{
+          await api("/api/quotes/"+q.quote_id+"/document",{expected_revision:q.revision,reason:reason.value,
+            issued_on:date.value,validity_days:Number(days.value),terms_he:terms.value,
+            lines:lines.map(line=>({service_code:line.service_code,scope_he:line.scope.value,exclusions_he:line.exclusions.value}))});
+          documentDirty=false;await list();await show(q.quote_id);notice("Document saved in a new draft revision. Engineering approval is required.");
+        }catch(error){notice(error.message);}finally{save.disabled=false;}
+      };
+    }
+    section.append(form);
+    if(q.document){
+      section.append(actionButton("Prepare draft PDF",()=>generate(true)));
+      if(role==="administration" && q.status==="Approved")section.append(actionButton("Prepare approved PDF",()=>generate(false)));
+    }
+    section.append(output);
+  }
+  if(q.document)display(q.document);
+  else{
+    section.append(el("p","This older revision has no reviewed document snapshot. Create a draft revision and save document content before review and final PDF."));
+    if(editable)section.append(actionButton("Load educational Hebrew template",async()=>{
+      try{const content=await api("/api/quotes/"+q.quote_id+"/document-template");display(content);documentDirty=true;}
+      catch(error){notice(error.message);}
+    }));
+  }
+  panel.append(section);
 }

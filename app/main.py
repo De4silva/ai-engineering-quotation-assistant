@@ -141,3 +141,6 @@ app.include_router(knowledge_router)
 
 from app.assistant_api import router as assistant_router
 app.include_router(assistant_router)
+
+from app.pdf_api import router as pdf_router
+app.include_router(pdf_router)
