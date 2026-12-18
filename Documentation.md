@@ -2,94 +2,98 @@
 
 ## Current implementation
 
-Catalog and workflow milestone: see [progress](docs/progress.md). Catalog-backed preview uses server-side synthetic prices; customer discount decisions and review rules are implemented in an in-memory domain layer with audit events and revision guards. Workflow mutations are not exposed through HTTP until authentication and persistence are ready.
+This educational application prepares engineering service quotations for one fictional company. Engineers select catalog codes and quantities; administration reviews customer/group discounts and submits a revision; an engineer approves it. Saved quotations use exact catalog snapshots and deterministic Decimal totals. The application does not design structures or infer construction quantities.
 
+Implemented components:
+- FastAPI routes and English browser workspaces for engineering and administration.
+- Supabase Auth JWT verification and server-enforced roles.
+- Managed PostgreSQL persistence with transactional revision/audit aggregates.
+- Fifteen synthetic services and five fictional customers.
+- Gemini query/document embeddings, section-aware chunks and active-version scoped pgvector retrieval.
+- Read-only LangChain agent with four tools, Pydantic structured output and exact source excerpt checks.
+- Docker image, Compose configuration, Codespaces setup and GitHub Actions.
 
-Foundation only: FastAPI health endpoint, pure pricing preview, Decimal calculations, validation, financial/API tests, Docker image, Compose configuration, and a Codespaces dev container. These files are not evidence that tests have passed: consult the corresponding GitHub Actions run.
-
-The preview accepts explicit price inputs to test arithmetic. It is not a saved quotation API and does not perform catalog matching, authentication, approvals, persistence, AI generation, or exports. Do not treat its results as approved customer offers.
+See [progress](docs/progress.md), [workflow acceptance](docs/verification-managed-workflow.md), [RAG verification](docs/verification-rag-foundation.md) and [agent verification](docs/verification-quotation-agent.md) for executed evidence and outstanding work. File presence alone is not acceptance.
 
 ## Design decisions
 
-- Authoritative prices and discounts will come from database lookups.
-- Semantic retrieval will supply explanatory service scope and policy, not amounts.
-- Approval checks will be enforced by the backend and tied to a specific revision.
-- Missing discounts are distinct from explicit zero discounts.
-- Decimal and per-line half-up rounding preserve the agreed financial policy.
-- A single FastAPI application keeps the educational project manageable.
-- Cloud-first development: no local workstation setup is required.
+Authoritative amounts come from exact database snapshots, never semantic retrieval or model arithmetic. Missing discounts block completion until administration explicitly decides a percentage, including zero. Per-line Decimal half-up rounding, explicit master-data refresh, immutable content revisions and renewed approval protect historical quotations.
 
-## Components still pending
+The small single-company PostgreSQL adapter stores typed JSONB aggregates containing revisions and audit events. A singleton master-data row lock serializes writes before quotation row locking. This favors correctness and simple transactions for the educational scope; it is not a claim of high-volume scalability or multi-tenant isolation.
 
-PostgreSQL models/migrations, persistent master data and revision/audit records, Supabase Auth, engineer selection UI, administration UI, LangChain/Pydantic agent output, RAG ingestion/retrieval, Gemini connection, Hebrew PDF rendering, Google Drive export, managed cloud deployment, and evaluation results.
+One FastAPI application and minimal JavaScript keep the implementation manageable. Browser output uses textContent for model/source excerpts. No assistant tool changes prices, approves a quotation or exports a file.
 
-## Cloud development instructions
+## Cloud setup
 
-After checking Codespaces quota/billing, open this repository in Codespaces. The dev container installs the Python dependencies. In its cloud terminal:
+Development and execution use GitHub Codespaces; no workstation installation is required. Confirm the available cloud quota first. The dev container installs dependencies; after a dependency change run:
 
 ```sh
-python -m unittest discover -s tests -v
+python -m pip install -e '.[test]'
 uvicorn app.main:app --host 0.0.0.0 --port 8080
 ```
 
-Keep the forwarded port private. To exercise the Docker foundation in the cloud terminal:
+Keep the forwarded port private. Codespaces is a development preview; closing a browser is not durable production hosting.
+
+Server environment:
+- SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY for sign-in.
+- DATABASE_URL, or PGHOST/PGPORT/PGUSER/PGDATABASE/PGSSLMODE plus PGPASSWORD.
+- GEMINI_API_KEY for embeddings and chat.
+
+Use provider/Codespaces secret storage for credential values. Never commit them or paste them into notebook output. With libpq environment settings PGPASSWORD is read directly, without constructing a password-bearing connection URI. Restart the runtime after secret changes.
+
+Explicit initialization for a new demo database:
 
 ```sh
-docker compose up --build
+python -m app.database --init-demo
+python -m app.knowledge --init
+python -m app.knowledge --ingest-demo
 ```
 
-The initial Compose file starts only the stateless foundation web service. Persistent storage will be added with the database milestone.
+Initialization is additive and demo master data is inserted only when absent. Knowledge ingestion calls the external embedding API, activates the supplied complete manifest atomically and retains old versions. Do not repeat ingestion just to restart the app. See [RAG setup](docs/rag.md).
 
-No cloud deployment, OAuth account connection, or paid provisioning has been performed by committing this configuration.
+## Authentication and persistence
 
-## Challenges and verification log
+Use asymmetric Supabase signing keys (RS256/ES256). The backend validates signature, issuer, audience and expiry. Assign signed app_metadata.quotation_role as engineer or administration using trusted administration. End users cannot assign their own role.
 
-| Area | State |
+The browser keeps an access token in memory and requires sign-in after reload or expiry. Immediate session revocation, refresh-token rotation and production session management remain limitations of this educational implementation.
+
+Persistent tables use the private quotation_app schema with PUBLIC access revoked. Keep that schema out of the Supabase Data API and do not give browser roles direct table access. The backend connects to PostgreSQL; this is a single-company application.
+
+All workflow mutations use authenticated routes with role, status, revision and transaction checks. An approved quotation must receive a new draft revision and new engineering approval before changed content can become final.
+
+## AI components and limits
+
+Embeddings use gemini-embedding-001 at 768 dimensions. Eleven synthetic documents produce 22 section-aware chunks. The development retrieval set has 30 questions; expected documents were recalled in all 22 answerable questions at top five. All eight unanswerable questions also returned context: retrieval similarity does not establish answerability.
+
+Chat uses the live-verified gemini-3.1-flash-lite through LangChain 1.7.x and langchain-google-genai 4.6.x. The four tools retrieve scoped knowledge using an external Gemini embedding request, read saved pricing context, calculate exact totals and validate missing information. Tool inputs cannot supply a different quotation, user role, price, discount or SQL.
+
+The structured response selects exact source excerpts or constrained missing-information reasons. The server validates excerpt/chunk correspondence and attaches trusted source metadata plus independent deterministic pricing. This is draft extractive assistance; it does not write approved contractual content. Semantic completeness and correct refusal need evaluation beyond exact-string validation. See [assistant design](docs/assistant.md).
+
+## Tests and reproducibility
+
+GitHub Actions supplies a disposable pgvector PostgreSQL instance and runs all tests, Compose configuration validation, Docker build and container health smoke. Tests never call Gemini in CI. Actual LangChain orchestration is tested with a scripted model; real-provider evidence is recorded separately.
+
+```sh
+python -m unittest discover -s tests -v
+```
+
+Database integration tests require TEST_DATABASE_URL and intentionally clean test tables. NEVER point TEST_DATABASE_URL at managed/shared data. Without it those database tests skip; CI is the full-suite evidence.
+
+Compose includes a local-to-the-cloud PostgreSQL service and named volume. Set a URL-safe DEMO_DB_PASSWORD before running docker compose up --build in a cloud runtime with Docker. Do not remove the volume unless its data is disposable. Full-stack Compose acceptance, including RAG initialization, remains pending. The current Codespace does not require Docker-in-Docker.
+
+## Challenges and verification
+
+| Area | Evidence / remaining |
 | --- | --- |
-| Financial arithmetic | Tests added; see CI for execution evidence |
-| API validation | Tests added; see CI for execution evidence |
-| Container health | CI smoke test configured |
-| Codespaces interactive execution | Not yet verified |
-| Hebrew PDF and font rendering | Pending |
-| Authentication/authorization | Pending |
-| RAG quality | Pending |
-| External API end-to-end | Pending |
+| Decimal pricing and revisions | Automated exact-value and role/concurrency cases; managed browser workflow verified |
+| Managed database and Auth | Real Supabase connections and both-role workflow verified |
+| Codespaces | Real cloud execution verified; restart preserves repository/database data |
+| Embeddings/retrieval | Real API, managed pgvector and development Recall@5 recorded |
+| Agent tools/output | CI orchestration and a complete positive live smoke verified; broader evaluation and UI acceptance pending |
+| Model compatibility | Model listing did not guarantee inference access; tested 404/503/504 failures before successful Flash-Lite inference |
+| Hebrew PDF / Drive | Pending |
+| Production hosting | Pending access/budget review and deployment acceptance |
 
-## Persistent workflow milestone
+## Remaining deliverables
 
-PostgreSQL initialization: `python -m app.database --init-demo`. It creates schema
-`quotation_app`, records schema version 1 and inserts fictional master data only
-when absent. It does not overwrite existing catalog data. Do not use the test
-database reset code on a shared database.
-
-Compose now includes PostgreSQL. Set a URL-safe DEMO_DB_PASSWORD in the cloud
-environment before `docker compose up --build`. A named volume preserves data;
-do not run `docker compose down -v` unless the demo data is disposable.
-
-The repository stores typed JSONB aggregates containing content revisions and audit
-events, with one quote-row update per transaction. This keeps the educational data
-model small while preserving snapshots. A singleton master-data row lock deliberately
-serializes writes in this single-company demo. This is a correctness-first choice,
-not a claim of high-volume scalability. PostgreSQL row locks reject stale concurrent
-edits after the first transaction commits.
-
-Authentication requires SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY. Use asymmetric
-Supabase signing keys (RS256/ES256); legacy shared-secret tokens are deliberately
-unsupported. Assign `app_metadata.quotation_role` to `engineer` or
-`administration` through a trusted Supabase administration operation. End users
-must not be able to set their own app_metadata. The API verifies issuer, audience,
-expiry and signature. Immediate session revocation and refresh-token rotation are
-outside this educational initial implementation: the UI keeps an access token in
-memory and requires sign-in again when expired.
-
-The HTTP workflow now wraps the tested domain service with authenticated roles,
-PostgreSQL transactions and UUID identifiers. UI restrictions are convenience only;
-server-side role and revision checks remain authoritative.
-
-Persistent tables are inside a dedicated schema with PUBLIC schema access revoked.
-Do not expose this schema through the Supabase Data API or grant browser roles direct
-table access. DATABASE_URL is server-only. The app is single-company, not multi-tenant.
-
-Pending verification: real Supabase account sign-in, interaction of the browser UI,
-and managed PostgreSQL deployment. CI uses generated RSA test keys and a disposable
-PostgreSQL instance; this is not a live provider integration.
+Implement and visually verify Hebrew RTL PDFs, reviewed scope content and exclusions, Drive export with retry/idempotency, authenticated UI acceptance, full development and held-out answer evaluation, full-stack Compose and production deployment. Complete the architecture/documentation walkthrough and submission review against every course deliverable. No paid resources are authorized by these setup instructions.

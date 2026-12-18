@@ -4,7 +4,7 @@ Educational final project for a fictional engineering consultancy. The real-worl
 
 ## Status
 
-Cloud development, managed PostgreSQL persistence, real Supabase sign-in for both roles, and the browser workflow from engineering request through administration pricing to engineer approval are verified. RAG retrieval now has real Gemini/pgvector evidence: 11 documents, 22 chunks and expected-document Recall@5 of 22/22 on answerable development questions. Grounded answers, refusal behavior, LangChain, Hebrew PDF, Drive export and production deployment remain pending. See [progress](docs/progress.md) and [managed workflow acceptance](docs/verification-managed-workflow.md) for evidence and limitations.
+Cloud development, managed PostgreSQL persistence, real Supabase sign-in for both roles, and the browser workflow from engineering request through administration pricing to engineer approval are verified. RAG retrieval now has real Gemini/pgvector evidence: 11 documents, 22 chunks and expected-document Recall@5 of 22/22 on answerable development questions. A read-only LangChain agent with four tools and structured exact-source excerpts has passed a complete live Gemini smoke. Broader answer/refusal evaluation, authenticated assistant UI acceptance, Hebrew PDF, Drive export and production deployment remain pending. See [progress](docs/progress.md) and [managed workflow acceptance](docs/verification-managed-workflow.md) for evidence and limitations.
 
 ## Problem and scope
 
@@ -130,7 +130,7 @@ All deliverables belong in this repository, not in separate submission locations
 | Grading component | Weight | Current state |
 | --- | --- | --- |
 | RAG quality | 20% | Real ingestion/retrieval and development recall verified; grounding/refusals and held-out evaluation pending |
-| Agent and tools | 20% | Specified; not implemented |
+| Agent and tools | 20% | Four read-only tools and Pydantic output implemented; CI and live positive smoke verified; broader evaluation/UI acceptance pending |
 | External integration | 20% | Specified; not connected |
 | FastAPI, architecture, Docker | 20% | API and managed browser workflow verified; Docker CI passed; full Compose acceptance and production deployment pending |
 | Project size / unnecessary code | 10% | Scope constrained; assess during implementation |
