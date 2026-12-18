@@ -1,6 +1,6 @@
 # Read-only quotation assistant
 
-The agent uses LangChain create_agent, four server-bound tools and a Pydantic GroundedDraft through ToolStrategy. Initial chat model: gemini-2.5-flash; real availability and quality must be measured before acceptance.
+The agent uses LangChain create_agent, four server-bound tools and a Pydantic GroundedDraft through ToolStrategy. Initial chat model: gemini-3.8-flash; real availability and quality must be measured before acceptance.
 
 ## Tool boundary
 
@@ -9,7 +9,7 @@ The agent uses LangChain create_agent, four server-bound tools and a Pydantic Gr
 - calculate_quote: existing Decimal calculation, including explicit missing decisions.
 - validate_quote: required project/customer fields, discount decisions and workflow status.
 
-Tools have no model-supplied business parameters and cannot write, approve or export. The server loads the quotation after authentication and rejects stale revisions before the provider call and changed snapshots before returning results. All four tools must execute for a response to pass validation. Repeated tool results are cached per request; maximum eight tool executions, graph recursion limit 12, model request timeout 25 seconds, provider retries disabled, two simultaneous requests per process. These are bounded development controls, not a complete production abuse or quota management system.
+Tools have no model-supplied business parameters and cannot write, approve or export. The server loads the quotation after authentication and rejects stale revisions before the provider call and changed snapshots before returning results. All four tools must execute for a response to pass validation. Repeated tool results are cached per request; maximum eight tool executions, graph recursion limit 12, model request timeout 60 seconds, provider retries disabled, two simultaneous requests per process. These are bounded development controls, not a complete production abuse or quota management system.
 
 ## Structured answer and grounding
 
