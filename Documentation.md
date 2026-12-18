@@ -89,14 +89,17 @@ Compose includes a local-to-the-cloud PostgreSQL service and named volume. Set a
 | Managed database and Auth | Real Supabase connections and both-role workflow verified |
 | Codespaces | Real cloud execution verified; restart preserves repository/database data |
 | Embeddings/retrieval | Real API, managed pgvector and development Recall@5 recorded |
-| Agent tools/output | CI orchestration, live development cases and authenticated assistant UI/refresh verified; broader frozen/held-out evaluation pending |
+| Agent tools/output | CI orchestration, live development cases and authenticated assistant UI/refresh verified; frozen development 30/30 and held-out 11/12 status agreement recorded; independent semantic review pending |
 | Model compatibility | Model listing did not guarantee inference access; tested 404/503/504 failures before successful Flash-Lite inference |
-| Hebrew PDF / Drive | Pending |
+| Hebrew PDF / Drive | Reviewed content snapshots, role/stale guards and visually inspected RTL PDF implemented; real-user PDF acceptance and Drive remain |
 | Production hosting | Pending access/budget review and deployment acceptance |
 
 ## Remaining deliverables
 
-Implement and visually verify Hebrew RTL PDFs, reviewed scope content and exclusions, Drive export with retry/idempotency, remaining role/missing-data browser cases, full development and held-out answer evaluation, full-stack Compose and production deployment. Complete the architecture/documentation walkthrough and submission review against every course deliverable. No paid resources are authorized by these setup instructions.
+Complete real-user PDF acceptance, Drive export with retry/idempotency, remaining role/missing-data browser cases, independent semantic review, full-stack Compose and production deployment. Complete the architecture/documentation walkthrough and submission review against every course deliverable. No paid resources are authorized by these setup instructions.
 
 
 Authenticated assistant/refresh evidence is recorded in [assistant UI acceptance](docs/verification-assistant-ui.md). Known Supabase sign-in error codes map to fixed safe messages; provider bodies, passwords and refresh tokens are not returned as diagnostics. Field-validation feedback identifies incomplete/invalid form input. See tests/test_signin_diagnostics.py and the current CI run for executed checks.
+
+
+Reviewed Hebrew document editing and PDF details: [PDF verification](docs/verification-hebrew-pdf.md). Administration saves document changes with a reason before submission. Engineering reviews the displayed Hebrew scope, exclusions and terms, then approves the same revision. Use Prepare draft PDF for preview or Prepare approved PDF as administration after approval. Legacy approved quotations need a new draft, a document snapshot and renewed review. Install DejaVu fonts in cloud runtimes; Docker installs them automatically. `QUOTATION_FONT_DIR` optionally selects a trusted local directory containing DejaVuSans.ttf and DejaVuSans-Bold.ttf. Generated PDF links stay in browser memory; reload discards them without deleting saved quotation content.
