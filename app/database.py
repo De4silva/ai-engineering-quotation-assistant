@@ -81,7 +81,7 @@ class PostgresRepository:
 
     def execute(self, operation: str, actor, quote_id: str | None = None, **kwargs) -> QuoteRevision:
         allowed = {"create", "set_discount", "refresh_prices", "submit", "approve",
-                   "request_changes", "revise"}
+                   "request_changes", "revise", "set_document"}
         if operation not in allowed:
             raise ValueError("Unsupported workflow operation")
         with self.connect() as conn:

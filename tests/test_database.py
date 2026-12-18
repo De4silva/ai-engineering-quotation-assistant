@@ -44,6 +44,19 @@ class DatabaseTests(unittest.TestCase):
         self.assertEqual(events[0].actor_id, ENGINEER.user_id)
         self.assertEqual(fresh.list_quotes()[0].quote_id, q.quote_id)
 
+    def test_document_revision_roundtrip_and_audit(self):
+        q = self.create()
+        content = q.document
+        self.repo.execute("set_document", ADMIN, q.quote_id, expected_revision=1,
+            issued_on=content.issued_on, validity_days=45, terms_he=content.terms_he,
+            document_lines=content.lines, reason="Reviewed demo wording")
+        latest, events = PostgresRepository(DSN).read(q.quote_id)
+        self.assertEqual(latest.document.validity_days, 45)
+        self.assertEqual(latest.revision, 2)
+        self.assertEqual(events[-1].action, "document_changed")
+        old, _ = self.repo.read(q.quote_id, 1)
+        self.assertEqual(old.document.validity_days, 30)
+
     def test_profile_save_atomic_with_quote_and_audit(self):
         q = self.create()
         updated = self.repo.execute("set_discount", ADMIN, q.quote_id,

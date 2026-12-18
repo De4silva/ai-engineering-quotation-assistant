@@ -129,8 +129,8 @@ All deliverables belong in this repository, not in separate submission locations
 
 | Grading component | Weight | Current state |
 | --- | --- | --- |
-| RAG quality | 20% | Real ingestion/retrieval and development recall verified; grounding/refusals and held-out evaluation pending |
-| Agent and tools | 20% | Four read-only tools and Pydantic output implemented; CI and live positive smoke verified; authenticated UI verified; full frozen/held-out evaluation pending |
+| RAG quality | 20% | Real ingestion/retrieval and development recall verified; frozen development/held-out runs recorded; independent semantic review pending |
+| Agent and tools | 20% | Four read-only tools and Pydantic output implemented; CI and live positive smoke verified; authenticated UI verified; frozen development 30/30 and held-out 11/12 status agreement recorded; independent semantic review pending |
 | External integration | 20% | Specified; not connected |
 | FastAPI, architecture, Docker | 20% | API and managed browser workflow verified; Docker CI passed; full Compose acceptance and production deployment pending |
 | Project size / unnecessary code | 10% | Scope constrained; assess during implementation |

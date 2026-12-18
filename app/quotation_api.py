@@ -1,6 +1,7 @@
 """Authenticated workflow API. Roles come exclusively from verified identity."""
 import os
 from decimal import Decimal
+from datetime import date
 from typing import Annotated
 from uuid import UUID
 import httpx
@@ -9,6 +10,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter
 from app.auth import current_actor
 from app.catalog import Selection
+from app.document_content import DocumentError, DocumentLine, DocumentContent, default_document
 from app.database import PostgresRepository, SERVICES, CUSTOMERS, AUDIT
 from app.pricing import PricingError
 from app.workflow import Actor, QuoteRevision, WorkflowError
@@ -79,7 +81,7 @@ def execute(repo, operation, actor, quote_id=None, **kwargs) -> dict:
         return serialized(repo.execute(operation, actor, quote_id=quote_id, **kwargs))
     except PermissionError as exc:
         raise HTTPException(403, str(exc)) from exc
-    except (PricingError, WorkflowError) as exc:
+    except (PricingError, WorkflowError, DocumentError) as exc:
         raise HTTPException(409, str(exc)) from exc
     except psycopg.Error:
         raise HTTPException(503, "Database operation failed; no changes committed") from None
@@ -191,3 +193,41 @@ def revise(quote_id: UUID, data: Reason, actor: Actor = Depends(current_actor), 
 @router.post("/api/quotes/{quote_id}/refresh-prices")
 def refresh(quote_id: UUID, data: Reason, actor: Actor = Depends(current_actor), repo=Depends(repository)):
     return execute(repo, "refresh_prices", actor, str(quote_id), **data.model_dump())
+
+
+class DocumentLineInput(Input):
+    service_code: str = Field(min_length=1, max_length=80)
+    scope_he: str = Field(min_length=1, max_length=2000)
+    exclusions_he: str = Field(min_length=1, max_length=2000)
+
+
+class DocumentInput(Reason):
+    issued_on: date
+    validity_days: int = Field(ge=1, le=365)
+    terms_he: str = Field(min_length=1, max_length=3000)
+    lines: list[DocumentLineInput] = Field(min_length=1, max_length=500)
+
+
+@router.get("/api/quotes/{quote_id}/document-template")
+def document_template(quote_id: UUID, actor: Actor = Depends(current_actor), repo=Depends(repository)):
+    from app.workflow import Role
+    if actor.role != Role.ADMINISTRATION:
+        raise HTTPException(403, "administration role required")
+    try:
+        quote, _ = repo.read(str(quote_id))
+        return TypeAdapter(DocumentContent).dump_python(
+            default_document(quote.lines), mode="json")
+    except WorkflowError as exc:
+        raise HTTPException(404, str(exc)) from None
+    except DocumentError as exc:
+        raise HTTPException(409, str(exc)) from None
+    except psycopg.Error:
+        raise HTTPException(503, "Quotation database is unavailable") from None
+
+
+@router.post("/api/quotes/{quote_id}/document")
+def document_content(quote_id: UUID, data: DocumentInput, actor: Actor = Depends(current_actor),
+                     repo=Depends(repository)):
+    fields = data.model_dump(exclude={"lines"})
+    fields["document_lines"] = tuple(DocumentLine(**line.model_dump()) for line in data.lines)
+    return execute(repo, "set_document", actor, str(quote_id), **fields)
