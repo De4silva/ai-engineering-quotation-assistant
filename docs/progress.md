@@ -18,7 +18,7 @@ See [workflow acceptance](verification-managed-workflow.md), [RAG](verification-
 
 ## Branch status
 
-PR #1, #2 and #3 are merged. PR #4 adds the agent and its UI, evaluation evidence and safe sign-in diagnostics. It is being prepared for merge approval after current-head checks. The Codespace remains a private development preview.
+PR #1 through #4 are merged. PR #5 records a frozen 30-case development run and a separately committed 12-case held-out set with raw outputs. The Codespace remains a private development preview.
 
 Sign-in feedback now distinguishes known invalid credentials, unconfirmed accounts, disabled sign-in and rate limiting from unavailable/invalid provider responses, without returning raw provider diagnostics. No credential or role bypass was added.
 
@@ -26,7 +26,7 @@ Sign-in feedback now distinguishes known invalid credentials, unconfirmed accoun
 
 | Item | Weight | Implemented / remaining |
 | --- | --- | --- |
-| RAG | 20% | Ingestion, real embeddings, scoped retrieval and cited live answers verified; full frozen-version and held-out answer/refusal evaluation, independent review pending |
+| RAG | 20% | Ingestion, real embeddings, scoped retrieval and cited live answers verified; frozen development 30/30 and held-out 11/12 status agreement recorded; independent semantic review pending |
 | Agent/tools | 20% | Four LangChain tools including external Gemini embedding call; real authenticated UI execution verified; broaden evaluation and remaining role/missing-data cases |
 | Structured output | Mandatory | Pydantic output and server citation checks verified in CI and real responses; independent quality review pending |
 | External integration | 20% | Drive authentication, approved PDF upload/link, idempotency and real end-to-end export remain |
@@ -36,16 +36,17 @@ Sign-in feedback now distinguishes known invalid credentials, unconfirmed accoun
 
 ## Evaluation limitations
 
-Six policy development questions, including Hebrew, returned expected supported excerpts. Initial refusal pass was 7/8; K29 action classification was refined and passed a focused recheck. Browser acceptance used three additional interactions on a saved approved quotation. Do not combine tuned runs into an overall accuracy claim. The 90% target has not yet been established by a full independent evaluation.
+See [frozen evaluation v1](verification-frozen-evaluation.md). All 42 cases completed and pricing attachments matched; development status agreement was 30/30 and held-out 11/12. H02 over-refused an answerable Hebrew discount-policy question. These are automated agreement metrics with assistant inspection, not independent semantic accuracy. The 90% quality target remains unestablished.
 
 ## Next
 
-1. Obtain explicit PR #4 merge approval, merge the tested head and synchronize the cloud runtime.
-2. Run all 30 development questions on one frozen version, then a separate held-out set and independent review.
-3. Add reviewed/snapshotted quotation scope and exclusions, then generate and visually verify Hebrew RTL PDFs.
-4. Authorize and implement Drive export, including retries, duplicate prevention and returned links.
-5. Verify full-stack Compose, deploy after hosting access/budget approval, complete remaining tests and every required deliverable.
+1. Merge the checked evaluation evidence and synchronize the cloud runtime.
+2. Add reviewed/snapshotted quotation scope and exclusions, then generate and visually verify Hebrew RTL PDFs.
+3. Implement Drive export and request its required authorization when the integration is ready, including duplicate prevention and returned links.
+4. Verify full-stack Compose, resolve hosting access/budget, complete remaining tests and every deliverable.
+5. Obtain independent semantic review and separately version any subsequent evaluations.
 
 ## User prerequisites
 
-PR #4 merge approval is the next decision. Later milestones require Google Drive authorization and hosting access/budget. No paid resource is authorized by this tracker. Instructor approval for the non-furniture scenario remains a separate prerequisite.
+
+Future merges are preauthorized, conditional on passing checks. Later milestones require Google Drive authorization and hosting access/budget. No paid resource is authorized by this tracker. Instructor approval for the non-furniture scenario remains a separate prerequisite.
