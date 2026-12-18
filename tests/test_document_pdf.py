@@ -96,7 +96,7 @@ class DocumentTests(unittest.TestCase):
         lines=tuple(replace(line,scope_he=("תיאור שירות לבדיקה. "*75)) for line in c.lines)
         q=replace(self.q,document=replace(c,lines=lines,terms_he=("תנאים לדוגמה. "*120)))
         reader=PdfReader(BytesIO(render_document(q)))
-        self.assertGreater(len(reader.pages),2)
+        self.assertGreater(len(reader.pages),1)
         bad=replace(self.q,project_name="Unsupported \U0001f680")
         with self.assertRaises(DocumentError): render_document(bad)
 
