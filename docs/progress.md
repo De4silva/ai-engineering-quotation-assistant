@@ -18,7 +18,7 @@ See [workflow acceptance](verification-managed-workflow.md), [RAG](verification-
 
 ## Branch status
 
-PR #1 through #4 are merged. PR #5 records a frozen 30-case development run and a separately committed 12-case held-out set with raw outputs. The Codespace remains a private development preview.
+PR #1 through #5 are merged. PR #6 adds reviewed Hebrew content snapshots, a document editor and authenticated approval-bound PDFs with visual verification. The Codespace remains a private development preview.
 
 Sign-in feedback now distinguishes known invalid credentials, unconfirmed accounts, disabled sign-in and rate limiting from unavailable/invalid provider responses, without returning raw provider diagnostics. No credential or role bypass was added.
 
@@ -40,8 +40,8 @@ See [frozen evaluation v1](verification-frozen-evaluation.md). All 42 cases comp
 
 ## Next
 
-1. Merge the checked evaluation evidence and synchronize the cloud runtime.
-2. Add reviewed/snapshotted quotation scope and exclusions, then generate and visually verify Hebrew RTL PDFs.
+1. Complete real-user document editing, renewed engineering approval and final PDF browser acceptance. PDF rendering, role/stale guards, persistence and visual RTL samples have passed checks; see [PDF evidence](verification-hebrew-pdf.md).
+2. Keep the cloud runtime synchronized with the checked main application.
 3. Implement Drive export and request its required authorization when the integration is ready, including duplicate prevention and returned links.
 4. Verify full-stack Compose, resolve hosting access/budget, complete remaining tests and every deliverable.
 5. Obtain independent semantic review and separately version any subsequent evaluations.
@@ -49,4 +49,4 @@ See [frozen evaluation v1](verification-frozen-evaluation.md). All 42 cases comp
 ## User prerequisites
 
 
-Future merges are preauthorized, conditional on passing checks. Later milestones require Google Drive authorization and hosting access/budget. No paid resource is authorized by this tracker. Instructor approval for the non-furniture scenario remains a separate prerequisite.
+Future merges are preauthorized, conditional on passing checks. The immediate browser acceptance needs an application sign-in because browser control of the existing app tab was denied by URL policy. Later milestones require Google Drive authorization and hosting access/budget. No paid resource is authorized by this tracker. Instructor approval for the non-furniture scenario remains a separate prerequisite.
