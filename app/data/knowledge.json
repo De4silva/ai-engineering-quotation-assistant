@@ -1,0 +1,90 @@
+[
+  {
+    "document_id": "service-scaffolds",
+    "title": "Scaffold plans",
+    "scope_key": "scaffold-plan",
+    "text": "## Included scope\nSynthetic scope for scaffold plans (SCF-001 stairwell, SCF-003 facade): an engineering plan and execution details for the configuration selected by the engineer. Maximum span or size must be specified by the engineer for the project. Administration must not invent dimensions, capacity, loads or an engineering solution.\n## Exclusions\nSupply, rental, erection, dismantling, permit handling and continuous supervision are excluded. A site visit is a separate selected service. Additional engineering work requires an explicit scope decision.",
+    "version": "demo-v1",
+    "synthetic_demo": true
+  },
+  {
+    "document_id": "service-platforms",
+    "title": "Temporary platform plans",
+    "scope_key": "platform-plan",
+    "text": "## Included scope\nSynthetic scope for SCF-002 crane tie platform and SCF-004 temporary access platform: a plan and execution details for the engineer-selected platform configuration. The request must identify the intended location and configuration. Floor numbers describe location and never represent billable quantity.\n## Exclusions\nNo crane installation, tie removal work, fabrication, materials, erection or dismantling is included. Do not infer crane capacity or design a new platform from customer text. Unlisted work requires clarification from engineering.",
+    "version": "demo-v1",
+    "synthetic_demo": true
+  },
+  {
+    "document_id": "service-railings",
+    "title": "Safety railing plans",
+    "scope_key": "railing-plan",
+    "text": "## Included scope\nThis section covers SAF-001 stair flight railing, SAF-002 hoist passage railing and SAF-004 temporary edge protection: engineering calculations and execution details for the engineer-selected railing configuration. Service quantities are quantities of plans, not railing length. Site geometry must be supplied or confirmed by engineering.\n## Exclusions\nFabrication, installation, material supply, continuous inspections and site measurements are excluded. No maximum height, load or technical design value may be invented.",
+    "version": "demo-v1",
+    "synthetic_demo": true
+  },
+  {
+    "document_id": "service-openings",
+    "title": "Opening closure mesh plans",
+    "scope_key": "opening-plan",
+    "text": "## Included scope\nSynthetic scope for SAF-003: engineering calculations and execution details for the engineer-selected opening closure mesh configuration. Engineering must confirm the opening location and configuration. Administration prepares the quotation from the selected code and billable plan quantity.\n## Exclusions\nMesh supply, installation, concrete works and site measurements are excluded. Dimensions, anchorage and engineering suitability must not be inferred by the assistant.",
+    "version": "demo-v1",
+    "synthetic_demo": true
+  },
+  {
+    "document_id": "service-visits",
+    "title": "Site visits",
+    "scope_key": "site-visit",
+    "text": "## Included scope\nSynthetic site visits SCF-005, SAF-005 and CON-004 are each billed per selected visit. The engineer determines the visit purpose and requested location. The quotation describes the selected visit and its purpose; it does not promise a particular engineering outcome.\n## Exclusions\nA visit does not automatically include a new engineering plan, approval certificate, continuous supervision or extra visits. Travel supplements are not specified in this demo policy and require an explicit business decision rather than an invented fee.",
+    "version": "demo-v1",
+    "synthetic_demo": true
+  },
+  {
+    "document_id": "service-consultation",
+    "title": "Consultation and meetings",
+    "scope_key": "consultation",
+    "text": "## Included scope\nSynthetic engineering consultation CON-001, project coordination CON-002 and clarification meetings CON-005 are billed by engineer-approved hours. Fractional positive hours are allowed. The meeting purpose and expected hours should be recorded.\n## Exclusions\nHours do not automatically include engineering drawings, site visits, permit applications or unlimited follow-up. Extra deliverables require separately selected services or clarification.",
+    "version": "demo-v1",
+    "synthetic_demo": true
+  },
+  {
+    "document_id": "service-review",
+    "title": "Document review",
+    "scope_key": "document-review",
+    "text": "## Included scope\nSynthetic scope for CON-003: review of the project documents identified by engineering, billed by approved consultation hours. Identify which documents are to be reviewed and the requested review purpose. Positive fractional hours are allowed.\n## Exclusions\nReview does not automatically include redesign, authoring a new plan, legal certification or a guarantee that all documents are compliant. The assistant must not claim structural compliance or sign an engineering approval.",
+    "version": "demo-v1",
+    "synthetic_demo": true
+  },
+  {
+    "document_id": "policy-discounts",
+    "title": "Discount decisions",
+    "scope_key": "global",
+    "text": "## Customer and service group\nUse the exact customer and service group in the authoritative catalog. A discount may differ across scaffolding, safety and consultation. Missing means undecided and must never become zero automatically. Administration must enter a value or explicitly approve zero before submission.\n## Overrides and history\nA quotation-only discount override requires a reason and creates a new content revision. Save it to future customer quotations only when administration explicitly selects that option. Record original and replacement discount, actor, reason and time. Master data changes do not silently alter historical snapshots. The assistant cannot approve discount changes on behalf of administration.",
+    "version": "demo-v1",
+    "synthetic_demo": true
+  },
+  {
+    "document_id": "policy-workflow",
+    "title": "Review and approval",
+    "scope_key": "global",
+    "text": "## Responsibility\nEngineering selects service codes and billable quantities. Administration reviews prices, discounts and required customer/project details, then submits a complete revision. Only the engineer role can approve or request changes. Final PDF generation requires current engineering approval.\n## Revision control\nApproved content must not be edited in place. Administration creates a new draft revision with a reason and renewed engineering approval is required. A stale revision cannot authorize an action. Export is artifact storage and does not mean the quotation was emailed or accepted by the customer.",
+    "version": "demo-v1",
+    "synthetic_demo": true
+  },
+  {
+    "document_id": "policy-pricing",
+    "title": "Authoritative pricing",
+    "scope_key": "global",
+    "text": "## Financial authority\nExact catalog lookup supplies base prices and customer/service-group discounts. Decimal calculation code supplies rounded line totals, subtotal, tax and final total. Knowledge retrieval and the LLM are never a price source. The quote stores the selected price version, discount and tax policy snapshot.\n## Units and display\nPlans and visits require positive whole quantities. Consultation hours can be fractional. Floor numbers, dimensions and opening counts from free text must not be interpreted as billable quantities. The customer document shows discounted unit and line prices, not the internal discount breakdown. Do not infer profitability without cost data.",
+    "version": "demo-v1",
+    "synthetic_demo": true
+  },
+  {
+    "document_id": "policy-terms",
+    "title": "Demo quotation terms",
+    "scope_key": "global",
+    "text": "## Validity and payment\nThe fictional template has a default quotation validity of thirty days from its issue date. A validity change requires an explicit decision and audit reason. No payment schedule, deposit, cancellation fee or warranty duration is defined in this synthetic policy; ask administration rather than inventing one.\n## Language and boundaries\nCustomer quotation output is Hebrew with right-to-left layout. The workspace and code are English. The system prepares service quotations, not tax invoices or engineering designs. All company, customer and knowledge data in this project is fictional and educational.",
+    "version": "demo-v1",
+    "synthetic_demo": true
+  }
+]

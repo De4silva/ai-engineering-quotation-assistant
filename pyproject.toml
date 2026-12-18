@@ -16,4 +16,4 @@ test = ["httpx>=0.27,<1"]
 include = ["app*"]
 
 [tool.setuptools.package-data]
-app = ["data/*.csv", "data/*.sql", "static/*"]
+app = ["data/*.csv", "data/*.sql", "data/*.json", "static/*"]

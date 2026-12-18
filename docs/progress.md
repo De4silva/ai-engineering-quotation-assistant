@@ -17,13 +17,15 @@ See [managed workflow acceptance](verification-managed-workflow.md), [runtime re
 
 ## Current branch changes
 
-PR #2 removes an optional nested Docker feature that prevented Codespaces startup, documents cloud acceptance, and updates the refresh control to reread selected quotation details. The refresh UX correction awaits live acceptance after loading the new script. The Codespace is a private development preview, not production hosting.
+PR #2 is merged and the cloud checkout was synchronized. The refresh UX correction awaits browser acceptance after the new script is loaded. The Codespace remains a private development preview.
+
+PR #3 adds 11 synthetic knowledge documents, section-aware chunks, versioned citations, Gemini embedding adapter, private pgvector storage and scoped authenticated retrieval. 65 tests and Docker CI passed. Real Gemini embedding access is verified; 11 active documents and 22 chunks are stored in managed pgvector. Live development evaluation recalled the expected document in all 22 answerable cases at top five. All eight unanswerable cases returned context, so answerability and grounded-answer quality remain unverified. See [RAG verification](verification-rag-foundation.md).
 
 ## Requirement and grading tracker
 
 | Item | Weight | Remaining |
 | --- | --- | --- |
-| RAG | 20% | Knowledge corpus, chunking, embeddings, pgvector, retrieval/citations, insufficient-info behavior, evaluation |
+| RAG | 20% | Real embedding/ingestion/retrieval and development Recall@5 verified; authenticated API acceptance, grounded answers, refusal quality and held-out evaluation pending |
 | LangChain agent/tools | 20% | Actual agent, >=3 tools including external API/MCP, execution evidence |
 | Structured output | Mandatory | API Pydantic schemas exist; validated agent output pending |
 | External integration | 20% | Google Drive authentication, upload/link, retry behavior and real end-to-end test |
@@ -33,12 +35,12 @@ PR #2 removes an optional nested Docker feature that prevented Codespaces startu
 
 ## Next
 
-1. Merge the reviewed cloud-runtime/refresh correction when authorized and verify the updated refresh interaction.
+1. Merge PR #3 after authorization; verify authenticated retrieval and the refresh control after a fresh app sign-in.
 2. Build the synthetic knowledge corpus, RAG pipeline and LangChain structured-output agent.
-3. Obtain Gemini credentials when real model calls are ready; never paste credentials in chat.
+3. Gemini credentials and real embedding calls are verified; next select and test the chat model for grounded agent responses.
 4. Implement and visually verify Hebrew PDFs, configure Drive integration, test deployment after budget/access approval.
 5. Execute evaluation and finish all required deliverables. Instructor approval for the non-furniture scenario remains a separate prerequisite.
 
 ## User prerequisites
 
-Supabase project, demo users and the two Codespaces secrets are configured and verified. PR #2 merge approval remains pending. Gemini credentials, Google Drive authorization and hosting access/budget are still needed at their integration milestones. No paid resource is authorized by this tracker.
+Supabase project, demo users and the two Codespaces secrets are configured and verified. PR #2 was authorized and merged. Gemini is configured and verified. PR #3 merge authorization, Google Drive authorization and hosting access/budget remain prerequisites at their milestones. No paid resource is authorized by this tracker.
