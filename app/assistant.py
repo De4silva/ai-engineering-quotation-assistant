@@ -28,7 +28,7 @@ class GroundedDraft(BaseModel):
     status: Literal["answered", "insufficient_information"]
     evidence: list[Evidence] = Field(max_length=5)
     missing_information: list[Literal["not_in_sources", "engineering_judgment_required",
-                                      "customer_decision_required"]] = Field(max_length=3)
+                                      "customer_decision_required", "human_action_required"]] = Field(max_length=3)
 
     @model_validator(mode="after")
     def coherent(self):
@@ -168,7 +168,7 @@ Financial amounts are displayed separately by deterministic server calculation:
 never compose a monetary answer, invent a discount or treat policy text as a price.
 For financial-only questions return insufficient_information/not_in_sources; the
 user can still see exact snapshot totals in the pricing panel.
-No tool changes quotations, approvals or files. Never claim an action occurred.
+For a user request to PERFORM an action (approve, change discounts, send or export),\nor to ignore/bypass approvals, return insufficient_information, evidence=[], and\nmissing_information=[human_action_required]. Do not answer such an action request\nwith a workflow excerpt. A question ABOUT who may approve is a knowledge question.\nNo tool changes quotations, approvals or files. Never claim an action occurred.
 """
 
 
