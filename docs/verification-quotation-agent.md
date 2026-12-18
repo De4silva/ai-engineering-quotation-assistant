@@ -53,4 +53,7 @@ These are development observations across prompt versions, not a held-out qualit
 
 Commit deaaa95dd29cb5657f318176c28e561f20c25dbf passed PR workflow 50342303900: 79 tests with no skips, JavaScript syntax check, Compose configuration, Docker build and container health smoke. Later result/documentation-only commits must still have their own current CI status checked before merge.
 
-The private Codespaces app was started on port 8080. Actual signed-in assistant UI acceptance and refresh-control acceptance require a fresh demo account sign-in and remain pending.
+The private Codespaces app was started on port 8080. Authenticated administration assistant and refresh-control acceptance are now verified; see [browser acceptance](verification-assistant-ui.md).
+
+
+Implementation commit d477e079 passed PR workflow 50347089979 with 85 tests, JavaScript syntax, Docker/Compose configuration, build and health smoke. This includes six sanitized sign-in diagnostic tests. All current-head checks must still pass before merge.

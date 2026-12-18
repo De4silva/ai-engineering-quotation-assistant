@@ -89,11 +89,14 @@ Compose includes a local-to-the-cloud PostgreSQL service and named volume. Set a
 | Managed database and Auth | Real Supabase connections and both-role workflow verified |
 | Codespaces | Real cloud execution verified; restart preserves repository/database data |
 | Embeddings/retrieval | Real API, managed pgvector and development Recall@5 recorded |
-| Agent tools/output | CI orchestration and a complete positive live smoke verified; broader evaluation and UI acceptance pending |
+| Agent tools/output | CI orchestration, live development cases and authenticated assistant UI/refresh verified; broader frozen/held-out evaluation pending |
 | Model compatibility | Model listing did not guarantee inference access; tested 404/503/504 failures before successful Flash-Lite inference |
 | Hebrew PDF / Drive | Pending |
 | Production hosting | Pending access/budget review and deployment acceptance |
 
 ## Remaining deliverables
 
-Implement and visually verify Hebrew RTL PDFs, reviewed scope content and exclusions, Drive export with retry/idempotency, authenticated UI acceptance, full development and held-out answer evaluation, full-stack Compose and production deployment. Complete the architecture/documentation walkthrough and submission review against every course deliverable. No paid resources are authorized by these setup instructions.
+Implement and visually verify Hebrew RTL PDFs, reviewed scope content and exclusions, Drive export with retry/idempotency, remaining role/missing-data browser cases, full development and held-out answer evaluation, full-stack Compose and production deployment. Complete the architecture/documentation walkthrough and submission review against every course deliverable. No paid resources are authorized by these setup instructions.
+
+
+Authenticated assistant/refresh evidence is recorded in [assistant UI acceptance](docs/verification-assistant-ui.md). Known Supabase sign-in error codes map to fixed safe messages; provider bodies, passwords and refresh tokens are not returned as diagnostics. Field-validation feedback identifies incomplete/invalid form input. See tests/test_signin_diagnostics.py and the current CI run for executed checks.
