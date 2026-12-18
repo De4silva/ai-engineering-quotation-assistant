@@ -1,6 +1,6 @@
 # Read-only quotation assistant
 
-The agent uses LangChain create_agent, four server-bound tools and a Pydantic GroundedDraft through ToolStrategy. Initial chat model: gemini-3.8-flash; real availability and quality must be measured before acceptance.
+The agent uses LangChain create_agent, four server-bound tools and a Pydantic GroundedDraft through ToolStrategy. Initial chat model: gemini-3.1-flash-lite; complete live four-tool structured-answer smoke verified. Semantic quality must be measured separately.
 
 ## Tool boundary
 
@@ -9,7 +9,7 @@ The agent uses LangChain create_agent, four server-bound tools and a Pydantic Gr
 - calculate_quote: existing Decimal calculation, including explicit missing decisions.
 - validate_quote: required project/customer fields, discount decisions and workflow status.
 
-Tools have no model-supplied business parameters and cannot write, approve or export. The server loads the quotation after authentication and rejects stale revisions before the provider call and changed snapshots before returning results. All four tools must execute for a response to pass validation. Repeated tool results are cached per request; maximum eight tool executions, graph recursion limit 12, model request timeout 60 seconds, provider retries disabled, two simultaneous requests per process. These are bounded development controls, not a complete production abuse or quota management system.
+Tools have no model-supplied business parameters and cannot write, approve or export. The server loads the quotation after authentication and rejects stale revisions before the provider call and changed snapshots before returning results. All four tools must execute for a response to pass validation. Repeated tool results are cached per request; maximum eight tool executions, graph recursion limit 12, model request timeout 30 seconds, provider retries disabled, two simultaneous requests per process. These are bounded development controls, not a complete production abuse or quota management system.
 
 ## Structured answer and grounding
 
@@ -30,3 +30,7 @@ CI runs synthetic LangChain orchestration, citation, missing-discount, stale/con
 - https://docs.langchain.com/oss/python/langchain/agents
 - https://docs.langchain.com/oss/python/langchain/structured-output
 - https://docs.langchain.com/oss/python/integrations/chat/google_generative_ai
+
+For execution evidence and limitations see [agent verification](verification-quotation-agent.md). Run real evaluation explicitly with `python -m evaluations.run_assistant --limit 3`; it stops at the first provider error and never writes stored quotations. The 30-case corpus is a development set, not held-out evidence.
+
+- https://ai.google.dev/gemini-api/docs/models/gemini-3.1-flash-lite

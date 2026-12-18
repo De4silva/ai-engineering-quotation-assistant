@@ -7,7 +7,7 @@ from app.knowledge import GeminiEmbedder, KnowledgeStore
 from app.pricing import PricingError
 from app.workflow import QuoteRevision
 
-CHAT_MODEL = "gemini-3.8-flash"
+CHAT_MODEL = "gemini-3.1-flash-lite"
 REQUIRED_TOOLS = {"retrieve_service_knowledge", "get_pricing_context",
                   "calculate_quote", "validate_quote"}
 
@@ -178,7 +178,7 @@ def make_model():
         raise AssistantError("GEMINI_API_KEY is not configured")
     from langchain_google_genai import ChatGoogleGenerativeAI
     return ChatGoogleGenerativeAI(model=CHAT_MODEL, api_key=key, vertexai=False,
-        thinking_level="low", max_tokens=4096, timeout=60, max_retries=0)
+        thinking_level="low", max_tokens=4096, timeout=30, max_retries=0)
 
 
 def run_assistant(quote, question, repository, *, model=None, store=None, embedder=None):
