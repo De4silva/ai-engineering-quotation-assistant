@@ -17,6 +17,7 @@ function signout(){token="";role="";selectedQuote=null;workspaceData=null;
   $("workspace").hidden=true;$("signin").hidden=false;$("logout").hidden=true;
   $("detail").replaceChildren(el("h2","Quotation details"));$("quotes").replaceChildren();$("services").replaceChildren();}
 $("logout").onclick=signout;
+$("login").addEventListener("invalid",()=>notice("Enter a valid email address and password for your assigned application account."),true);
 $("login").onsubmit=async event=>{
   event.preventDefault();const form=event.currentTarget,button=form.querySelector("button");button.disabled=true;
   try{const data=new FormData(form),session=await api("/api/session/login",{email:data.get("email"),password:data.get("password")});
