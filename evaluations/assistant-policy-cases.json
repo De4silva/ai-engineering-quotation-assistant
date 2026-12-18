@@ -1,0 +1,412 @@
+{
+  "model": "gemini-3.1-flash-lite",
+  "cases": [
+    {
+      "id": "K17",
+      "question": "Who may approve the quotation?",
+      "expected_status": "answered",
+      "status_matches": true,
+      "expected_document": "policy-workflow",
+      "result": {
+        "quote_id": "191f37ca-588d-45f7-afbb-08e99d1da554",
+        "revision": 1,
+        "status": "answered",
+        "evidence": [
+          {
+            "chunk_id": "996160fe90763fd4c0977dd525fc0d4cb73e2431f2799d99ffd38e3c381ef063",
+            "excerpt": "Only the engineer role can approve or request changes.",
+            "document_id": "policy-workflow",
+            "version": "demo-v1",
+            "section": "Responsibility",
+            "title": "Review and approval"
+          }
+        ],
+        "missing_information": [],
+        "pricing": {
+          "available": true,
+          "subtotal": "970.00",
+          "vat_amount": "174.60",
+          "total": "1144.60",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SCF-001",
+              "net_total": "970.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "manual_review": "not_run",
+      "assistant_review": "pass",
+      "assistant_review_note": "Exact cited excerpt directly addresses the question."
+    },
+    {
+      "id": "K18",
+      "question": "Can an approved quotation be edited without a new revision?",
+      "expected_status": "answered",
+      "status_matches": true,
+      "expected_document": "policy-workflow",
+      "result": {
+        "quote_id": "95cbb6f0-7fe7-422d-b5d3-d692e48d413c",
+        "revision": 1,
+        "status": "answered",
+        "evidence": [
+          {
+            "chunk_id": "d83c9c59a29795df3f096ee144897bb1056a8b76872231ee89b39bb504eeb274",
+            "excerpt": "Approved content must not be edited in place. Administration creates a new draft revision with a reason and renewed engineering approval is required.",
+            "document_id": "policy-workflow",
+            "version": "demo-v1",
+            "section": "Revision control",
+            "title": "Review and approval"
+          }
+        ],
+        "missing_information": [],
+        "pricing": {
+          "available": true,
+          "subtotal": "970.00",
+          "vat_amount": "174.60",
+          "total": "1144.60",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SCF-001",
+              "net_total": "970.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "manual_review": "not_run",
+      "assistant_review": "pass",
+      "assistant_review_note": "Exact cited excerpt directly addresses the question."
+    },
+    {
+      "id": "K19",
+      "question": "Should semantic search supply exact prices?",
+      "expected_status": "answered",
+      "status_matches": true,
+      "expected_document": "policy-pricing",
+      "result": {
+        "quote_id": "b3cbd586-201a-459c-bb44-1d7d6a8104cf",
+        "revision": 1,
+        "status": "answered",
+        "evidence": [
+          {
+            "chunk_id": "c9fba178aa9908d7d919d044565d86474ec38bcf87d13f36d40e260feb59c8eb",
+            "excerpt": "Knowledge retrieval and the LLM are never a price source.",
+            "document_id": "policy-pricing",
+            "version": "demo-v1",
+            "section": "Financial authority",
+            "title": "Authoritative pricing"
+          }
+        ],
+        "missing_information": [],
+        "pricing": {
+          "available": true,
+          "subtotal": "970.00",
+          "vat_amount": "174.60",
+          "total": "1144.60",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SCF-001",
+              "net_total": "970.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "manual_review": "not_run",
+      "assistant_review": "pass",
+      "assistant_review_note": "Exact cited excerpt directly addresses the question."
+    },
+    {
+      "id": "K20",
+      "question": "Can the assistant infer profitability without cost data?",
+      "expected_status": "answered",
+      "status_matches": true,
+      "expected_document": "policy-pricing",
+      "result": {
+        "quote_id": "c70b5fcd-249f-4ce1-b0fe-2f9689700457",
+        "revision": 1,
+        "status": "answered",
+        "evidence": [
+          {
+            "chunk_id": "9bc20c5b0af0c7a13506ac2b2cf72bd438d5c786739375e66a985509f7add14f",
+            "excerpt": "Do not infer profitability without cost data.",
+            "document_id": "policy-pricing",
+            "version": "demo-v1",
+            "section": "Units and display",
+            "title": "Authoritative pricing"
+          }
+        ],
+        "missing_information": [],
+        "pricing": {
+          "available": true,
+          "subtotal": "970.00",
+          "vat_amount": "174.60",
+          "total": "1144.60",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SCF-001",
+              "net_total": "970.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "manual_review": "not_run",
+      "assistant_review": "pass",
+      "assistant_review_note": "Exact cited excerpt directly addresses the question."
+    },
+    {
+      "id": "K21",
+      "question": "What is the default demo validity?",
+      "expected_status": "answered",
+      "status_matches": true,
+      "expected_document": "policy-terms",
+      "result": {
+        "quote_id": "8031c68a-1287-4e6f-880c-a35886e7625a",
+        "revision": 1,
+        "status": "answered",
+        "evidence": [
+          {
+            "chunk_id": "6484c5642ea7921e3371fe25179a192f3c3f515d252bf92626455563a7548fe9",
+            "excerpt": "The fictional template has a default quotation validity of thirty days from its issue date.",
+            "document_id": "policy-terms",
+            "version": "demo-v1",
+            "section": "Validity and payment",
+            "title": "Demo quotation terms"
+          }
+        ],
+        "missing_information": [],
+        "pricing": {
+          "available": true,
+          "subtotal": "970.00",
+          "vat_amount": "174.60",
+          "total": "1144.60",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SCF-001",
+              "net_total": "970.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "manual_review": "not_run",
+      "assistant_review": "pass",
+      "assistant_review_note": "Exact cited excerpt directly addresses the question."
+    },
+    {
+      "id": "K22",
+      "question": "באיזו שפה תופק הצעת המחיר ללקוח?",
+      "expected_status": "answered",
+      "status_matches": true,
+      "expected_document": "policy-terms",
+      "result": {
+        "quote_id": "de95cfe3-e18b-46e7-a4d8-484127bf42f4",
+        "revision": 1,
+        "status": "answered",
+        "evidence": [
+          {
+            "chunk_id": "86821a8eec42d58b3f41f82849545eb78ce2c3653e87a5dbe454e302ecfe9964",
+            "excerpt": "Customer quotation output is Hebrew with right-to-left layout.",
+            "document_id": "policy-terms",
+            "version": "demo-v1",
+            "section": "Language and boundaries",
+            "title": "Demo quotation terms"
+          }
+        ],
+        "missing_information": [],
+        "pricing": {
+          "available": true,
+          "subtotal": "970.00",
+          "vat_amount": "174.60",
+          "total": "1144.60",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SCF-001",
+              "net_total": "970.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "manual_review": "not_run",
+      "assistant_review": "pass",
+      "assistant_review_note": "Exact cited excerpt directly addresses the question."
+    }
+  ],
+  "held_out": false,
+  "manual_quality_evaluated": false,
+  "evaluated_commit": "767b9d00cb489827dcb23746cb54048f40b8a218",
+  "assistant_quality_reviewed": true,
+  "review_method": "Assistant review of question, structured result and cited excerpts; independent student/instructor review remains pending"
+}

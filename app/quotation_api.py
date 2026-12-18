@@ -85,6 +85,27 @@ def execute(repo, operation, actor, quote_id=None, **kwargs) -> dict:
         raise HTTPException(503, "Database operation failed; no changes committed") from None
 
 
+def sign_in_failure(response):
+    """Map only known error codes; never return provider messages or diagnostics."""
+    try:
+        payload = response.json()
+    except ValueError:
+        payload = {}
+    code = (payload.get("error_code") or payload.get("code")) if isinstance(payload, dict) else None
+    known = {
+        "invalid_credentials": (401, "Email or password was not accepted. Use your assigned application account."),
+        "email_not_confirmed": (403, "This application account needs email confirmation in Supabase Authentication."),
+        "email_provider_disabled": (503, "Email/password sign-in is disabled for this project."),
+        "user_banned": (403, "This application account is disabled. Contact the project administrator."),
+        "over_request_rate_limit": (429, "Too many sign-in attempts. Wait before trying again."),
+    }
+    if isinstance(code, str) and code in known:
+        return HTTPException(*known[code])
+    if response.status_code == 429:
+        return HTTPException(429, "Too many sign-in attempts. Wait before trying again.")
+    return HTTPException(503, "The sign-in service could not complete this request. Check the project authentication configuration.")
+
+
 @router.post("/api/session/login")
 def login(data: Login):
     url = os.getenv("SUPABASE_URL", "").rstrip("/")
@@ -93,16 +114,20 @@ def login(data: Login):
         raise HTTPException(503, "Supabase sign-in is not configured")
     try:
         response = httpx.post(url + "/auth/v1/token?grant_type=password",
-            headers={"apikey": public_key}, json={"email": data.email, "password": data.password},
+            headers={"apikey": public_key}, json={"email": data.email.strip(), "password": data.password},
             timeout=15)
         if response.status_code != 200:
-            raise HTTPException(401, "Sign-in failed")
+            raise sign_in_failure(response)
         payload = response.json()
+        token, expires = payload["access_token"], payload["expires_in"]
+        if not isinstance(token, str) or not token or type(expires) is not int or expires <= 0:
+            raise ValueError("Invalid session response")
         # Do not return refresh tokens. UI keeps only access token in memory.
-        return {"access_token": payload["access_token"], "expires_in": payload["expires_in"]}
+        return {"access_token": token, "expires_in": expires}
     except httpx.HTTPError:
         raise HTTPException(503, "Sign-in service is unavailable") from None
-
+    except (ValueError, KeyError, TypeError):
+        raise HTTPException(503, "Sign-in service returned an invalid session response") from None
 
 @router.get("/api/session/me")
 def me(actor: Actor = Depends(current_actor)):

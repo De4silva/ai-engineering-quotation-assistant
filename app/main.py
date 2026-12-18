@@ -138,3 +138,6 @@ app.include_router(quotation_router)
 
 from app.knowledge_api import router as knowledge_router
 app.include_router(knowledge_router)
+
+from app.assistant_api import router as assistant_router
+app.include_router(assistant_router)

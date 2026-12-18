@@ -8,10 +8,10 @@
 <main><p id="notice" role="status" aria-live="polite"></p>
 <section id="signin"><h2>Sign in to your workspace</h2>
 <p>Use your assigned engineering or administration account.</p>
-<form id="login"><label>Email<input name="email" type="email" autocomplete="username" required></label>
+<form id="login"><label>Email<input name="email" type="email" autocomplete="username" placeholder="administration@example.com" required></label>
 <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
 <button type="submit">Sign in</button></form>
-<p>Sign-in requires the project's Supabase configuration. No account is created by this form.</p></section>
+<p>Demo accounts: administration@example.com or engineer@example.com. Use the password set for that user in Supabase Authentication.</p></section>
 <div id="workspace" hidden><p id="identity"></p>
 <section id="newquote" hidden><h2>New quotation request</h2><form id="create">
 <label>Customer<select id="customer" required></select></label>

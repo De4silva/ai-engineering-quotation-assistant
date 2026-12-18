@@ -17,6 +17,7 @@ function signout(){token="";role="";selectedQuote=null;workspaceData=null;
   $("workspace").hidden=true;$("signin").hidden=false;$("logout").hidden=true;
   $("detail").replaceChildren(el("h2","Quotation details"));$("quotes").replaceChildren();$("services").replaceChildren();}
 $("logout").onclick=signout;
+$("login").addEventListener("invalid",()=>notice("Enter a valid email address and password for your assigned application account."),true);
 $("login").onsubmit=async event=>{
   event.preventDefault();const form=event.currentTarget,button=form.querySelector("button");button.disabled=true;
   try{const data=new FormData(form),session=await api("/api/session/login",{email:data.get("email"),password:data.get("password")});
@@ -89,6 +90,26 @@ async function show(id){
     actionButton("Approve this revision",()=>action("approve")),
     actionButton("Request changes",()=>reasonAction("request-changes")));
   if(role==="administration" && q.status==="Approved")panel.append(actionButton("Create new draft revision",()=>reasonAction("revise")));
+  const ai=el("section"), aiForm=el("form"), question=el("textarea"), output=el("div");
+  ai.append(el("h3","Quotation assistant"),el("p","Read-only draft assistance with source excerpts. Prices below come from the saved quotation."));
+  question.required=true;question.maxLength=2000;question.setAttribute("aria-label","Question about this quotation");
+  question.placeholder="For example: What is included and excluded for these services?";
+  const ask=el("button","Ask assistant");ask.type="submit";aiForm.append(question,ask);ai.append(aiForm,output);panel.append(ai);
+  aiForm.onsubmit=async event=>{
+    event.preventDefault();ask.disabled=true;output.replaceChildren(el("p","Checking sources and quotation…"));
+    try{
+      const result=await api("/api/quotes/"+q.quote_id+"/assist",{expected_revision:q.revision,question:question.value});
+      if(selectedQuote?.quote_id!==q.quote_id || selectedQuote?.revision!==q.revision)return;
+      output.replaceChildren(el("p",result.status==="answered"?"Source excerpts for review":"Insufficient information in the approved sources."));
+      for(const evidence of result.evidence){
+        output.append(el("blockquote",evidence.excerpt),el("p","Source: "+evidence.title+" · "+evidence.version+" · "+evidence.section+" · "+evidence.chunk_id.slice(0,12)));
+      }
+      if(result.missing_information.length)output.append(el("p","Needs clarification: "+result.missing_information.map(x=>({not_in_sources:"More approved source information",engineering_judgment_required:"Engineering review",customer_decision_required:"Customer decision",human_action_required:"An authorized person must perform this action"}[x])).join(", ")));
+      if(result.pricing.available)output.append(el("p","Saved quotation: subtotal "+result.pricing.subtotal+" · VAT "+result.pricing.vat_amount+" · total "+result.pricing.total+" "+result.pricing.currency));
+      if(result.validation.missing_fields.length)output.append(el("p","Missing fields: "+result.validation.missing_fields.join(", ")));
+      output.append(el("p",result.warning),el("p","Checks completed: "+result.tool_trace.map(t=>({retrieve_service_knowledge:"Knowledge search",get_pricing_context:"Saved pricing",calculate_quote:"Price calculation",validate_quote:"Completeness check"}[t.tool])).join(", ")));
+    }catch(error){output.replaceChildren(el("p",error.message));}finally{ask.disabled=false;}
+  };
   const audit=el("details");audit.append(el("summary","Activity history"));
   const history=el("ul");q.audit.forEach(a=>history.append(el("li",a.timestamp+" · "+a.action+" · revision "+a.revision+(a.reason?" · "+a.reason:""))));audit.append(history);panel.append(audit);
 }
