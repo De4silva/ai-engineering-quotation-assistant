@@ -1,0 +1,60 @@
+{
+  "quote_id": "1ff10f16-d33d-43a4-a19b-151c59c939ae",
+  "revision": 1,
+  "status": "answered",
+  "evidence": [
+    {
+      "chunk_id": "ef6b5349ba6bf3ced590b45b89bb2e725f83ef161476077c2af53a543f50dc94",
+      "excerpt": "Synthetic scope for scaffold plans (SCF-001 stairwell, SCF-003 facade): an engineering plan and execution details for the configuration selected by the engineer. Maximum span or size must be specified by the engineer for the project.",
+      "document_id": "service-scaffolds",
+      "version": "demo-v1",
+      "section": "Included scope",
+      "title": "Scaffold plans"
+    }
+  ],
+  "missing_information": [],
+  "pricing": {
+    "available": true,
+    "subtotal": "970.00",
+    "vat_amount": "174.60",
+    "total": "1144.60",
+    "currency": "ILS",
+    "calculation_policy": "line-net-half-up-v1",
+    "lines": [
+      {
+        "service_code": "SCF-001",
+        "net_total": "970.00"
+      }
+    ]
+  },
+  "validation": {
+    "missing_fields": [],
+    "pricing_complete": true,
+    "status": "Draft",
+    "approval_changed": false
+  },
+  "tool_trace": [
+    {
+      "tool": "retrieve_service_knowledge",
+      "cached": false
+    },
+    {
+      "tool": "get_pricing_context",
+      "cached": false
+    },
+    {
+      "tool": "calculate_quote",
+      "cached": false
+    },
+    {
+      "tool": "validate_quote",
+      "cached": false
+    }
+  ],
+  "synthetic_demo": true,
+  "read_only": true,
+  "warning": "Source excerpts are draft assistance. Administration and engineering review remain required.",
+  "evaluated_commit": "f8347def049ec1ee79fecc5b002c7eded25952e2",
+  "model": "gemini-3.1-flash-lite",
+  "model_override": true
+}
