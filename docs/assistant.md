@@ -34,3 +34,5 @@ CI runs synthetic LangChain orchestration, citation, missing-discount, stale/con
 For execution evidence and limitations see [agent verification](verification-quotation-agent.md). Run real evaluation explicitly with `python -m evaluations.run_assistant --limit 3`; it stops at the first provider error and never writes stored quotations. The 30-case corpus is a development set, not held-out evidence.
 
 - https://ai.google.dev/gemini-api/docs/models/gemini-3.1-flash-lite
+
+Schema validation errors may be returned to the model for correction within the existing graph recursion limit. The server still checks all citations and required tools after structured output; a failure never writes the quotation.

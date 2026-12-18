@@ -84,6 +84,21 @@ class AssistantTests(unittest.TestCase):
         self.assertEqual(embedder.questions, [("What is included?", True)])
         self.assertEqual(store.scopes, {"scaffold-plan", "railing-plan"})
 
+    def test_invalid_structured_refusal_is_repaired_within_graph_budget(self):
+        model = scripted_answer()
+        model.responses[1] = AIMessage(content="", tool_calls=[{
+            "name": "GroundedDraft", "id": "invalid",
+            "args": {"status": "insufficient_information", "evidence": [], "missing_information": []}}])
+        model.responses.append(AIMessage(content="", tool_calls=[{
+            "name": "GroundedDraft", "id": "repaired",
+            "args": {"status": "insufficient_information", "evidence": [],
+                     "missing_information": ["engineering_judgment_required"]}}]))
+        result = run_assistant(quote(), "Calculate a structural load.", None, model=model,
+                               store=Store(), embedder=Embeddings())
+        self.assertEqual(model.calls, 3)
+        self.assertEqual(result["status"], "insufficient_information")
+        self.assertEqual(result["evidence"], [])
+
     def test_missing_discount_never_becomes_zero(self):
         q = quote("DEMO-005")
         self.assertFalse(calculation(q)["available"])

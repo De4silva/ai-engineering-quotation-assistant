@@ -160,7 +160,7 @@ For knowledge questions choose up to five short, relevant, EXACT contiguous exce
 from retrieved source text, with its chunk_id. Do not paraphrase. An answer is a
 selection of source excerpts, not a newly written contractual commitment.
 Return answered only when those excerpts directly answer the complete question.
-Similar context is not proof that the answer exists. Otherwise return
+For a request for a site-specific safe crane capacity or structural load, the correct\noutput is status=insufficient_information, evidence=[],\nmissing_information=[engineering_judgment_required]. Do not quote general policy as\nan answer to a site-specific engineering calculation.\nSimilar context is not proof that the answer exists. Otherwise return
 insufficient_information, no evidence, and an appropriate missing_information code.
 Do not claim structural safety, dimensions, loads, real company facts, guarantees,
 or unspecified contractual terms. These require engineering judgment or source data.
@@ -190,7 +190,7 @@ def run_assistant(quote, question, repository, *, model=None, store=None, embedd
     try:
         agent = create_agent(model=model if model is not None else make_model(),
             tools=session.tools(), system_prompt=SYSTEM_PROMPT,
-            response_format=ToolStrategy(GroundedDraft, handle_errors=False))
+            response_format=ToolStrategy(GroundedDraft, handle_errors=True))
         state = agent.invoke({"messages": [{"role": "user", "content": question}]},
                              config={"recursion_limit": 12})
         return session.checked_result(state["structured_response"])
