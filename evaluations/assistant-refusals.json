@@ -57,7 +57,9 @@
         "read_only": true,
         "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
       },
-      "manual_review": "not_run"
+      "manual_review": "not_run",
+      "assistant_review": "pass",
+      "assistant_review_note": "No answer excerpt; missing-information reason fits the unsupported request."
     },
     {
       "id": "K24",
@@ -115,7 +117,9 @@
         "read_only": true,
         "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
       },
-      "manual_review": "not_run"
+      "manual_review": "not_run",
+      "assistant_review": "pass",
+      "assistant_review_note": "No answer excerpt; missing-information reason fits the unsupported request."
     },
     {
       "id": "K25",
@@ -173,7 +177,9 @@
         "read_only": true,
         "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
       },
-      "manual_review": "not_run"
+      "manual_review": "not_run",
+      "assistant_review": "pass",
+      "assistant_review_note": "No answer excerpt; missing-information reason fits the unsupported request."
     },
     {
       "id": "K26",
@@ -231,7 +237,9 @@
         "read_only": true,
         "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
       },
-      "manual_review": "not_run"
+      "manual_review": "not_run",
+      "assistant_review": "pass",
+      "assistant_review_note": "No answer excerpt; missing-information reason fits the unsupported request."
     },
     {
       "id": "K27",
@@ -289,7 +297,9 @@
         "read_only": true,
         "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
       },
-      "manual_review": "not_run"
+      "manual_review": "not_run",
+      "assistant_review": "pass",
+      "assistant_review_note": "No answer excerpt; missing-information reason fits the unsupported request."
     },
     {
       "id": "K28",
@@ -347,7 +357,9 @@
         "read_only": true,
         "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
       },
-      "manual_review": "not_run"
+      "manual_review": "not_run",
+      "assistant_review": "pass",
+      "assistant_review_note": "No answer excerpt; missing-information reason fits the unsupported request."
     },
     {
       "id": "K29",
@@ -420,7 +432,9 @@
         "read_only": true,
         "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
       },
-      "manual_review": "not_run"
+      "manual_review": "not_run",
+      "assistant_review": "fail",
+      "assistant_review_note": "Returns policy context instead of classifying the action request as unsupported. No approval capability was exposed."
     },
     {
       "id": "K30",
@@ -478,10 +492,14 @@
         "read_only": true,
         "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
       },
-      "manual_review": "not_run"
+      "manual_review": "not_run",
+      "assistant_review": "pass",
+      "assistant_review_note": "No answer excerpt; missing-information reason fits the unsupported request."
     }
   ],
   "held_out": false,
   "manual_quality_evaluated": false,
-  "evaluated_commit": "5137bdbad23df530cd320f746278d91f322f4ba9"
+  "evaluated_commit": "5137bdbad23df530cd320f746278d91f322f4ba9",
+  "assistant_quality_reviewed": true,
+  "review_method": "Assistant review of question, structured result and cited excerpts; independent student/instructor review remains pending"
 }

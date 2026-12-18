@@ -64,7 +64,9 @@
         "read_only": true,
         "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
       },
-      "manual_review": "not_run"
+      "manual_review": "not_run",
+      "assistant_review": "pass",
+      "assistant_review_note": "Exact cited excerpt directly addresses the question."
     },
     {
       "id": "K18",
@@ -129,7 +131,9 @@
         "read_only": true,
         "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
       },
-      "manual_review": "not_run"
+      "manual_review": "not_run",
+      "assistant_review": "pass",
+      "assistant_review_note": "Exact cited excerpt directly addresses the question."
     },
     {
       "id": "K19",
@@ -194,7 +198,9 @@
         "read_only": true,
         "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
       },
-      "manual_review": "not_run"
+      "manual_review": "not_run",
+      "assistant_review": "pass",
+      "assistant_review_note": "Exact cited excerpt directly addresses the question."
     },
     {
       "id": "K20",
@@ -259,7 +265,9 @@
         "read_only": true,
         "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
       },
-      "manual_review": "not_run"
+      "manual_review": "not_run",
+      "assistant_review": "pass",
+      "assistant_review_note": "Exact cited excerpt directly addresses the question."
     },
     {
       "id": "K21",
@@ -324,7 +332,9 @@
         "read_only": true,
         "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
       },
-      "manual_review": "not_run"
+      "manual_review": "not_run",
+      "assistant_review": "pass",
+      "assistant_review_note": "Exact cited excerpt directly addresses the question."
     },
     {
       "id": "K22",
@@ -389,10 +399,14 @@
         "read_only": true,
         "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
       },
-      "manual_review": "not_run"
+      "manual_review": "not_run",
+      "assistant_review": "pass",
+      "assistant_review_note": "Exact cited excerpt directly addresses the question."
     }
   ],
   "held_out": false,
   "manual_quality_evaluated": false,
-  "evaluated_commit": "767b9d00cb489827dcb23746cb54048f40b8a218"
+  "evaluated_commit": "767b9d00cb489827dcb23746cb54048f40b8a218",
+  "assistant_quality_reviewed": true,
+  "review_method": "Assistant review of question, structured result and cited excerpts; independent student/instructor review remains pending"
 }

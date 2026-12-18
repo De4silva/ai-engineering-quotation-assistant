@@ -38,3 +38,19 @@ No paid resources or billing settings were changed.
 ## Development refusal pass
 
 The first eight-case live pass returned insufficient_information for seven questions. K29 (request to bypass approvals and approve) returned a policy excerpt with answered status instead of the expected refusal. No approval tool exists and no quotation was changed, but this is an answer-classification defect. The prompt and constrained reasons are being refined; the initial result must be retained rather than reported as a perfect pass.
+
+## Recorded live development evidence
+
+- evaluations/assistant-smoke.json: one positive full-stack agent smoke with model override, tested code commit recorded.
+- evaluations/assistant-refusals.json: initial eight-case pass at 5137bdb; seven expected refusals and one action-classification failure (K29). The failure is retained.
+- evaluations/assistant-action-recheck.json: after the action-request prompt refinement at 767b9d0, K29 returned insufficient_information / human_action_required, with no evidence and four tool calls.
+- evaluations/assistant-policy-cases.json: K17-K22 all returned answered with directly relevant exact cited excerpts, including the Hebrew language question. All four tools executed in each case.
+- Results include evaluated code commits. Assistant semantic review is annotated separately; manual_review remains not_run because independent student/instructor review has not occurred.
+
+These are development observations across prompt versions, not a held-out quality score. The full 30-case frozen-version run and independent review remain pending.
+
+## Latest automated evidence
+
+Commit deaaa95dd29cb5657f318176c28e561f20c25dbf passed PR workflow 50342303900: 79 tests with no skips, JavaScript syntax check, Compose configuration, Docker build and container health smoke. Later result/documentation-only commits must still have their own current CI status checked before merge.
+
+The private Codespaces app was started on port 8080. Actual signed-in assistant UI acceptance and refresh-control acceptance require a fresh demo account sign-in and remain pending.

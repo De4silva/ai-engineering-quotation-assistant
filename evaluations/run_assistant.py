@@ -2,6 +2,7 @@
 import argparse
 import json
 import time
+import subprocess
 from decimal import Decimal
 from pathlib import Path
 from app.assistant import AssistantError, CHAT_MODEL, run_assistant
@@ -21,6 +22,7 @@ def main():
         parser.error("Use a bounded case count and nonnegative start/pause")
     cases = json.loads(Path("evaluations/knowledge-cases.json").read_text())
     repo = PostgresRepository.from_environment()
+    code_version = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     results = []
     for case in cases[args.start:args.start + args.limit]:
         # In-memory synthetic fixture, not a persisted business quotation.
@@ -42,7 +44,7 @@ def main():
             "manual_review": "not_run"})
         print(json.dumps({"id": case["id"], "status": result["status"],
                           "status_matches": result["status"] == expected_status}), flush=True)
-        Path(args.output).write_text(json.dumps({"model": CHAT_MODEL, "cases": results,
+        Path(args.output).write_text(json.dumps({"model": CHAT_MODEL, "evaluated_commit": code_version, "cases": results,
             "held_out": False, "manual_quality_evaluated": False}, ensure_ascii=False, indent=2))
         if len(results) < args.limit:
             time.sleep(args.pause)
