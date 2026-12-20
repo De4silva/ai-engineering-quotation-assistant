@@ -7,7 +7,7 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     services:
       postgres:
         image: pgvector/pgvector:pg16
@@ -30,7 +30,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-dejavu-core
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-dejavu-core libatomic1
       - run: python -m pip install -e '.[test]'
       - run: python -m unittest discover -s tests -v
       - run: node --check app/static/app.js
@@ -47,3 +47,31 @@ jobs:
           docker compose restart web
           docker compose up --detach --wait --wait-timeout 150 web
           docker compose exec -T -e COMPOSE_DISPOSABLE_SMOKE=1 -e PYTHONPATH=/app web python /tmp/compose_smoke.py verify
+      - name: Install isolated browser-test tooling
+        run: |
+          python -m pip install 'playwright>=1.50,<2'
+          python -m playwright install --with-deps --only-shell chromium
+      - name: Browser workflow, PDF download, export and mobile acceptance
+        shell: bash
+        env:
+          CI_BROWSER_DISPOSABLE: "1"
+        run: |
+          mkdir -p generated/browser-acceptance
+          python -m evaluations.browser_fixture > generated/browser-acceptance/server.log 2>&1 &
+          fixture_pid=$!
+          trap 'kill "$fixture_pid" || true' EXIT
+          for attempt in {1..40}; do
+            if curl --fail --silent http://127.0.0.1:8095/health > /dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          python -m evaluations.browser_acceptance
+      - name: Save synthetic browser acceptance evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-browser-acceptance-${{ github.run_id }}
+          path: generated/browser-acceptance/
+          if-no-files-found: ignore
+          retention-days: 14

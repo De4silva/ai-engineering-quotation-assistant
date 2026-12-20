@@ -46,6 +46,6 @@ Show latest GitHub CI, exact-value/role/revision/export tests and Compose workfl
 
 ## 8. Limits and next decisions
 
-Educational, single-company scope; synthetic data; no structural engineering authority or cost-based profitability claims. Remaining owner acceptance, real Drive OAuth/upload and instructor scenario approval must be stated accurately. Next production work: session management, retention, deployment hardening and business review of wording.
+Educational, single-company scope; synthetic data; no structural engineering authority or cost-based profitability claims. Remaining owner acceptance and real Drive OAuth/upload must be stated accurately. Scenario suitability is assessed in the final grade, not blocked on advance approval. Next production work: session management, retention, deployment hardening and business review of wording.
 
 **Close:** The value is faster quotation preparation with explicit decisions, reliable arithmetic and reviewable evidence. Do not claim measured business savings without a real time/cost study.

@@ -6,7 +6,7 @@ Educational final project for a fictional engineering consultancy. The real-worl
 
 The quotation workflow, real Supabase sign-in, managed persistence, read-only LangChain/Gemini assistance and reviewed Hebrew PDF generation are implemented. Live RAG evidence covers 11 synthetic documents and 22 chunks. Frozen agent status agreement was 30/30 development and 11/12 held-out, with pricing attachments matching in all 42 cases; independent semantic review is pending. Full Compose workflow, vector storage, PDF and restart persistence have passed cloud CI.
 
-Approval-bound Google Drive export with durable duplicate prevention is implemented and tested with simulated providers; owner OAuth authorization and a real upload/link remain pending. Final real-user document acceptance and instructor approval of the engineering scenario must be confirmed. Codespaces is a private development preview, not permanent production hosting. See [requirements/evidence](docs/requirements-traceability.md), [progress](docs/progress.md), [Drive setup](docs/drive-export.md) and [final demo](docs/demo-and-handoff.md).
+Approval-bound Google Drive export with durable duplicate prevention is implemented and tested with simulated providers; owner OAuth authorization and a real upload/link remain pending. Final real-user document acceptance remains. Per the owner, scenario fit is assessed in final grading and requires no separate advance approval. Codespaces is a private development preview, not permanent production hosting. See [requirements/evidence](docs/requirements-traceability.md), [progress](docs/progress.md), [Drive setup](docs/drive-export.md) and [final demo](docs/demo-and-handoff.md).
 
 ## Problem and scope
 
@@ -106,7 +106,7 @@ Persistent data must not depend on the Cloud Run container filesystem. Secrets b
 | FastAPI | Main functionality exposed through backend endpoints |
 | Docker / hosting | Full cloud Compose workflow and restart acceptance; private cloud execution documented |
 
-The non-furniture engineering scenario remains subject to instructor approval under the assignment. Student approval of this specification does not substitute for instructor approval.
+The engineering scenario is selected. Per the project owner's clarification, its fit is assessed in final grading; separate instructor approval is not a precondition to development or submission.
 
 ## Milestones and acceptance
 

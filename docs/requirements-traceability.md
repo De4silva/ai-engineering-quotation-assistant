@@ -1,6 +1,6 @@
 # Course requirements and evidence
 
-Source: the student-supplied **Final Project: AI Business Assistant** assignment. Re-read on 2026-12-20. The assignment has six numbered mandatory sections, six deliverables, and six grading components. The instructor must approve a non-default business scenario; that approval is not established by repository code or student approval.
+Source: the student-supplied **Final Project: AI Business Assistant** assignment. Re-read on 2026-12-20. The assignment has six numbered mandatory sections, six deliverables, and six grading components. The source assignment mentions scenario approval. The owner clarified that scenario fit will be assessed in the final grade and does not require a separate advance approval; it is not a development or submission gate.
 
 ## Mandatory requirements
 

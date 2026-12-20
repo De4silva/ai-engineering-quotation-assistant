@@ -29,13 +29,13 @@ See [original-requirement mapping](requirements-traceability.md) for all six man
 | Scope/unnecessary code | 10% | Single-company educational scope; no engineering design, autonomous writes or speculative platform features |
 | Presentation/docs | 10% | All required locations plus speaker notes/demo/review sheet present; final accuracy check and rehearsal pending |
 
-The assignment allows Docker Compose **or** hosted components. A permanent paid Cloud Run deployment is optional and will not be treated as an extra submission blocker. Instructor approval of the engineering scenario remains unconfirmed.
+The assignment allows Docker Compose **or** hosted components. A permanent paid Cloud Run deployment is optional and will not be treated as an extra submission blocker. Per the owner's clarification, scenario fit is assessed during final grading and no separate instructor approval is required.
 
 ## Autonomous work and remaining owner session
 
 Current changes proceed without incremental owner checks. Merge permission is already granted; tested heads may be merged automatically. No paid resources are authorized.
 
-Finish final-head CI, integrate tested changes and keep the source/evidence current. Near the end, combine the remaining real-user document/PDF check, Google consent/live upload, scenario-approval confirmation and demonstration rehearsal into one owner session. Existing ChatGPT connector consent does not authorize the standalone application's Google connection. Do not request or send secrets in chat.
+Finish final-head CI, integrate tested changes and keep the source/evidence current. Near the end, combine the remaining real-user document/PDF check, Google consent/live upload, demonstration rehearsal into one owner session. Existing ChatGPT connector consent does not authorize the standalone application's Google connection. Do not request or send secrets in chat.
 
 Planned submission window from the owner: around 2026-12-24, exact cutoff unconfirmed. See [handoff plan](demo-and-handoff.md). Keep failed evaluation cases and all pending provider acceptance visible in the final submission.
 
