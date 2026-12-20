@@ -28,7 +28,7 @@ class DatabaseTests(unittest.TestCase):
     def setUp(self):
         # This test DSN points to a disposable CI database.
         with self.repo.connect() as conn:
-            conn.execute("TRUNCATE quotation_app.quotations, quotation_app.master_catalog")
+            conn.execute("TRUNCATE quotation_app.exports, quotation_app.quotations, quotation_app.master_catalog")
         self.repo.initialize(seed_demo=True)
 
     def create(self, customer="DEMO-001", service="SCF-001"):
