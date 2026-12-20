@@ -19,11 +19,25 @@ Configure one company-owned OAuth connection in cloud secret storage:
 - GOOGLE_DRIVE_REFRESH_TOKEN
 - Optional GOOGLE_DRIVE_FOLDER_ID for a folder accessible to that app's authorized connection; otherwise PDFs are created in that account's Drive root.
 
-Use a Google Cloud OAuth client and an owner consent flow requesting `https://www.googleapis.com/auth/drive.file` with offline access. Enable the Drive API and register the exact authorization redirect used by that flow. Keep all tokens and client secrets out of Git, chat and logs. The runtime refreshes access tokens directly with Google over HTTPS; there is no token-entry form in the application. Google OAuth setup/consent is a remaining owner action, not an implemented automatic account-connection wizard.
+Use a Google Cloud OAuth client and an owner consent flow requesting `https://www.googleapis.com/auth/drive.file` with offline access. Enable the Drive API and register the exact authorization redirect used by that flow. Keep all tokens and client secrets out of Git, chat and logs. The runtime refreshes access tokens directly with Google over HTTPS; there is no token-entry form in the application. Google OAuth consent is a remaining owner action. The optional private setup helper below captures the refresh token directly in cloud storage; it does not automate owner consent.
 
 The per-file scope supports files created by or explicitly opened/shared with the app. Supplying an arbitrary folder ID does not grant the app access to it. Do not broaden access to the whole Drive merely to work around folder permissions. Testing-mode consent may expire according to Google policy; handle reauthorization when required. No billing setup is required by this code.
 
 After secrets are configured, restart the cloud runtime, initialize additive schema (`python -m app.database --init-demo`) and sign in as administration. Open an approved revision with reviewed document content; the Drive export button becomes available. Export twice and verify one file, one export audit event, matching Hebrew PDF and a working link. Repeat after a simulated interrupted request to exercise reconciliation. No artifact is sent to a customer or made public by this feature.
+
+## Owner-operated setup helper in Codespaces
+
+The optional `tools/authorize_drive.py` helper completes consent without copying a refresh token into chat, a notebook output or a browser form. It runs separately from the application, for a single owner session, and stops after consent or a ten-minute timeout. It does not upload any document.
+
+1. Enable Google Drive API for the chosen Google Cloud project. Create a **Web application** OAuth client requesting only `https://www.googleapis.com/auth/drive.file`. Configure the consent audience/test account as Google requires. No billing or broader Drive access is authorized by this guide.
+2. Register this exact callback for the existing Codespace: `https://symmetrical-system-5gpj5q4r67rr2vvq5-8096.app.github.dev/oauth/callback`. A different Codespace requires its own exact callback URL.
+3. Store GOOGLE_DRIVE_CLIENT_ID and GOOGLE_DRIVE_CLIENT_SECRET in Codespaces secrets, then restart the terminal/runtime so they are available. Never print them.
+4. In the cloud terminal, install the optional setup libraries with `python -m pip install -e '.[drive-setup]'`. Run `python -m tools.authorize_drive --base-url https://symmetrical-system-5gpj5q4r67rr2vvq5-8096.app.github.dev` and keep port **8096 private**.
+5. Open the one-time owner setup link printed by the helper. Choose the intended Google account and review/approve the per-file permission on Google's page. This is the required owner action; the agent must not assume or manufacture consent.
+6. On success the helper atomically creates `.env.drive` with owner-only file permissions. It never prints the token, logs callback codes or overwrites an existing connection. The file and temporary credential files are ignored by Git and Docker.
+7. Restart the application with `uvicorn app.main:app --host 0.0.0.0 --port 8080 --env-file .env.drive`. Existing database/Supabase/Gemini settings stay in their cloud environment. Use `docker compose --env-file .env.drive up --build --detach --wait` only when intentionally running the isolated Compose database; do not accidentally switch the managed preview to a different database.
+
+The helper uses Google's established OAuth library for state, PKCE and token exchange. It checks the exact per-file scope, writes no credential on declined/invalid state, and refuses to replace an existing credential file. An existing file/connection requires an explicit operator maintenance decision. The private workspace file persists with that Codespace; use provider secret storage for any permanent deployment. Code/library/unit checks do not substitute for a real Google consent/upload acceptance.
 
 ## Executed verification and limits
 
