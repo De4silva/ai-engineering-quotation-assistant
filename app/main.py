@@ -144,3 +144,6 @@ app.include_router(assistant_router)
 
 from app.pdf_api import router as pdf_router
 app.include_router(pdf_router)
+
+from app.export_api import router as export_router
+app.include_router(export_router)

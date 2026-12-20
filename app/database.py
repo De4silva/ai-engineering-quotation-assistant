@@ -66,6 +66,7 @@ class PostgresRepository:
         sql = files("app").joinpath("data/schema.sql").read_text(encoding="utf-8")
         with self.connect() as conn:
             conn.execute(sql)
+            conn.execute(files("app").joinpath("data/exports.sql").read_text(encoding="utf-8"))
             if seed_demo:
                 conn.execute("INSERT INTO quotation_app.master_catalog(singleton, payload) "
                              "VALUES (true, %s) ON CONFLICT DO NOTHING",

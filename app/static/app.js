@@ -176,6 +176,26 @@ function renderDocument(q,panel){
       section.append(actionButton("Prepare draft PDF",()=>generate(true)));
       if(role==="administration" && q.status==="Approved")section.append(actionButton("Prepare approved PDF",()=>generate(false)));
     }
+    if(role==="administration" && q.status==="Approved" && q.document){
+      const driveNote=el("p","Checking Drive connection…");
+      const exportButton=actionButton("Export approved PDF to Drive",async()=>{
+        if(documentDirty){notice("Save document content before export.");return;}
+        exportButton.disabled=true;driveNote.textContent="Exporting approved revision…";
+        try{
+          const result=await api("/api/quotes/"+q.quote_id+"/export-drive",{expected_revision:q.revision});
+          if(selectedQuote?.quote_id!==q.quote_id || selectedQuote?.revision!==q.revision)return;
+          const link=el("a",result.reused?"Open existing Drive PDF":"Open exported Drive PDF");
+          const safeUrl=new URL(result.url);
+          if(safeUrl.origin!=="https://drive.google.com")throw Error("Unexpected export destination.");
+          link.href=safeUrl.href;link.target="_blank";link.rel="noopener";driveNote.replaceChildren(link);
+        }catch(error){driveNote.textContent=error.message;}finally{exportButton.disabled=false;}
+      });
+      exportButton.disabled=true;section.append(exportButton,driveNote);
+      api("/api/integrations/drive").then(status=>{
+        exportButton.disabled=!status.configured;
+        driveNote.textContent=status.configured?"Exports this approved revision only. Repeated requests reuse the same artifact.":"Drive authorization is pending. PDF download is available.";
+      }).catch(error=>{driveNote.textContent=error.message;});
+    }
     section.append(output);
   }
   if(q.document)display(q.document);

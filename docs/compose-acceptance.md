@@ -12,4 +12,4 @@ Compose now uses pgvector/pgvector:pg16, raw libpq password environment handling
 
 Set DEMO_DB_PASSWORD using cloud secret storage. Configure SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY for real sign-in, plus GEMINI_API_KEY for AI. Run `docker compose up --build --detach --wait`. Forward port 8080 privately from the cloud environment. Stop with `docker compose stop`; avoid `down --volumes` for data you intend to keep.
 
-Full-stack CI execution is pending on this change. A green run with the smoke and restart steps is the acceptance gate. No managed data or paid resource is used by this CI workflow.
+Full-stack CI passed at implementation commit 5d535baf (run 50581548182): all 97 tests, workflow/PDF/vector smoke and restart persistence passed. Later changes must keep these checks green. No managed data or paid resource is used by this CI workflow.
