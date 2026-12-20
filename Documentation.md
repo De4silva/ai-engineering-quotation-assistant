@@ -11,7 +11,9 @@ Implemented components:
 - Fifteen synthetic services and five fictional customers.
 - Gemini query/document embeddings, section-aware chunks and active-version scoped pgvector retrieval.
 - Read-only LangChain agent with four tools, Pydantic structured output and exact source excerpt checks.
-- Docker image, Compose configuration, Codespaces setup and GitHub Actions.
+- Reviewed Hebrew document snapshots, embedded-font RTL draft/final PDFs.
+- Explicit administration Drive export with durable byte/ID reservations and completion audit; live OAuth/upload pending.
+- Docker image, full Compose/restart acceptance, Codespaces setup and GitHub Actions.
 
 See [progress](docs/progress.md), [workflow acceptance](docs/verification-managed-workflow.md), [RAG verification](docs/verification-rag-foundation.md) and [agent verification](docs/verification-quotation-agent.md) for executed evidence and outstanding work. File presence alone is not acceptance.
 
@@ -79,7 +81,7 @@ python -m unittest discover -s tests -v
 
 Database integration tests require TEST_DATABASE_URL and intentionally clean test tables. NEVER point TEST_DATABASE_URL at managed/shared data. Without it those database tests skip; CI is the full-suite evidence.
 
-Compose includes a local-to-the-cloud PostgreSQL service and named volume. Set a URL-safe DEMO_DB_PASSWORD before running docker compose up --build in a cloud runtime with Docker. Do not remove the volume unless its data is disposable. Full-stack Compose acceptance, including RAG initialization, remains pending. The current Codespace does not require Docker-in-Docker.
+Compose includes a local-to-the-cloud PostgreSQL service and named volume. Set DEMO_DB_PASSWORD before running docker compose up --build in a cloud runtime with Docker. Do not remove the volume unless its data is disposable. Full-stack Compose acceptance, RAG schema initialization, vector roundtrip, PDF and restart persistence passed cloud CI at 5d535baf; see [Compose evidence](docs/compose-acceptance.md). Real corpus ingestion remains an explicit external API operation. The current Codespace does not require Docker-in-Docker.
 
 ## Challenges and verification
 
@@ -96,10 +98,13 @@ Compose includes a local-to-the-cloud PostgreSQL service and named volume. Set a
 
 ## Remaining deliverables
 
-Complete real-user PDF acceptance, Drive export with retry/idempotency, remaining role/missing-data browser cases, independent semantic review, full-stack Compose and production deployment. Complete the architecture/documentation walkthrough and submission review against every course deliverable. No paid resources are authorized by these setup instructions.
+Complete real-user PDF acceptance, owner Drive authorization/live upload, remaining browser cases and independent semantic review. Full Compose/restart checks passed; permanent production deployment is optional and subject to budget. Complete the architecture/documentation walkthrough and submission review against every course deliverable. No paid resources are authorized by these setup instructions.
 
 
 Authenticated assistant/refresh evidence is recorded in [assistant UI acceptance](docs/verification-assistant-ui.md). Known Supabase sign-in error codes map to fixed safe messages; provider bodies, passwords and refresh tokens are not returned as diagnostics. Field-validation feedback identifies incomplete/invalid form input. See tests/test_signin_diagnostics.py and the current CI run for executed checks.
 
 
 Reviewed Hebrew document editing and PDF details: [PDF verification](docs/verification-hebrew-pdf.md). Administration saves document changes with a reason before submission. Engineering reviews the displayed Hebrew scope, exclusions and terms, then approves the same revision. Use Prepare draft PDF for preview or Prepare approved PDF as administration after approval. Legacy approved quotations need a new draft, a document snapshot and renewed review. Install DejaVu fonts in cloud runtimes; Docker installs them automatically. `QUOTATION_FONT_DIR` optionally selects a trusted local directory containing DejaVuSans.ttf and DejaVuSans-Bold.ttf. Generated PDF links stay in browser memory; reload discards them without deleting saved quotation content.
+
+
+Drive export schema is additive and initialized by `python -m app.database --init-demo`. See [Drive design and authorization](docs/drive-export.md). The API reserves exact bytes and a provider ID before upload; retries reconcile the same file, and completion updates the export journal and quotation audit atomically. No model tool can mutate or export. Credential values stay in cloud secret storage.

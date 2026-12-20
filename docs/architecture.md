@@ -1,6 +1,6 @@
 # Architecture
 
-The private Codespaces preview runs the implemented FastAPI application. Supabase supplies managed PostgreSQL/pgvector and signed role-based authentication. Google Drive export and a permanent production host remain pending.
+The private Codespaces preview runs the implemented FastAPI application. Supabase supplies managed PostgreSQL/pgvector and signed role-based authentication. Approval-bound Drive export is implemented; real Google OAuth/upload acceptance is pending. Permanent production hosting is optional under the assignment's Compose-or-hosting alternative.
 
 ```mermaid
 flowchart TD
@@ -17,6 +17,9 @@ flowchart TD
   RAG --> DB
   API --> PDF["Hebrew draft or approved PDF"]
   PDF --> DB
+  API --> EX["Administration export service"]
+  EX --> DB
+  EX --> DRIVE["Google Drive API - consent pending"]
 ```
 
 ## Boundaries
@@ -30,6 +33,6 @@ flowchart TD
 
 ## Deployment and remaining integration
 
-The cloud preview is development hosting and can stop when idle. GitHub stores source/evidence; managed PostgreSQL persists quotations. Docker CI builds and health-checks the container, while full-stack Compose/RAG acceptance remains pending.
+The cloud preview is development hosting and can stop when idle. GitHub stores source/evidence; managed PostgreSQL persists quotations. Cloud CI builds and starts the full Compose web/pgvector stack, verifies workflow/PDF/vector persistence and checks approval/data after restarting web.
 
-Planned Drive integration will upload an approved PDF, persist export identity and return a link with duplicate prevention. It is not connected by this diagram or by the current PDF endpoint. A permanent host such as Cloud Run still needs access/budget review and deployment acceptance.
+The Drive export service reserves the exact approved PDF and a provider-generated file ID in the private database before upload. Retries reuse that reservation and reconcile a matching remote artifact. Completion and its audit event are committed once. Only administration can request the current approved revision; the model cannot export or change sharing. Real OAuth consent and a real upload/link remain pending. See `docs/drive-export.md`.

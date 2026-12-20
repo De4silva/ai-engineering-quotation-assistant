@@ -4,7 +4,9 @@ Educational final project for a fictional engineering consultancy. The real-worl
 
 ## Status
 
-Cloud development, managed PostgreSQL persistence, real Supabase sign-in for both roles, and the browser workflow from engineering request through administration pricing to engineer approval are verified. RAG retrieval now has real Gemini/pgvector evidence: 11 documents, 22 chunks and expected-document Recall@5 of 22/22 on answerable development questions. A read-only LangChain agent with four tools and structured exact-source excerpts has passed a complete live Gemini smoke. Authenticated administration assistant UI, source-grounded English/Hebrew questions, unsupported-action refusal and refresh acceptance are verified. Broader frozen/held-out answer evaluation, Hebrew PDF, Drive export and production deployment remain pending. See [progress](docs/progress.md) and [managed workflow acceptance](docs/verification-managed-workflow.md) for evidence and limitations.
+The quotation workflow, real Supabase sign-in, managed persistence, read-only LangChain/Gemini assistance and reviewed Hebrew PDF generation are implemented. Live RAG evidence covers 11 synthetic documents and 22 chunks. Frozen agent status agreement was 30/30 development and 11/12 held-out, with pricing attachments matching in all 42 cases; independent semantic review is pending. Full Compose workflow, vector storage, PDF and restart persistence have passed cloud CI.
+
+Approval-bound Google Drive export with durable duplicate prevention is implemented and tested with simulated providers; owner OAuth authorization and a real upload/link remain pending. Final real-user document acceptance and instructor approval of the engineering scenario must be confirmed. Codespaces is a private development preview, not permanent production hosting. See [requirements/evidence](docs/requirements-traceability.md), [progress](docs/progress.md), [Drive setup](docs/drive-export.md) and [final demo](docs/demo-and-handoff.md).
 
 ## Problem and scope
 
@@ -25,7 +27,7 @@ Development and execution must be cloud-based, with no development installation 
 7. Engineer approves or requests changes.
 8. Administration generates the approved Hebrew PDF and exports it to Google Drive.
 
-Planned statuses: Draft, Pending Review, Changes Requested, Approved, Exported. Exported records an artifact export, not delivery to the customer.
+Statuses: Draft, Pending Review, Changes Requested and Approved. Export completion is stored in a separate artifact journal and audit event; it is not delivery to the customer or a new approval status.
 
 ## Pricing and discount rules
 
@@ -63,7 +65,7 @@ Retain document identifier, version, section identifier, and source text for cit
 
 ## LangChain agent and structured output
 
-Use one LangChain agent with these planned tools:
+Use one read-only LangChain agent with these four implemented tools:
 
 | Tool | Responsibility |
 | --- | --- |
@@ -71,11 +73,10 @@ Use one LangChain agent with these planned tools:
 | get_pricing_context | Exact price and discount lookups |
 | calculate_quote | Deterministic calculation |
 | validate_quote | Required-field and business-rule checks |
-| export_approved_quote | Render approved PDF and upload through Google Drive API |
 
-Pydantic validates agent output including draft sections, missing fields, warnings, and citations. Financial totals must be taken from the calculation tool, never recomputed by the model. Export must enforce user role and approved revision on the server, regardless of agent instructions. Retries must not create duplicate export artifacts.
+Pydantic validates structured answer/refusal output and exact-source evidence. The backend attaches missing-field validation, trusted totals and warnings. Financial totals must be taken from the calculation tool, never recomputed by the model. Export is a separate explicit administration API action; it enforces user role and approved revision on the server, and the model cannot invoke it. Retries must not create duplicate export artifacts.
 
-## Planned architecture
+## Architecture choices
 
 | Component | Choice |
 | --- | --- |
@@ -87,7 +88,7 @@ Pydantic validates agent output including draft sections, missing fields, warnin
 | Vector search | pgvector in the same database |
 | Authentication | Supabase Auth with server-enforced engineering/administration roles |
 | LLM and embeddings | Gemini API; exact stable models selected after compatibility smoke tests |
-| Hosting | Container on Google Cloud Run |
+| Hosting | Private cloud development preview and verified Compose; optional permanent host requires access/budget |
 | External integration | Google Drive API for final quotation storage |
 | Reproducible development | Docker Compose, run in the cloud development environment |
 
@@ -99,11 +100,11 @@ Persistent data must not depend on the Cloud Run container filesystem. Secrets b
 | --- | --- |
 | RAG | Ingestion, chunking, embeddings, vector persistence, grounded retrieval, insufficient-information handling |
 | LangChain agent | Agent orchestration and at least three implemented tools |
-| External API/MCP tool | Google Drive export tool |
+| External API/MCP tool | Agent knowledge tool calls Gemini embeddings; explicit administration export also calls Drive API |
 | Structured output | Validated Pydantic agent output |
 | External integration | Approved quotation exported end-to-end and linked in the UI |
 | FastAPI | Main functionality exposed through backend endpoints |
-| Docker / hosting | Working Compose configuration and documented cloud deployment |
+| Docker / hosting | Full cloud Compose workflow and restart acceptance; private cloud execution documented |
 
 The non-furniture engineering scenario remains subject to instructor approval under the assignment. Student approval of this specification does not substitute for instructor approval.
 
@@ -119,7 +120,7 @@ Implement ingestion, embeddings, retrieval with citations, the LangChain agent, 
 
 ### 3. Output, integration, and delivery
 
-Implement and visually verify Hebrew PDFs, connect Google Drive, test retries and failures, verify Docker Compose in a cloud runtime, deploy after access/budget approval, and complete documentation and presentation materials.
+Reviewed Hebrew PDFs and full Compose acceptance are implemented. Complete real Drive authorization/upload, final owner acceptance, rubric review and demonstration rehearsal. Permanent production deployment is optional under the assignment's Compose-or-hosting alternative and requires separate budget approval.
 
 Financial cases require exact expected results. Missing data must block approval. A non-engineer must not approve. Stale approvals must not authorize changed revisions. Master-data updates must preserve historical quotations. Hebrew output must be checked for RTL, mixed numbers, currency, long descriptions, and multipage tables.
 
@@ -131,21 +132,25 @@ All deliverables belong in this repository, not in separate submission locations
 | --- | --- | --- |
 | RAG quality | 20% | Real ingestion/retrieval and development recall verified; frozen development/held-out runs recorded; independent semantic review pending |
 | Agent and tools | 20% | Four read-only tools and Pydantic output implemented; CI and live positive smoke verified; authenticated UI verified; frozen development 30/30 and held-out 11/12 status agreement recorded; independent semantic review pending |
-| External integration | 20% | Specified; not connected |
-| FastAPI, architecture, Docker | 20% | API and managed browser workflow verified; Docker CI passed; full Compose acceptance and production deployment pending |
+| External integration | 20% | Drive adapter/UI and retry journal tested; real OAuth/upload pending |
+| FastAPI, architecture, Docker | 20% | API and managed browser workflow verified; Docker CI passed; full Compose/restart acceptance passed; final user acceptance pending |
 | Project size / unnecessary code | 10% | Scope constrained; assess during implementation |
-| Presentation and documentation | 10% | Specification recorded; final documentation pending |
+| Presentation and documentation | 10% | Requirements traceability, architecture, documentation, presentation and demo script present; final rehearsal pending |
 
 Deliverable checklist:
 
 - [ ] Complete source code in GitHub
-- [ ] README with verified setup and execution instructions
-- [ ] Architecture diagram
-- [ ] Working Docker Compose YAML
-- [ ] Documentation.md: components, tools, integrations, challenges, decisions
-- [ ] Automated financial/workflow tests and RAG evaluation results
+- [x] README with cloud setup and execution instructions
+- [x] Architecture diagram
+- [x] Working Docker Compose YAML with full cloud CI acceptance
+- [x] Documentation.md: components, tools, integrations, challenges, decisions
+- [x] Automated financial/workflow tests and raw RAG/agent evaluation results
 - [ ] End-to-end cloud demonstration
 
 ## Setup instructions
 
 Repository write access is verified. See [Documentation.md](Documentation.md) for cloud setup commands and [architecture](docs/architecture.md). The .devcontainer configuration prepares Codespaces; do not start billable resources without checking quota and budget. GitHub Actions is configured to execute tests and a container smoke test. Runtime verification results must be checked before claiming completion.
+
+## Presentation and final review
+
+[Presentation with speaker notes](docs/presentation.md), [demo and handoff](docs/demo-and-handoff.md), [course traceability](docs/requirements-traceability.md), and [review worksheet](evaluations/review-sheet.csv). Keep incomplete owner/provider acceptance visible; file presence is not proof of a real integration.
