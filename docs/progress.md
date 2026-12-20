@@ -1,52 +1,50 @@
 # Project progress
 
-This tracker separates implementation, executed checks and remaining acceptance. It is not a predicted grade.
+Updated 2026-12-20. Implementation, automated verification, live provider evidence and owner acceptance are separate. This is not a predicted grade.
 
-## Verified
+## Completed evidence
 
-- Synthetic catalog: 15 services, five customers and customer/service-group discounts.
-- Decimal pricing, explicit missing-discount decisions, revision snapshots, audit and role-checked approval.
-- Transactional managed PostgreSQL and real Supabase sign-in for engineering and administration.
-- Managed browser workflow: engineer creates, administration prices/submits, engineer approves.
-- RAG: 11 synthetic documents, 22 section-aware chunks, real Gemini embeddings and managed pgvector. Development expected-document Recall@5 was 22/22 on answerable cases; similarity alone did not reject the eight unanswerable cases.
-- LangChain agent: four read-only tools, external embedding API, Pydantic output, exact excerpt checks and deterministic pricing attached by the server.
-- Authenticated assistant browser acceptance: included/excluded scope with sources, unsupported-action refusal, Hebrew question, exact saved totals and unchanged quotation/audit after refresh.
-- Cloud CI at implementation commit d477e079: 85 tests with no skips, JavaScript syntax, Compose configuration, Docker build and health smoke passed.
-- Repository contains source, README, architecture, Compose and Documentation.md. Final acceptance of every submission deliverable is still required.
+- Fictional catalog: 15 services, five customers, customer/service-group discounts and explicit missing-decision handling.
+- Decimal pricing, immutable content revisions, audit, role checks and renewed engineering approval.
+- Real managed PostgreSQL/Supabase sign-in and both-role browser workflow recorded in prior verification files.
+- Real Gemini embeddings/pgvector: 11 documents, 22 chunks; expected-document Recall@5 22/22 on answerable development cases.
+- Read-only LangChain agent with four tools, external embedding call, Pydantic output, exact-source evidence and independently attached financial totals.
+- Frozen application evaluation: 30/30 development and 11/12 held-out expected-status agreement; pricing attachments 42/42. H02 is a retained Hebrew policy over-refusal. Independent semantic accuracy remains unestablished.
+- Reviewed Hebrew document snapshots, new-revision editing and approval-bound PDF API. Rasterized RTL/mixed-text/draft/missing-discount/multipage samples visually inspected.
+- Full Compose cloud CI passed at 5d535baf / run 50581548182: 97 tests without skips, JavaScript, actual web+pgvector startup, workflow/PDF/vector roundtrip and persistence after restart. PR #7 merged.
+- PR #8 merged after 107 tests without skips, signed-session HTTP/PDF/export acceptance and full Compose/restart CI passed (run 50582096079). Google responses are simulated in those tests.
+- Drive export implementation: explicit administration action, persisted provider ID/exact bytes before upload, reconciliation, one-time audit, stale/role/approval guards and UI pending-authorization state. Provider simulations and database tests distinguish code correctness from live Google acceptance.
+- Course requirement traceability, architecture, README/Documentation, presentation, demo script and a 42-case review worksheet are prepared in the repository.
 
-See [workflow acceptance](verification-managed-workflow.md), [RAG](verification-rag-foundation.md), [agent development evidence](verification-quotation-agent.md) and [assistant UI acceptance](verification-assistant-ui.md).
+## Mandatory requirements and grading
 
-## Branch status
+See [original-requirement mapping](requirements-traceability.md) for all six mandatory sections and all six GitHub deliverables.
 
-PR #1 through #5 are merged. PR #6 adds reviewed Hebrew content snapshots, a document editor and authenticated approval-bound PDFs with visual verification. The Codespace remains a private development preview.
-
-Sign-in feedback now distinguishes known invalid credentials, unconfirmed accounts, disabled sign-in and rate limiting from unavailable/invalid provider responses, without returning raw provider diagnostics. No credential or role bypass was added.
-
-## Requirements and grading
-
-| Item | Weight | Implemented / remaining |
+| Grading item | Weight | Status / remaining |
 | --- | --- | --- |
-| RAG | 20% | Ingestion, real embeddings, scoped retrieval and cited live answers verified; frozen development 30/30 and held-out 11/12 status agreement recorded; independent semantic review pending |
-| Agent/tools | 20% | Four LangChain tools including external Gemini embedding call; real authenticated UI execution verified; broaden evaluation and remaining role/missing-data cases |
-| Structured output | Mandatory | Pydantic output and server citation checks verified in CI and real responses; independent quality review pending |
-| External integration | 20% | Drive authentication, approved PDF upload/link, idempotency and real end-to-end export remain |
-| FastAPI/architecture/Docker | 20% | Authenticated workflow/assistant and Docker CI verified; full-stack Compose, production hosting and remaining security cases pending |
-| Scope/code size | 10% | Single-company educational scope maintained; final unnecessary-code review pending |
-| Presentation/docs | 10% | Implementation/evidence documented; final setup, architecture walkthrough, measured results and submission review pending |
+| RAG | 20% | Live retrieval and frozen evaluation recorded; independent rubric review pending |
+| Agent/tools | 20% | Four implemented tools, real external API and LangChain orchestration evidence; final demonstration pending |
+| External integration | 20% | Real Auth/AI service evidence; selected Drive adapter implemented/tested, owner consent and real upload/link pending |
+| FastAPI/architecture/Docker | 20% | Backend and full cloud Compose/restart verified; final real-user document/export acceptance pending |
+| Scope/unnecessary code | 10% | Single-company educational scope; no engineering design, autonomous writes or speculative platform features |
+| Presentation/docs | 10% | All required locations plus speaker notes/demo/review sheet present; final accuracy check and rehearsal pending |
 
-## Evaluation limitations
+The assignment allows Docker Compose **or** hosted components. A permanent paid Cloud Run deployment is optional and will not be treated as an extra submission blocker. Instructor approval of the engineering scenario remains unconfirmed.
 
-See [frozen evaluation v1](verification-frozen-evaluation.md). All 42 cases completed and pricing attachments matched; development status agreement was 30/30 and held-out 11/12. H02 over-refused an answerable Hebrew discount-policy question. These are automated agreement metrics with assistant inspection, not independent semantic accuracy. The 90% quality target remains unestablished.
+## Autonomous work and remaining owner session
 
-## Next
+Current changes proceed without incremental owner checks. Merge permission is already granted; tested heads may be merged automatically. No paid resources are authorized.
 
-1. Complete real-user document editing, renewed engineering approval and final PDF browser acceptance. PDF rendering, role/stale guards, persistence and visual RTL samples have passed checks; see [PDF evidence](verification-hebrew-pdf.md).
-2. Keep the cloud runtime synchronized with the checked main application.
-3. Implement Drive export and request its required authorization when the integration is ready, including duplicate prevention and returned links.
-4. Verify full-stack Compose, resolve hosting access/budget, complete remaining tests and every deliverable.
-5. Obtain independent semantic review and separately version any subsequent evaluations.
+Finish final-head CI, integrate tested changes and keep the source/evidence current. Near the end, combine the remaining real-user document/PDF check, Google consent/live upload, scenario-approval confirmation and demonstration rehearsal into one owner session. Existing ChatGPT connector consent does not authorize the standalone application's Google connection. Do not request or send secrets in chat.
 
-## User prerequisites
+Planned submission window from the owner: around 2026-12-24, exact cutoff unconfirmed. See [handoff plan](demo-and-handoff.md). Keep failed evaluation cases and all pending provider acceptance visible in the final submission.
 
+## Evidence index
 
-Future merges are preauthorized, conditional on passing checks. The immediate browser acceptance needs an application sign-in because browser control of the existing app tab was denied by URL policy. Later milestones require Google Drive authorization and hosting access/budget. No paid resource is authorized by this tracker. Instructor approval for the non-furniture scenario remains a separate prerequisite.
+- [Managed workflow](verification-managed-workflow.md)
+- [RAG](verification-rag-foundation.md)
+- [Assistant UI](verification-assistant-ui.md)
+- [Frozen evaluation](verification-frozen-evaluation.md)
+- [Hebrew PDF](verification-hebrew-pdf.md)
+- [Compose](compose-acceptance.md)
+- [Drive design, tests and pending authorization](drive-export.md)

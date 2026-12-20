@@ -27,7 +27,7 @@ After secrets are configured, restart the cloud runtime, initialize additive sch
 
 ## Executed verification and limits
 
-Unit tests simulate real HTTP request/response shapes for multipart upload, generated IDs, existing files, conflicts, invalid credentials, rate limiting, timeouts and metadata mismatch. Disposable PostgreSQL tests verify persisted bytes/ID after failure, retry without duplicate reservations/audit, completed reuse and stale revision rejection. CI is the full database execution gate; a mocked Google response is not a real Google integration acceptance result.
+Unit tests simulate real HTTP request/response shapes for multipart upload, generated IDs, existing files, conflicts, invalid credentials, rate limiting, timeouts and metadata mismatch. Disposable PostgreSQL tests verify persisted bytes/ID after failure, retry without duplicate reservations/audit, completed reuse and stale revision rejection. CI run 50582096079 passed all 107 tests without skips, including the persisted retry test and the signed-session HTTP-to-PDF/export flow, plus the full Compose/restart smoke. A mocked Google response is not a real Google integration acceptance result.
 
 External requests have a 15-second timeout and no automatic upload retries. The small-demo implementation holds a quotation lock during bounded network calls; concurrent edits can receive a busy/unavailable response. The export journal retains PDF bytes and needs a retention policy before real business use. Connection replacement, shared-drive-specific behavior, real provider consent and live upload remain acceptance items. The server never changes Drive sharing permissions.
 

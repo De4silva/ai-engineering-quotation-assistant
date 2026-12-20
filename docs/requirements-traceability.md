@@ -1,0 +1,38 @@
+# Course requirements and evidence
+
+Source: the student-supplied **Final Project: AI Business Assistant** assignment. Re-read on 2026-12-20. The assignment has six numbered mandatory sections, six deliverables, and six grading components. The instructor must approve a non-default business scenario; that approval is not established by repository code or student approval.
+
+## Mandatory requirements
+
+| Assignment requirement | Implementation / evidence | Remaining acceptance |
+| --- | --- | --- |
+| 1. Business documents, chunking, embeddings, storage/retrieval, grounded answers and insufficient-information handling | `app/knowledge.py`, versioned `app/data/knowledge.json`, pgvector, real Gemini ingestion/retrieval evidence; `app/assistant.py` exact citations/refusal schema; frozen 30 development + 12 held-out results | Independent semantic review; retain H02 over-refusal and do not equate status agreement with full answer quality |
+| 2. LangChain agent, tool use/chain, at least 3 tools, at least one external API/MCP tool | LangChain `create_agent`, 4 tools: knowledge retrieval, saved pricing, deterministic calculation, validation. Knowledge tool calls the external Gemini embedding API. CI scripted-model orchestration and recorded live provider/UI evidence | Final demonstration of the selected submission version |
+| 3. Pydantic structured output | `GroundedDraft` and API schemas, extra-field rejection, server-side excerpt/source validation | Explain schema and validation in presentation |
+| 4. External service, working end-to-end API/MCP | Real Supabase authentication/database and Gemini execution are recorded. The selected document integration is Google Drive; approval-bound upload, durable ID/bytes, retries, audit and UI are implemented/tested with simulated Google responses | Owner OAuth authorization and a real Drive upload/link are still pending. Do not describe Drive as live-verified |
+| 5. FastAPI exposing main functionality | Authenticated quotation, workflow, assistant, knowledge, PDF and export endpoints; OpenAPI at `/docs` | Final real-user browser acceptance |
+| 6. Docker Compose or hosted components | Dockerfile and full Compose cloud CI: web + pgvector, workflow/PDF/vector roundtrip and restart persistence passed at 5d535baf / run 50581548182 | Keep final-head CI green. Separate paid production hosting is not explicitly required by this alternative |
+
+## Deliverables: all in GitHub
+
+| Required deliverable | Repository location | Acceptance |
+| --- | --- | --- |
+| Complete source repository | `app/`, `tests/`, `evaluations/`, `infra/`, CI | Implemented; final CI and owner acceptance required |
+| README with install/run instructions | `README.md`, detailed `Documentation.md` | Cloud-only setup and secrets documented |
+| Architecture diagram | `docs/architecture.md` | Implemented boundaries and pending integration are labelled |
+| Docker Compose YAML | `compose.yaml` | Full-stack cloud CI passed; keep latest checks green |
+| Documentation: components, tools, integrations, challenges, decisions | `Documentation.md`, linked design and verification records | Present; final accuracy review required |
+| No separate submission files | Repository holds all source, docs, evaluation records, presentation and demo script | Optional generated PDFs are reproducible outputs, not a separate source submission |
+
+## Grading tracker: not a predicted grade
+
+| Component | Weight | Evidence / remaining |
+| --- | --- | --- |
+| RAG quality | 20% | Real 22/22 expected-document Recall@5 on answerable development cases; frozen status agreement 30/30 and 11/12; independent semantic review pending |
+| Agent/tools | 20% | 4 implemented tools, external API tool, Pydantic and LangChain orchestration; live evidence and CI |
+| External integration | 20% | Real external Auth/AI evidence; selected Drive workflow code/tests complete, real Drive authorization/upload pending |
+| FastAPI/architecture/Docker | 20% | APIs, architecture and complete Compose/restart acceptance; final browser acceptance pending |
+| Scope/unnecessary code | 10% | One fictional company, minimal UI, deterministic pricing, no engineering design, no autonomous writes or speculative multi-tenant platform |
+| Presentation/documentation | 10% | README, design/evidence, presentation and demo script in repository; final rehearsal pending |
+
+The 90% semantic-quality target is a project acceptance target, not a percentage stated in the original assignment. The original assignment does not mandate Cloud Run, Google Drive specifically, a slide deck file format, independent reviewers, a video, or a specific number of evaluation questions. Those are project choices or useful evidence, not extra course requirements. Do not omit any original requirement because a project choice is pending.
