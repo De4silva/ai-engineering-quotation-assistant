@@ -20,7 +20,7 @@ The private Codespaces URL can stop when idle. Before the final demonstration, e
 
 The owner need not check each implementation step. Combine remaining interactive checks into one session:
 
-- Confirm the instructor approved the engineering scenario, or identify that approval as pending.
+- Explain the selected engineering scenario; its suitability is assessed in final grading, with no separate advance-approval requirement.
 - Confirm both real accounts still sign in and roles appear correctly.
 - Review a saved Hebrew document, approve the current revision and open/download its final PDF.
 - Complete Google OAuth authorization only when ready, then verify one real upload and its link.
@@ -45,4 +45,4 @@ These are planning targets, not scheduled background jobs. A finished chat turn 
 
 ## Submission freeze
 
-Record the final main commit and successful CI URL. Check README links, architecture accuracy, configuration examples without secrets, all six assignment requirements and all six deliverables. Preserve raw failed evaluation cases. Keep OAuth/live-upload and instructor approval limitations visible until actually resolved. Do not mark the entire project complete solely because unit tests pass.
+Record the final main commit and successful CI URL. Check README links, architecture accuracy, configuration examples without secrets, all six assignment requirements and all six deliverables. Preserve raw failed evaluation cases. Keep OAuth/live-upload limitations visible until actually resolved. Do not mark the entire project complete solely because unit tests pass.
