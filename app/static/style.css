@@ -3,3 +3,4 @@
 #detail textarea{display:block;width:100%;min-height:5.5rem;box-sizing:border-box;font:inherit;padding:.65rem;margin:.4rem 0 1rem;}#detail input:disabled,#detail textarea:disabled{color:#263849;background:#f3f6fa;opacity:1;}#detail section{margin-top:1.5rem;padding-top:1rem;border-top:1px solid #d8e3ec;}
 
 .columns>section{min-width:0}#detail{overflow-wrap:anywhere}
+.tablewrap table{min-width:34rem;overflow-wrap:normal}.tablewrap th:not(:first-child),.tablewrap td:not(:first-child){white-space:nowrap}

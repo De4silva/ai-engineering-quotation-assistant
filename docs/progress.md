@@ -14,6 +14,8 @@ Updated 2026-12-20. Implementation, automated verification, live provider eviden
 - Full Compose cloud CI passed at 5d535baf / run 50581548182: 97 tests without skips, JavaScript, actual web+pgvector startup, workflow/PDF/vector roundtrip and persistence after restart. PR #7 merged.
 - PR #8 merged after 107 tests without skips, signed-session HTTP/PDF/export acceptance and full Compose/restart CI passed (run 50582096079). Google responses are simulated in those tests.
 - Drive export implementation: explicit administration action, persisted provider ID/exact bytes before upload, reconciliation, one-time audit, stale/role/approval guards and UI pending-authorization state. Provider simulations and database tests distinguish code correctness from live Google acceptance.
+- Chromium browser acceptance passed in cloud CI (50583571366): role switching, saved Hebrew content, PDF downloads, scripted LangChain source display, export reuse/audit, mobile viewport, new-draft invalidation and missing-discount rejection. Provider responses are simulated; the mobile grid overflow it exposed was fixed.
+- Optional owner-operated Drive OAuth setup is implemented with Google's library, state/PKCE checks and private exclusive credential-file storage. Real Google consent/upload still requires the owner; no credential is printed or copied through chat.
 - Course requirement traceability, architecture, README/Documentation, presentation, demo script and a 42-case review worksheet are prepared in the repository.
 
 ## Mandatory requirements and grading
@@ -48,3 +50,4 @@ Planned submission window from the owner: around 2026-12-24, exact cutoff unconf
 - [Hebrew PDF](verification-hebrew-pdf.md)
 - [Compose](compose-acceptance.md)
 - [Drive design, tests and pending authorization](drive-export.md)
+- [Automated browser acceptance](browser-acceptance.md)

@@ -11,6 +11,7 @@ dependencies = ["fastapi>=0.115,<1", "uvicorn>=0.30,<1", "pydantic>=2.9,<3", "ps
 
 [project.optional-dependencies]
 test = ["httpx>=0.27,<1", "pypdf>=6,<7"]
+drive-setup = ["google-auth-oauthlib>=1.2,<2", "python-dotenv>=1,<2"]
 
 [tool.setuptools.packages.find]
 include = ["app*"]
