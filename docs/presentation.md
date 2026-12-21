@@ -36,7 +36,7 @@ Decimal arithmetic, per-line half-up rounding, customer/group decisions and pric
 
 Saved scope, exclusions, dates and terms are reviewed with the prices. PDFs embed Hebrew fonts and shape RTL/mixed text. Final generation requires administration and the current approved revision.
 
-Drive reserves a file ID and exact bytes before upload, reconciles ambiguous failures and records completion once. **If consent/live upload is still pending at presentation time, say so explicitly and demonstrate the tested PDF flow instead of pretending a mock is a real Google upload.**
+Drive reserves a file ID and exact bytes before upload, reconciles ambiguous failures and records completion once. Real owner consent, managed revision-4 approval, upload, repeated-file reuse and private Drive preview passed on 2026-12-21. Show `docs/verification-live-drive.md` and the owner-accessible file; interrupted-upload recovery remains covered by simulations rather than a live fault injection.
 
 ## 7. Evaluation and engineering evidence
 
@@ -46,6 +46,6 @@ Show latest GitHub CI, exact-value/role/revision/export tests and Compose workfl
 
 ## 8. Limits and next decisions
 
-Educational, single-company scope; synthetic data; no structural engineering authority or cost-based profitability claims. Remaining owner acceptance and real Drive OAuth/upload must be stated accurately. Scenario suitability is assessed in the final grade, not blocked on advance approval. Next production work: session management, retention, deployment hardening and business review of wording.
+Educational, single-company scope; synthetic data; no structural engineering authority or cost-based profitability claims. Real Drive OAuth/upload is verified; final owner acceptance, semantic rubric review and rehearsal remain. Scenario suitability is assessed in the final grade, not blocked on advance approval. Next production work: session management, retention, deployment hardening and business review of wording.
 
 **Close:** The value is faster quotation preparation with explicit decisions, reliable arithmetic and reviewable evidence. Do not claim measured business savings without a real time/cost study.

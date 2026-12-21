@@ -12,7 +12,7 @@ Implemented components:
 - Gemini query/document embeddings, section-aware chunks and active-version scoped pgvector retrieval.
 - Read-only LangChain agent with four tools, Pydantic structured output and exact source excerpt checks.
 - Reviewed Hebrew document snapshots, embedded-font RTL draft/final PDFs.
-- Explicit administration Drive export with durable byte/ID reservations and completion audit; live OAuth/upload pending.
+- Explicit administration Drive export with durable byte/ID reservations and completion audit; real OAuth/upload/reuse/private preview verified on 2026-12-21.
 - Docker image, full Compose/restart acceptance, Codespaces setup and GitHub Actions.
 
 See [progress](docs/progress.md), [workflow acceptance](docs/verification-managed-workflow.md), [RAG verification](docs/verification-rag-foundation.md) and [agent verification](docs/verification-quotation-agent.md) for executed evidence and outstanding work. File presence alone is not acceptance.
@@ -93,12 +93,12 @@ Compose includes a local-to-the-cloud PostgreSQL service and named volume. Set D
 | Embeddings/retrieval | Real API, managed pgvector and development Recall@5 recorded |
 | Agent tools/output | CI orchestration, live development cases and authenticated assistant UI/refresh verified; frozen development 30/30 and held-out 11/12 status agreement recorded; independent semantic review pending |
 | Model compatibility | Model listing did not guarantee inference access; tested 404/503/504 failures before successful Flash-Lite inference |
-| Hebrew PDF / Drive | Reviewed content snapshots, role/stale guards and visually inspected RTL PDF implemented; real-user PDF acceptance and Drive remain |
+| Hebrew PDF / Drive | Reviewed content snapshots, role/stale guards and visually inspected RTL PDF implemented; real owner consent, managed-role review, approved PDF upload/reuse and private preview verified; final owner acceptance remains |
 | Production hosting | Pending access/budget review and deployment acceptance |
 
 ## Remaining deliverables
 
-Complete real-user PDF acceptance, owner Drive authorization/live upload, remaining browser cases and independent semantic review. Full Compose/restart checks passed; permanent production deployment is optional and subject to budget. Complete the architecture/documentation walkthrough and submission review against every course deliverable. No paid resources are authorized by these setup instructions.
+Real Drive authorization/upload/reuse is recorded in [live acceptance](docs/verification-live-drive.md). Complete final owner PDF acceptance, independent semantic review and demonstration rehearsal. Full Compose/restart checks passed; permanent production deployment is optional and subject to budget. Complete the architecture/documentation walkthrough and submission review against every course deliverable. No paid resources are authorized by these setup instructions.
 
 
 Authenticated assistant/refresh evidence is recorded in [assistant UI acceptance](docs/verification-assistant-ui.md). Known Supabase sign-in error codes map to fixed safe messages; provider bodies, passwords and refresh tokens are not returned as diagnostics. Field-validation feedback identifies incomplete/invalid form input. See tests/test_signin_diagnostics.py and the current CI run for executed checks.

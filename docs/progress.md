@@ -1,6 +1,6 @@
 # Project progress
 
-Updated 2026-12-20. Implementation, automated verification, live provider evidence and owner acceptance are separate. This is not a predicted grade.
+Updated 2026-12-21. Implementation, automated verification, live provider evidence and owner acceptance are separate. This is not a predicted grade.
 
 ## Completed evidence
 
@@ -15,8 +15,10 @@ Updated 2026-12-20. Implementation, automated verification, live provider eviden
 - PR #8 merged after 107 tests without skips, signed-session HTTP/PDF/export acceptance and full Compose/restart CI passed (run 50582096079). Google responses are simulated in those tests.
 - Drive export implementation: explicit administration action, persisted provider ID/exact bytes before upload, reconciliation, one-time audit, stale/role/approval guards and UI pending-authorization state. Provider simulations and database tests distinguish code correctness from live Google acceptance.
 - Chromium browser acceptance passed in cloud CI (50583571366): role switching, saved Hebrew content, PDF downloads, scripted LangChain source display, export reuse/audit, mobile viewport, new-draft invalidation and missing-discount rejection. Provider responses are simulated; the mobile grid overflow it exposed was fixed.
-- Optional owner-operated Drive OAuth setup is implemented with Google's library, state/PKCE checks and private exclusive credential-file storage. Real Google consent/upload still requires the owner; no credential is printed or copied through chat.
+- Optional owner-operated Drive OAuth setup is implemented with Google's library, state/PKCE checks and private exclusive credential-file storage. Real Google consent completed on 2026-12-21; credentials were saved privately, and no credential is printed or copied through chat.
 - Course requirement traceability, architecture, README/Documentation, presentation, demo script and a 42-case review worksheet are prepared in the repository.
+
+- Live acceptance on 2026-12-21: real engineering/administration sessions, revision-4 Hebrew snapshot and approval, real Drive upload, repeated request returning the same file, private owner Drive preview and 3726.44 ILS total. See [live evidence](verification-live-drive.md). This does not establish live interrupted-upload recovery or an independently counted audit row.
 
 ## Mandatory requirements and grading
 
@@ -26,7 +28,7 @@ See [original-requirement mapping](requirements-traceability.md) for all six man
 | --- | --- | --- |
 | RAG | 20% | Live retrieval and frozen evaluation recorded; independent rubric review pending |
 | Agent/tools | 20% | Four implemented tools, real external API and LangChain orchestration evidence; final demonstration pending |
-| External integration | 20% | Real Auth/AI service evidence; selected Drive adapter implemented/tested, owner consent and real upload/link pending |
+| External integration | 20% | Real Auth/AI service evidence; selected Drive integration live-verified with approved Hebrew PDF, repeated-file reuse and private working link |
 | FastAPI/architecture/Docker | 20% | Backend and full cloud Compose/restart verified; final real-user document/export acceptance pending |
 | Scope/unnecessary code | 10% | Single-company educational scope; no engineering design, autonomous writes or speculative platform features |
 | Presentation/docs | 10% | All required locations plus speaker notes/demo/review sheet present; final accuracy check and rehearsal pending |
@@ -37,7 +39,7 @@ The assignment allows Docker Compose **or** hosted components. A permanent paid 
 
 Current changes proceed without incremental owner checks. Merge permission is already granted; tested heads may be merged automatically. No paid resources are authorized.
 
-Finish final-head CI, integrate tested changes and keep the source/evidence current. Near the end, combine the remaining real-user document/PDF check, Google consent/live upload, demonstration rehearsal into one owner session. Existing ChatGPT connector consent does not authorize the standalone application's Google connection. Do not request or send secrets in chat.
+Finish final-head CI, integrate tested changes and keep the source/evidence current. The owner completed Google consent and both real application sign-ins; the managed revision-4 Hebrew PDF exported to Drive and a repeated request reused it. Near the end, combine final owner document acceptance, semantic rubric review and demonstration rehearsal into one session. Existing ChatGPT connector consent does not authorize the standalone application's Google connection. Do not request or send secrets in chat.
 
 Planned submission window from the owner: around 2026-12-24, exact cutoff unconfirmed. See [handoff plan](demo-and-handoff.md). Keep failed evaluation cases and all pending provider acceptance visible in the final submission.
 
@@ -49,5 +51,6 @@ Planned submission window from the owner: around 2026-12-24, exact cutoff unconf
 - [Frozen evaluation](verification-frozen-evaluation.md)
 - [Hebrew PDF](verification-hebrew-pdf.md)
 - [Compose](compose-acceptance.md)
-- [Drive design, tests and pending authorization](drive-export.md)
+- [Drive design and setup](drive-export.md)
+- [Real Drive acceptance](verification-live-drive.md)
 - [Automated browser acceptance](browser-acceptance.md)

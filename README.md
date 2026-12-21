@@ -6,7 +6,7 @@ Educational final project for a fictional engineering consultancy. The real-worl
 
 The quotation workflow, real Supabase sign-in, managed persistence, read-only LangChain/Gemini assistance and reviewed Hebrew PDF generation are implemented. Live RAG evidence covers 11 synthetic documents and 22 chunks. Frozen agent status agreement was 30/30 development and 11/12 held-out, with pricing attachments matching in all 42 cases; independent semantic review is pending. Full Compose workflow, vector storage, PDF and restart persistence have passed cloud CI.
 
-Approval-bound Google Drive export with durable duplicate prevention is implemented and tested with simulated providers; owner OAuth authorization and a real upload/link remain pending. Final real-user document acceptance remains. Per the owner, scenario fit is assessed in final grading and requires no separate advance approval. Codespaces is a private development preview, not permanent production hosting. See [requirements/evidence](docs/requirements-traceability.md), [progress](docs/progress.md), [Drive setup](docs/drive-export.md) and [final demo](docs/demo-and-handoff.md).
+Approval-bound Google Drive export passed real owner OAuth, managed-role approval, PDF upload, repeated-export reuse and private Drive preview on 2026-12-21. See [live integration evidence](docs/verification-live-drive.md). Final owner acceptance and presentation rehearsal remain. Per the owner, scenario fit is assessed in final grading and requires no separate advance approval. Codespaces is a private development preview, not permanent production hosting. See [requirements/evidence](docs/requirements-traceability.md), [progress](docs/progress.md), [Drive setup](docs/drive-export.md) and [final demo](docs/demo-and-handoff.md).
 
 ## Problem and scope
 
@@ -120,7 +120,7 @@ Implement ingestion, embeddings, retrieval with citations, the LangChain agent, 
 
 ### 3. Output, integration, and delivery
 
-Reviewed Hebrew PDFs and full Compose acceptance are implemented. Complete real Drive authorization/upload, final owner acceptance, rubric review and demonstration rehearsal. Permanent production deployment is optional under the assignment's Compose-or-hosting alternative and requires separate budget approval.
+Reviewed Hebrew PDFs and full Compose acceptance are implemented. Real Drive authorization/upload and repeated-file reuse are verified. Complete final owner acceptance, rubric review and demonstration rehearsal. Permanent production deployment is optional under the assignment's Compose-or-hosting alternative and requires separate budget approval.
 
 Financial cases require exact expected results. Missing data must block approval. A non-engineer must not approve. Stale approvals must not authorize changed revisions. Master-data updates must preserve historical quotations. Hebrew output must be checked for RTL, mixed numbers, currency, long descriptions, and multipage tables.
 
@@ -132,7 +132,7 @@ All deliverables belong in this repository, not in separate submission locations
 | --- | --- | --- |
 | RAG quality | 20% | Real ingestion/retrieval and development recall verified; frozen development/held-out runs recorded; independent semantic review pending |
 | Agent and tools | 20% | Four read-only tools and Pydantic output implemented; CI and live positive smoke verified; authenticated UI verified; frozen development 30/30 and held-out 11/12 status agreement recorded; independent semantic review pending |
-| External integration | 20% | Drive adapter/UI and retry journal tested; real OAuth/upload pending |
+| External integration | 20% | Drive adapter/UI and retry journal tested; real OAuth, approved PDF upload, repeated-file reuse and private Drive preview verified |
 | FastAPI, architecture, Docker | 20% | API and managed browser workflow verified; Docker CI passed; full Compose/restart acceptance passed; final user acceptance pending |
 | Project size / unnecessary code | 10% | Scope constrained; assess during implementation |
 | Presentation and documentation | 10% | Requirements traceability, architecture, documentation, presentation and demo script present; final rehearsal pending |
