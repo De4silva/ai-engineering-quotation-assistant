@@ -1,5 +1,7 @@
 # Demonstration and final handoff
 
+For the owner: [Hebrew click-by-click live demo and backup script](demo-guide-he.md). Practice on a separate synthetic quotation; preserve the approved revision-4 acceptance example.
+
 ## Cloud setup and restart
 
 Use the existing private Codespace or another approved cloud Docker environment. No software is required on the student's computer. Follow `Documentation.md` and `docs/compose-acceptance.md`; never print secrets or point TEST_DATABASE_URL at managed data. After pulling a schema-changing release, run the additive database initialization once, restart the application, and retain the existing database/volume.

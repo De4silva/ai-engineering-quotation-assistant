@@ -13,11 +13,11 @@ Updated 2026-12-21. Planned submission around 2026-12-24 from the owner's three-
 - [x] Complete source, README, architecture, Compose YAML, Documentation, evaluation data and demo/presentation notes are in GitHub.
 - [x] Full CI previously passed 112 tests without skips plus JavaScript, Compose/restart and Chromium workflow/mobile/PDF/export checks. Final documentation-head checks must be verified separately.
 - [x] All frozen 42 outputs received a labelled implementation-assistant rubric review; raw failures and independent-review blanks are preserved.
-- [x] Student defense guide and six-minute demo script are prepared.
+- [x] Student defense guide, English demo outline and Hebrew click-by-click full/short rehearsal scripts are prepared.
 
 ## Finish before handing in
 
-- [ ] Merge the final documentation/evidence head only after its checks pass; record the exact main SHA and CI URL in the handoff.
+- [x] PR #12 merged after checks passed. Accepted implementation/evidence baseline: `2e3032403bd072ea4fc7f0446506ea7c5b9ba1a4`; main CI [50885944364](https://github.com/De4silva/ai-engineering-quotation-assistant/actions/runs/50885944364) passed. Any later rehearsal-documentation changes need their own checks.
 - [ ] Owner reviews final Hebrew wording/appearance and rehearses the explanation and demo. This is not a request to approve every implementation step.
 - [ ] Check the instructor can access the private repository using the course's required submission mechanism. Do not make the repository public merely to avoid this check.
 - [ ] Confirm the exact course deadline/time and submit the repository URL before it.

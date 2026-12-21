@@ -154,6 +154,8 @@ Repository write access is verified. See [Documentation.md](Documentation.md) fo
 
 ## Presentation and final review
 
+[מדריך הדגמה בעברית — לחיצות, טקסט להקראה וגיבוי](docs/demo-guide-he.md). The English application/project documentation is unchanged; this is a Hebrew student rehearsal aid.
+
 [Final submission checklist](docs/final-submission-checklist.md), [student defense guide](docs/student-defense-guide.md), and [labelled 42-case assistant review](docs/verification-semantic-review.md) are prepared. Independent review and final owner rehearsal remain distinct.
 
 [Presentation with speaker notes](docs/presentation.md), [demo and handoff](docs/demo-and-handoff.md), [course traceability](docs/requirements-traceability.md), and [review worksheet](evaluations/review-sheet.csv). Keep incomplete owner/provider acceptance visible; file presence is not proof of a real integration.
