@@ -18,7 +18,9 @@ Updated 2026-12-21. Implementation, automated verification, live provider eviden
 - Optional owner-operated Drive OAuth setup is implemented with Google's library, state/PKCE checks and private exclusive credential-file storage. Real Google consent completed on 2026-12-21; credentials were saved privately, and no credential is printed or copied through chat.
 - Course requirement traceability, architecture, README/Documentation, presentation, demo script and a 42-case review worksheet are prepared in the repository.
 
-- Live acceptance on 2026-12-21: real engineering/administration sessions, revision-4 Hebrew snapshot and approval, real Drive upload, repeated request returning the same file, private owner Drive preview and 3726.44 ILS total. See [live evidence](verification-live-drive.md). This does not establish live interrupted-upload recovery or an independently counted audit row.
+- Live acceptance on 2026-12-21: real engineering/administration sessions, revision-4 Hebrew snapshot and approval, real Drive upload, repeated request returning the same file, private owner Drive preview and 3726.44 ILS total. See [live evidence](verification-live-drive.md). A read-only managed-database check confirmed one completed export and one audit event with matching PDF checksum. Live interrupted-upload recovery remains untested.
+
+- Structured implementation-assistant review completed for all 42 frozen cases: 40 pass, one partial (K26), one fail (H02). This is not independent review; see [review evidence](verification-semantic-review.md).
 
 ## Mandatory requirements and grading
 
@@ -42,6 +44,10 @@ Current changes proceed without incremental owner checks. Merge permission is al
 Finish final-head CI, integrate tested changes and keep the source/evidence current. The owner completed Google consent and both real application sign-ins; the managed revision-4 Hebrew PDF exported to Drive and a repeated request reused it. Near the end, combine final owner document acceptance, semantic rubric review and demonstration rehearsal into one session. Existing ChatGPT connector consent does not authorize the standalone application's Google connection. Do not request or send secrets in chat.
 
 Planned submission window from the owner: around 2026-12-24, exact cutoff unconfirmed. See [handoff plan](demo-and-handoff.md). Keep failed evaluation cases and all pending provider acceptance visible in the final submission.
+
+## Final preparation
+
+Use [submission checklist](final-submission-checklist.md) and [student defense guide](student-defense-guide.md). Independent review remains optional additional evidence; final owner rehearsal and the exact submission deadline/access mechanism still need confirmation.
 
 ## Evidence index
 

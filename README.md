@@ -139,18 +139,21 @@ All deliverables belong in this repository, not in separate submission locations
 
 Deliverable checklist:
 
-- [ ] Complete source code in GitHub
+- [x] Complete source code in GitHub
 - [x] README with cloud setup and execution instructions
 - [x] Architecture diagram
 - [x] Working Docker Compose YAML with full cloud CI acceptance
 - [x] Documentation.md: components, tools, integrations, challenges, decisions
 - [x] Automated financial/workflow tests and raw RAG/agent evaluation results
-- [ ] End-to-end cloud demonstration
+- [x] End-to-end cloud demonstration with real managed roles, approved PDF and Drive upload/reuse
+- [ ] Final owner rehearsal and submission freeze
 
 ## Setup instructions
 
 Repository write access is verified. See [Documentation.md](Documentation.md) for cloud setup commands and [architecture](docs/architecture.md). The .devcontainer configuration prepares Codespaces; do not start billable resources without checking quota and budget. GitHub Actions is configured to execute tests and a container smoke test. Runtime verification results must be checked before claiming completion.
 
 ## Presentation and final review
+
+[Final submission checklist](docs/final-submission-checklist.md), [student defense guide](docs/student-defense-guide.md), and [labelled 42-case assistant review](docs/verification-semantic-review.md) are prepared. Independent review and final owner rehearsal remain distinct.
 
 [Presentation with speaker notes](docs/presentation.md), [demo and handoff](docs/demo-and-handoff.md), [course traceability](docs/requirements-traceability.md), and [review worksheet](evaluations/review-sheet.csv). Keep incomplete owner/provider acceptance visible; file presence is not proof of a real integration.

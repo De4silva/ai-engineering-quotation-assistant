@@ -12,7 +12,8 @@ Verified 2026-12-21 against application commit `0417a125582ba677f362eb2c7adb1e9b
 6. Live LangChain assistance completed a scope/exclusions question with exact source excerpts and all four recorded checks: knowledge search, saved pricing, completeness and price calculation. This is one positive smoke, not a new semantic-quality score.
 7. Owner signed into the real engineering account in a separate tab. The saved prices and Hebrew scope/exclusions/terms were inspected, and revision 4 was approved through the authenticated engineering UI.
 8. Administration refreshed the quotation and exported its approved PDF. The UI returned an actual Drive link. A second export displayed **Open existing Drive PDF** and returned exactly the same file ID/link.
-9. The Drive link opened under the intended owner account. The viewer displayed a one-page PDF, revision 4, correct Hebrew content and totals, and **private only to me** sharing. The file is `quotation-d095b130-93d7-4dfe-a4fd-794dafa6b722-v4.pdf`. Its private link is available from the application's export result; this repository does not publish account details or a credential-bearing URL.
+9. A read-only managed-database check scoped to this synthetic quote/revision found exactly one export row in complete status, exactly one exported_to_drive audit event, a matching persisted PDF SHA-256 and the same file ID as the UI. No managed data was modified by this check.
+10. The Drive link opened under the intended owner account. The viewer displayed a one-page PDF, revision 4, correct Hebrew content and totals, and **private only to me** sharing. The file is `quotation-d095b130-93d7-4dfe-a4fd-794dafa6b722-v4.pdf`. Its private link is available from the application's export result; this repository does not publish account details or a credential-bearing URL.
 
 ## Exact financial check
 
@@ -26,7 +27,7 @@ Subtotal **3158.00**, snapshotted demo VAT **568.44**, total **3726.44 ILS**. Th
 
 ## Limits and next checks
 
-- The repeated live request and identical link demonstrate completed-export reuse. The number of audit entries was not independently counted in this live run; one-time audit and ambiguous-upload reconciliation are verified by disposable-database/provider-simulation tests.
+- Repeated live requests returned the same link; the read-only managed-database check confirmed one completed export and one audit event. Ambiguous-upload reconciliation remains verified by disposable-database/provider-simulation tests rather than a live failure injection.
 - No live network-failure injection, shared-drive setup, token-expiry recovery or production load test was performed.
 - Browser access tokens are in memory. Keep the cloud app running for the demo; reload/expiry requires user sign-in. The private OAuth file is Codespace-specific and must not be copied into Git or logs.
 - The owner still needs final acceptance of document wording/appearance and presentation rehearsal. Independent semantic review of the frozen 42 cases remains pending; do not relabel status agreement as full answer accuracy.
