@@ -49,6 +49,8 @@ Planned submission window from the owner: around 2026-12-24, exact cutoff unconf
 
 Use [submission checklist](final-submission-checklist.md) and [student defense guide](student-defense-guide.md). Independent review remains optional additional evidence; final owner rehearsal and the exact submission deadline/access mechanism still need confirmation.
 
+Historical verification records describe the state at their original checkpoint; their old pending lists are not the current release status. Use this tracker, the course mapping and the dated live acceptance record for current status.
+
 ## Evidence index
 
 - [Managed workflow](verification-managed-workflow.md)

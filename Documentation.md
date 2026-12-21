@@ -36,6 +36,8 @@ uvicorn app.main:app --host 0.0.0.0 --port 8080
 
 Keep the forwarded port private. Codespaces is a development preview; closing a browser is not durable production hosting.
 
+For the existing Codespace after successful Drive authorization, preserve `.env.drive` and start with `uvicorn app.main:app --host 0.0.0.0 --port 8080 --env-file .env.drive` so the saved refresh token is loaded. The plain command above is for a setup without that private file. Do not rerun consent or corpus ingestion merely to restart the application.
+
 Server environment:
 - SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY for sign-in.
 - DATABASE_URL, or PGHOST/PGPORT/PGUSER/PGDATABASE/PGSSLMODE plus PGPASSWORD.
