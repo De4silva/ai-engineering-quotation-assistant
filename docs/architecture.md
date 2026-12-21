@@ -1,6 +1,6 @@
 # Architecture
 
-The private Codespaces preview runs the implemented FastAPI application. Supabase supplies managed PostgreSQL/pgvector and signed role-based authentication. Approval-bound Drive export is implemented; real Google OAuth/upload acceptance is pending. Permanent production hosting is optional under the assignment's Compose-or-hosting alternative.
+The private Codespaces preview runs the implemented FastAPI application. Supabase supplies managed PostgreSQL/pgvector and signed role-based authentication. Approval-bound Drive export passed real Google OAuth, approved PDF upload, repeated-file reuse and private preview on 2026-12-21. Permanent production hosting is optional under the assignment's Compose-or-hosting alternative.
 
 ```mermaid
 flowchart TD
@@ -19,7 +19,7 @@ flowchart TD
   PDF --> DB
   API --> EX["Administration export service"]
   EX --> DB
-  EX --> DRIVE["Google Drive API - consent pending"]
+  EX --> DRIVE["Google Drive API"]
 ```
 
 ## Boundaries
@@ -35,4 +35,4 @@ flowchart TD
 
 The cloud preview is development hosting and can stop when idle. GitHub stores source/evidence; managed PostgreSQL persists quotations. Cloud CI builds and starts the full Compose web/pgvector stack, verifies workflow/PDF/vector persistence and checks approval/data after restarting web.
 
-The Drive export service reserves the exact approved PDF and a provider-generated file ID in the private database before upload. Retries reuse that reservation and reconcile a matching remote artifact. Completion and its audit event are committed once. Only administration can request the current approved revision; the model cannot export or change sharing. Real OAuth consent and a real upload/link remain pending. See `docs/drive-export.md`.
+The Drive export service reserves the exact approved PDF and a provider-generated file ID in the private database before upload. Retries reuse that reservation and reconcile a matching remote artifact. Completion and its audit event are committed once. Only administration can request the current approved revision; the model cannot export or change sharing. Real OAuth consent, upload/reused link and private preview are verified; see `docs/verification-live-drive.md`. See `docs/drive-export.md`.

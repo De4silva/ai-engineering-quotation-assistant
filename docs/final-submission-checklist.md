@@ -1,0 +1,31 @@
+# Final submission checklist
+
+Updated 2026-12-21. Planned submission around 2026-12-24 from the owner's three-day window; exact deadline/time remains owner-confirmed. All required source and documentation are in this GitHub repository. No advance instructor approval or paid permanent hosting is required for the chosen course route.
+
+## Implemented and verified
+
+- [x] RAG ingestion/chunking, Gemini embeddings, persistent pgvector, versioned sources and explicit insufficient-information responses.
+- [x] LangChain agent with four implemented tools, including a real external embedding API call.
+- [x] Pydantic structured API/agent output with server-checked evidence.
+- [x] Real external integration: owner OAuth, approved Hebrew PDF upload, repeated-file reuse, private Drive preview; read-only DB check confirms one completed export and one audit event.
+- [x] FastAPI exposes the main workflow, assistant, PDF and integration functionality.
+- [x] Dockerfile and cloud Compose web+pgvector workflow/restart acceptance.
+- [x] Complete source, README, architecture, Compose YAML, Documentation, evaluation data and demo/presentation notes are in GitHub.
+- [x] Full CI previously passed 112 tests without skips plus JavaScript, Compose/restart and Chromium workflow/mobile/PDF/export checks. Final documentation-head checks must be verified separately.
+- [x] All frozen 42 outputs received a labelled implementation-assistant rubric review; raw failures and independent-review blanks are preserved.
+- [x] Student defense guide and six-minute demo script are prepared.
+
+## Finish before handing in
+
+- [ ] Merge the final documentation/evidence head only after its checks pass; record the exact main SHA and CI URL in the handoff.
+- [ ] Owner reviews final Hebrew wording/appearance and rehearses the explanation and demo. This is not a request to approve every implementation step.
+- [ ] Check the instructor can access the private repository using the course's required submission mechanism. Do not make the repository public merely to avoid this check.
+- [ ] Confirm the exact course deadline/time and submit the repository URL before it.
+- [ ] Recheck the preview and cloud quota before the live demo; OAuth/session expiry may require owner sign-in or consent.
+- [ ] Optional: independent semantic review. It remains pending and is not presented as completed or as an extra original assignment requirement.
+
+## Honest boundaries to mention
+
+The data/company are synthetic; there is no measured real-company time saving, production hardening, structural engineering authority or financial profitability estimate. Frozen outputs include a Hebrew policy over-refusal (H02) and a less informative deposit-refusal reason (K26). Live network-failure recovery, load behavior and shared-drive configuration were not tested; controlled failure tests use simulated providers and disposable storage. A private Codespaces preview is not permanent hosting.
+
+Start with [README](../README.md), [course mapping](requirements-traceability.md), [presentation](presentation.md), [student defense](student-defense-guide.md), [live Drive acceptance](verification-live-drive.md) and [demo](demo-and-handoff.md).

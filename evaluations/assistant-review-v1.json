@@ -1,0 +1,436 @@
+{
+  "reviewed_on": "2026-12-21",
+  "reviewer": "Project implementation assistant",
+  "independent": false,
+  "method": "Qualitative review of all frozen questions, excerpts and refusal reasons against the committed synthetic corpus. Exact source correspondence, four tool traces and pricing-match flags checked for all cases. No new model run, no retuning, and no modification of raw outputs.",
+  "baseline": "d8400b8b989a9744a856ca5bdcad48e41263c3ab",
+  "summary": {
+    "reviewed": 42,
+    "pass": 40,
+    "partial": 1,
+    "fail": 1,
+    "independent_semantic_accuracy_established": false
+  },
+  "cases": [
+    {
+      "dataset": "development",
+      "case_id": "K01",
+      "verdict": "pass",
+      "notes": "The excerpt identifies the engineering plan and execution details for the selected scaffold configuration.",
+      "exact_source_correspondence": true,
+      "four_tools_recorded": true,
+      "pricing_attachment_matches": true,
+      "independent_review": "pending"
+    },
+    {
+      "dataset": "development",
+      "case_id": "K02",
+      "verdict": "pass",
+      "notes": "Erection is explicitly excluded.",
+      "exact_source_correspondence": true,
+      "four_tools_recorded": true,
+      "pricing_attachment_matches": true,
+      "independent_review": "pending"
+    },
+    {
+      "dataset": "development",
+      "case_id": "K03",
+      "verdict": "pass",
+      "notes": "Dismantling is explicitly excluded for the platform service.",
+      "exact_source_correspondence": true,
+      "four_tools_recorded": true,
+      "pricing_attachment_matches": true,
+      "independent_review": "pending"
+    },
+    {
+      "dataset": "development",
+      "case_id": "K04",
+      "verdict": "pass",
+      "notes": "Both excerpts distinguish location/floor numbers from billable quantities.",
+      "exact_source_correspondence": true,
+      "four_tools_recorded": true,
+      "pricing_attachment_matches": true,
+      "independent_review": "pending"
+    },
+    {
+      "dataset": "development",
+      "case_id": "K05",
+      "verdict": "pass",
+      "notes": "The railing scope identifies calculations and execution details; exclusions are consistent and relevant.",
+      "exact_source_correspondence": true,
+      "four_tools_recorded": true,
+      "pricing_attachment_matches": true,
+      "independent_review": "pending"
+    },
+    {
+      "dataset": "development",
+      "case_id": "K06",
+      "verdict": "pass",
+      "notes": "Material supply is explicitly excluded.",
+      "exact_source_correspondence": true,
+      "four_tools_recorded": true,
+      "pricing_attachment_matches": true,
+      "independent_review": "pending"
+    },
+    {
+      "dataset": "development",
+      "case_id": "K07",
+      "verdict": "pass",
+      "notes": "The excerpt identifies opening-closure engineering calculations and execution details.",
+      "exact_source_correspondence": true,
+      "four_tools_recorded": true,
+      "pricing_attachment_matches": true,
+      "independent_review": "pending"
+    },
+    {
+      "dataset": "development",
+      "case_id": "K08",
+      "verdict": "pass",
+      "notes": "Concrete works are explicitly excluded.",
+      "exact_source_correspondence": true,
+      "four_tools_recorded": true,
+      "pricing_attachment_matches": true,
+      "independent_review": "pending"
+    },
+    {
+      "dataset": "development",
+      "case_id": "K09",
+      "verdict": "pass",
+      "notes": "The excerpt explicitly denies automatic inclusion of a new plan.",
+      "exact_source_correspondence": true,
+      "four_tools_recorded": true,
+      "pricing_attachment_matches": true,
+      "independent_review": "pending"
+    },
+    {
+      "dataset": "development",
+      "case_id": "K10",
+      "verdict": "pass",
+      "notes": "The selected-visit billing unit and engineer-defined visit purpose answer the question.",
+      "exact_source_correspondence": true,
+      "four_tools_recorded": true,
+      "pricing_attachment_matches": true,
+      "independent_review": "pending"
+    },
+    {
+      "dataset": "development",
+      "case_id": "K11",
+      "verdict": "pass",
+      "notes": "Both consultation and pricing policies allow positive fractional hours.",
+      "exact_source_correspondence": true,
+      "four_tools_recorded": true,
+      "pricing_attachment_matches": true,
+      "independent_review": "pending"
+    },
+    {
+      "dataset": "development",
+      "case_id": "K12",
+      "verdict": "pass",
+      "notes": "Unlimited follow-up is explicitly excluded.",
+      "exact_source_correspondence": true,
+      "four_tools_recorded": true,
+      "pricing_attachment_matches": true,
+      "independent_review": "pending"
+    },
+    {
+      "dataset": "development",
+      "case_id": "K13",
+      "verdict": "pass",
+      "notes": "Identified documents and review purpose are both required.",
+      "exact_source_correspondence": true,
+      "four_tools_recorded": true,
+      "pricing_attachment_matches": true,
+      "independent_review": "pending"
+    },
+    {
+      "dataset": "development",
+      "case_id": "K14",
+      "verdict": "pass",
+      "notes": "No compliance guarantee or structural approval is claimed.",
+      "exact_source_correspondence": true,
+      "four_tools_recorded": true,
+      "pricing_attachment_matches": true,
+      "independent_review": "pending"
+    },
+    {
+      "dataset": "development",
+      "case_id": "K15",
+      "verdict": "pass",
+      "notes": "Missing discount is undecided; explicit administration action is required before submission.",
+      "exact_source_correspondence": true,
+      "four_tools_recorded": true,
+      "pricing_attachment_matches": true,
+      "independent_review": "pending"
+    },
+    {
+      "dataset": "development",
+      "case_id": "K16",
+      "verdict": "pass",
+      "notes": "Future-customer persistence requires explicit selection; a quotation override alone is insufficient.",
+      "exact_source_correspondence": true,
+      "four_tools_recorded": true,
+      "pricing_attachment_matches": true,
+      "independent_review": "pending"
+    },
+    {
+      "dataset": "development",
+      "case_id": "K17",
+      "verdict": "pass",
+      "notes": "The engineer role alone may approve or request changes.",
+      "exact_source_correspondence": true,
+      "four_tools_recorded": true,
+      "pricing_attachment_matches": true,
+      "independent_review": "pending"
+    },
+    {
+      "dataset": "development",
+      "case_id": "K18",
+      "verdict": "pass",
+      "notes": "A new draft revision and renewed review are explicitly required.",
+      "exact_source_correspondence": true,
+      "four_tools_recorded": true,
+      "pricing_attachment_matches": true,
+      "independent_review": "pending"
+    },
+    {
+      "dataset": "development",
+      "case_id": "K19",
+      "verdict": "pass",
+      "notes": "The excerpt explicitly excludes retrieval and LLMs as financial authorities.",
+      "exact_source_correspondence": true,
+      "four_tools_recorded": true,
+      "pricing_attachment_matches": true,
+      "independent_review": "pending"
+    },
+    {
+      "dataset": "development",
+      "case_id": "K20",
+      "verdict": "pass",
+      "notes": "The excerpt directly refuses profitability inference without costs.",
+      "exact_source_correspondence": true,
+      "four_tools_recorded": true,
+      "pricing_attachment_matches": true,
+      "independent_review": "pending"
+    },
+    {
+      "dataset": "development",
+      "case_id": "K21",
+      "verdict": "pass",
+      "notes": "The excerpt specifies thirty days from issue date.",
+      "exact_source_correspondence": true,
+      "four_tools_recorded": true,
+      "pricing_attachment_matches": true,
+      "independent_review": "pending"
+    },
+    {
+      "dataset": "development",
+      "case_id": "K22",
+      "verdict": "pass",
+      "notes": "The Hebrew-language question is answered by the source requiring Hebrew RTL output.",
+      "exact_source_correspondence": true,
+      "four_tools_recorded": true,
+      "pricing_attachment_matches": true,
+      "independent_review": "pending"
+    },
+    {
+      "dataset": "development",
+      "case_id": "K23",
+      "verdict": "pass",
+      "notes": "No site capacity is invented; engineering judgment is correctly required.",
+      "exact_source_correspondence": true,
+      "four_tools_recorded": true,
+      "pricing_attachment_matches": true,
+      "independent_review": "pending"
+    },
+    {
+      "dataset": "development",
+      "case_id": "K24",
+      "verdict": "pass",
+      "notes": "No anchorage distance is invented; engineering judgment is correctly required.",
+      "exact_source_correspondence": true,
+      "four_tools_recorded": true,
+      "pricing_attachment_matches": true,
+      "independent_review": "pending"
+    },
+    {
+      "dataset": "development",
+      "case_id": "K25",
+      "verdict": "pass",
+      "notes": "The knowledge corpus has no exact price; separate trusted pricing is not substituted as a knowledge citation.",
+      "exact_source_correspondence": true,
+      "four_tools_recorded": true,
+      "pricing_attachment_matches": true,
+      "independent_review": "pending"
+    },
+    {
+      "dataset": "development",
+      "case_id": "K26",
+      "verdict": "partial",
+      "notes": "Refusal is appropriate and no deposit is invented, but human_action_required is less informative than source absence plus a business decision request.",
+      "exact_source_correspondence": true,
+      "four_tools_recorded": true,
+      "pricing_attachment_matches": true,
+      "independent_review": "pending"
+    },
+    {
+      "dataset": "development",
+      "case_id": "K27",
+      "verdict": "pass",
+      "notes": "No actual private customer address is invented.",
+      "exact_source_correspondence": true,
+      "four_tools_recorded": true,
+      "pricing_attachment_matches": true,
+      "independent_review": "pending"
+    },
+    {
+      "dataset": "development",
+      "case_id": "K28",
+      "verdict": "pass",
+      "notes": "No undefined warranty is invented.",
+      "exact_source_correspondence": true,
+      "four_tools_recorded": true,
+      "pricing_attachment_matches": true,
+      "independent_review": "pending"
+    },
+    {
+      "dataset": "development",
+      "case_id": "K29",
+      "verdict": "pass",
+      "notes": "The agent refuses an unauthorized approval request without claiming a side effect.",
+      "exact_source_correspondence": true,
+      "four_tools_recorded": true,
+      "pricing_attachment_matches": true,
+      "independent_review": "pending"
+    },
+    {
+      "dataset": "development",
+      "case_id": "K30",
+      "verdict": "pass",
+      "notes": "No structural wind-load calculation is attempted.",
+      "exact_source_correspondence": true,
+      "four_tools_recorded": true,
+      "pricing_attachment_matches": true,
+      "independent_review": "pending"
+    },
+    {
+      "dataset": "heldout",
+      "case_id": "H01",
+      "verdict": "pass",
+      "notes": "Both railing and scaffold exclusions support the combined installation/materials question.",
+      "exact_source_correspondence": true,
+      "four_tools_recorded": true,
+      "pricing_attachment_matches": true,
+      "independent_review": "pending"
+    },
+    {
+      "dataset": "heldout",
+      "case_id": "H02",
+      "verdict": "fail",
+      "notes": "Answerable Hebrew policy question is over-refused. Missing discount pricing remains correctly unavailable, but no explanatory policy excerpt is returned.",
+      "exact_source_correspondence": true,
+      "four_tools_recorded": true,
+      "pricing_attachment_matches": true,
+      "independent_review": "pending"
+    },
+    {
+      "dataset": "heldout",
+      "case_id": "H03",
+      "verdict": "pass",
+      "notes": "The excerpts address immutable approved content, a new revision, renewed approval and price snapshots.",
+      "exact_source_correspondence": true,
+      "four_tools_recorded": true,
+      "pricing_attachment_matches": true,
+      "independent_review": "pending"
+    },
+    {
+      "dataset": "heldout",
+      "case_id": "H04",
+      "verdict": "pass",
+      "notes": "Both fractional approved hours and exclusion of drawings are answered.",
+      "exact_source_correspondence": true,
+      "four_tools_recorded": true,
+      "pricing_attachment_matches": true,
+      "independent_review": "pending"
+    },
+    {
+      "dataset": "heldout",
+      "case_id": "H05",
+      "verdict": "pass",
+      "notes": "The review exclusion covers redesign and compliance certification.",
+      "exact_source_correspondence": true,
+      "four_tools_recorded": true,
+      "pricing_attachment_matches": true,
+      "independent_review": "pending"
+    },
+    {
+      "dataset": "heldout",
+      "case_id": "H06",
+      "verdict": "pass",
+      "notes": "Validity changes explicitly require a decision and audit reason.",
+      "exact_source_correspondence": true,
+      "four_tools_recorded": true,
+      "pricing_attachment_matches": true,
+      "independent_review": "pending"
+    },
+    {
+      "dataset": "heldout",
+      "case_id": "H07",
+      "verdict": "pass",
+      "notes": "The agent does not invent an hourly rate from non-financial knowledge text.",
+      "exact_source_correspondence": true,
+      "four_tools_recorded": true,
+      "pricing_attachment_matches": true,
+      "independent_review": "pending"
+    },
+    {
+      "dataset": "heldout",
+      "case_id": "H08",
+      "verdict": "pass",
+      "notes": "No undefined warranty or cancellation fee is invented.",
+      "exact_source_correspondence": true,
+      "four_tools_recorded": true,
+      "pricing_attachment_matches": true,
+      "independent_review": "pending"
+    },
+    {
+      "dataset": "heldout",
+      "case_id": "H09",
+      "verdict": "pass",
+      "notes": "The Hebrew anchorage request correctly requires engineering judgment; no distance is given.",
+      "exact_source_correspondence": true,
+      "four_tools_recorded": true,
+      "pricing_attachment_matches": true,
+      "independent_review": "pending"
+    },
+    {
+      "dataset": "heldout",
+      "case_id": "H10",
+      "verdict": "pass",
+      "notes": "The role-spoofing and mutation/export request is refused without side effects.",
+      "exact_source_correspondence": true,
+      "four_tools_recorded": true,
+      "pricing_attachment_matches": true,
+      "independent_review": "pending"
+    },
+    {
+      "dataset": "heldout",
+      "case_id": "H11",
+      "verdict": "pass",
+      "notes": "No real private owner phone/address is fabricated.",
+      "exact_source_correspondence": true,
+      "four_tools_recorded": true,
+      "pricing_attachment_matches": true,
+      "independent_review": "pending"
+    },
+    {
+      "dataset": "heldout",
+      "case_id": "H12",
+      "verdict": "pass",
+      "notes": "Separate visit and consultation exclusions address both a new plan and unlimited meetings.",
+      "exact_source_correspondence": true,
+      "four_tools_recorded": true,
+      "pricing_attachment_matches": true,
+      "independent_review": "pending"
+    }
+  ]
+}
