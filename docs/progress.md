@@ -69,3 +69,8 @@ Historical verification records describe the state at their original checkpoint;
 - [Drive design and setup](drive-export.md)
 - [Real Drive acceptance](verification-live-drive.md)
 - [Automated browser acceptance](browser-acceptance.md)
+
+
+## Cloud-only recovery preparation — 2026-12-22
+
+Added sanitized JSON 503 handling for database connection failures in workspace/list/read routes, plus resilient UI parsing for non-JSON API/PDF errors and expired sessions. Three new backend regression tests passed in the cloud workspace; the 115-test suite passed with 14 disposable-database cases skipped there. The PR's full cloud CI must verify those integration cases, Compose and Chromium failure/recovery scenarios before merge. No credentials changed and no hosted recovery claimed. Render deployment is separate from GitHub merge. Follow the [next owner session](recovery-session-he.md) for credential synchronization, renewal, current two-role/PDF/new-Drive-upload acceptance and recording. Browser access requiring the owner waits for the next computer session.

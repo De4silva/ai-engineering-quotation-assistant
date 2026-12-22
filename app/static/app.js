@@ -5,15 +5,29 @@ function clearPdf(){if(pdfUrl)URL.revokeObjectURL(pdfUrl);pdfUrl=null;}
 const $ = id => document.getElementById(id);
 const el = (tag, text) => {const n=document.createElement(tag); if(text!==undefined)n.textContent=text; return n;};
 function notice(message){$("notice").textContent=message;}
+async function apiResult(response){
+  if(response.status===401 && token){
+    signout();notice("Session expired. Please sign in again.");
+    throw Error("Session expired. Please sign in again.");
+  }
+  let result;
+  try{result=await response.json();}
+  catch{
+    throw Error(response.status>=500?"Service is temporarily unavailable. Please try again later.":
+      "The server returned an unexpected response. Please try again.");
+  }
+  if(!response.ok){
+    throw Error(result && typeof result.detail==="string"?result.detail:
+      response.status>=500?"Service is temporarily unavailable. Please try again later.":"Check the entered values.");
+  }
+  if(result===null || typeof result!=="object")throw Error("The server returned an unexpected response. Please try again.");
+  return result;
+}
 async function api(path, body){
   const response=await fetch(path,{method:body===undefined?"GET":"POST",
     headers:{"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{})},
     ...(body===undefined?{}:{body:JSON.stringify(body)})});
-  const result=await response.json();
-  if(!response.ok){
-    if(response.status===401 && token){signout();notice("Session expired. Please sign in again.");}
-    throw Error(typeof result.detail==="string"?result.detail:"Check the entered values.");
-  }return result;
+  return apiResult(response);
 }
 function signout(){clearPdf();documentDirty=false;token="";role="";selectedQuote=null;workspaceData=null;
   $("workspace").hidden=true;$("signin").hidden=false;$("logout").hidden=true;
@@ -128,10 +142,7 @@ function renderDocument(q,panel){
     try{
       const response=await fetch("/api/quotes/"+q.quote_id+"/document.pdf?expected_revision="+q.revision+"&draft="+draft,
         {headers:{Authorization:"Bearer "+token}});
-      if(!response.ok){
-        if(response.status===401){signout();throw Error("Session expired. Please sign in again.");}
-        const error=await response.json();throw Error(typeof error.detail==="string"?error.detail:"PDF could not be generated.");
-      }
+      if(!response.ok)await apiResult(response);
       const blob=await response.blob();
       if(selectedQuote?.quote_id!==q.quote_id || selectedQuote?.revision!==q.revision)return;
       clearPdf();pdfUrl=URL.createObjectURL(blob);

@@ -147,3 +147,16 @@ app.include_router(pdf_router)
 
 from app.export_api import router as export_router
 app.include_router(export_router)
+
+# Read-only workspace/list routes can fail before the operation-level handlers.
+# Keep connection diagnostics and credentials out of both API responses and UI.
+import psycopg
+from fastapi.responses import JSONResponse
+
+
+@app.exception_handler(psycopg.OperationalError)
+async def database_unavailable(_request, _error):
+    return JSONResponse(status_code=503, content={
+        "detail": "Database is temporarily unavailable. Please try again later; "
+                  "if this continues, contact the project owner."
+    })

@@ -6,6 +6,8 @@ Educational final project for a fictional engineering consultancy. The real-worl
 
 **Current release gate (2026-12-22): database authentication is failing after password rotation. Earlier hosted acceptance remains historical evidence; the application is not ready for independent grading until connectivity and post-renewal checks pass. See [supplemental audit](docs/additional-info-audit.md).**
 
+Cloud recovery preparation: database connection failures now return safe JSON 503 responses, and the client handles non-JSON proxy/PDF errors. This does not restore credentials or prove a live connection. See the [prioritized recovery session](docs/recovery-session-he.md); deployment and fresh live acceptance remain required.
+
 ## Instructor access
 
 [Open the cloud application](https://ai-engineering-quotation-assistant.onrender.com) and follow the [independent review guide](docs/instructor-review.md). Two application roles are required; passwords are delivered privately through the course. Free hosting may take time to wake. Hosted two-role workflow, grounded answer/refusal retry, approved Hebrew PDF and new/reused Drive export passed; see [hosted acceptance](docs/verification-hosted-review.md). Credential renewal and private password delivery remain. GitHub is public.
