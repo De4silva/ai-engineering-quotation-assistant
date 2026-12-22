@@ -1,5 +1,12 @@
 # Project progress
 
+## Current status — 2026-12-22
+
+Independent instructor review replaces attendance/live student demonstration. Render Free deployment, both real roles, exact pricing, current-revision approval, Hebrew PDF and fresh Drive upload/reuse passed; [hosted evidence](verification-hosted-review.md). PR #15 merged after CI passed. After password rotation, both Render and restarted Codespaces database authentication failed. **Release is blocked pending recovery**, credential renewal, new-upload verification and private account handoff. The owner has been asked to synchronize the saved credential in Supabase; completion is unconfirmed.
+
+[Additional Info audit](additional-info-audit.md) confirms no extra messaging platform or MCP adapter is mandatory. It adds the explicit seven-day Testing OAuth lifecycle gate and grading-window check. Independent semantic review remains optional, not a new course requirement. Historical records below retain their original checkpoint context.
+
+
 Updated 2026-12-21. Implementation, automated verification, live provider evidence and owner acceptance are separate. This is not a predicted grade.
 
 ## Completed evidence

@@ -2,15 +2,19 @@
 
 Source: the student-supplied **Final Project: AI Business Assistant** assignment. Re-read on 2026-12-20. The assignment has six numbered mandatory sections, six deliverables, and six grading components. The source assignment mentions scenario approval. The owner clarified that scenario fit will be assessed in the final grade and does not require a separate advance approval; it is not a development or submission gate.
 
+## Current submission status — 2026-12-22
+
+[Supplemental integration guidance audited](additional-info-audit.md). The original API-or-MCP alternative does not require MCP adapters or every messaging platform. Hosted two-role/PDF/Drive acceptance passed before credential rotation. **Current database authentication is failing; independent submission remains blocked** until recovery, credential renewal and fresh-upload checks. Independent instructor review replaces a live student demo; [review guide](instructor-review.md).
+
 ## Mandatory requirements
 
 | Assignment requirement | Implementation / evidence | Remaining acceptance |
 | --- | --- | --- |
 | 1. Business documents, chunking, embeddings, storage/retrieval, grounded answers and insufficient-information handling | `app/knowledge.py`, versioned `app/data/knowledge.json`, pgvector, real Gemini ingestion/retrieval evidence; `app/assistant.py` exact citations/refusal schema; frozen 30 development + 12 held-out results | Independent semantic review; retain H02 over-refusal and do not equate status agreement with full answer quality |
-| 2. LangChain agent, tool use/chain, at least 3 tools, at least one external API/MCP tool | LangChain `create_agent`, 4 tools: knowledge retrieval, saved pricing, deterministic calculation, validation. Knowledge tool calls the external Gemini embedding API. CI scripted-model orchestration and recorded live provider/UI evidence | Final demonstration of the selected submission version |
+| 2. LangChain agent, tool use/chain, at least 3 tools, at least one external API/MCP tool | LangChain `create_agent`, 4 tools: knowledge retrieval, saved pricing, deterministic calculation, validation. Knowledge tool calls the external Gemini embedding API. CI scripted-model orchestration and recorded live provider/UI evidence | Hosted independent-review evidence recorded; restore current connectivity and perform post-renewal checks |
 | 3. Pydantic structured output | `GroundedDraft` and API schemas, extra-field rejection, server-side excerpt/source validation | Explain schema and validation in presentation |
 | 4. External service, working end-to-end API/MCP | Real Supabase authentication/database and Gemini execution are recorded. The selected document integration is Google Drive; approval-bound upload, durable ID/bytes, retries, audit and UI are implemented/tested with simulated Google responses | Real owner OAuth, approved Hebrew PDF upload, repeated-file reuse and private Drive preview verified on 2026-12-21; see `docs/verification-live-drive.md`. Final owner acceptance remains |
-| 5. FastAPI exposing main functionality | Authenticated quotation, workflow, assistant, knowledge, PDF and export endpoints; OpenAPI at `/docs` | Final real-user browser acceptance |
+| 5. FastAPI exposing main functionality | Authenticated quotation, workflow, assistant, knowledge, PDF and export endpoints; OpenAPI at `/docs` | Hosted real-user acceptance recorded; current authentication outage remains open |
 | 6. Docker Compose or hosted components | Dockerfile and full Compose cloud CI: web + pgvector, workflow/PDF/vector roundtrip and restart persistence passed at 5d535baf / run 50581548182 | Keep final-head CI green. Separate paid production hosting is not explicitly required by this alternative |
 
 ## Deliverables: all in GitHub
@@ -31,8 +35,8 @@ Source: the student-supplied **Final Project: AI Business Assistant** assignment
 | RAG quality | 20% | Real 22/22 expected-document Recall@5 on answerable development cases; frozen status agreement 30/30 and 11/12; independent semantic review pending |
 | Agent/tools | 20% | 4 implemented tools, external API tool, Pydantic and LangChain orchestration; live evidence and CI |
 | External integration | 20% | Real external Auth/AI evidence; selected Drive workflow code/tests complete, real Drive authorization/upload/reuse/private preview verified |
-| FastAPI/architecture/Docker | 20% | APIs, architecture and complete Compose/restart acceptance; final browser acceptance pending |
+| FastAPI/architecture/Docker | 20% | APIs, architecture and complete Compose/restart acceptance; hosted browser acceptance recorded; current database outage unresolved |
 | Scope/unnecessary code | 10% | One fictional company, minimal UI, deterministic pricing, no engineering design, no autonomous writes or speculative multi-tenant platform |
-| Presentation/documentation | 10% | README, design/evidence, presentation and demo script in repository; final rehearsal pending |
+| Presentation/documentation | 10% | README, design/evidence, presentation and demo script in repository; independent-review instructions prepared; final operational handoff pending |
 
 The 90% semantic-quality target is a project acceptance target, not a percentage stated in the original assignment. The original assignment does not mandate Cloud Run, Google Drive specifically, a slide deck file format, independent reviewers, a video, or a specific number of evaluation questions. Those are project choices or useful evidence, not extra course requirements. Do not omit any original requirement because a project choice is pending.
