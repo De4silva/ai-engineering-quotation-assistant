@@ -162,6 +162,8 @@ Repository write access is verified. See [Documentation.md](Documentation.md) fo
 
 ## Presentation and final review
 
+[Five-minute video submission pack](docs/video-submission/START_HERE_HE.md): timed Hebrew narration, offline voice recorder, visual walkthrough builder and synthetic CI screenshot provenance. The silent walkthrough is 4:45; it is not a live screen recording or proof of current availability. Microphone capture requires a short student-side test. Database recovery, credential renewal, fresh live acceptance and final rehearsal remain open.
+
 [מדריך הדגמה בעברית — לחיצות, טקסט להקראה וגיבוי](docs/demo-guide-he.md). The English application/project documentation is unchanged; this is a Hebrew student rehearsal aid.
 
 [Final submission checklist](docs/final-submission-checklist.md), [student defense guide](docs/student-defense-guide.md), and [labelled 42-case assistant review](docs/verification-semantic-review.md) are prepared. Independent review and final owner rehearsal remain distinct.
