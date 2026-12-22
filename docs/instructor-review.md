@@ -1,5 +1,7 @@
 # Independent instructor review
 
+**Current availability (2026-12-22): database authentication is unresolved after credential rotation. Do not send this URL as a ready submission until the owner confirms recovery and post-renewal acceptance.**
+
 The student does not need to attend or keep a computer/Codespace running.
 
 ## Access
@@ -35,7 +37,7 @@ Ask **Is scaffold erection included in the selected scaffold plan?** Inspect sou
 
 Export uses the fictional company's server-managed Drive connection. It does not sign the instructor into the student's Google account or make Drive files public. The Drive viewer link can require file permission, distinct from export failure. Application PDF download is available to administration without Drive viewer access. Assess export through reused-artifact result/activity and integration tests.
 
-Google OAuth is in Testing; refresh credentials can expire and require owner renewal. Recheck before the submission window. Configuration presence alone does not prove unattended Drive availability.
+Google OAuth is External + Testing: drive.file refresh credentials expire after seven days. Access-token refresh cannot extend that lifetime. The original 2026-12-21 consent therefore needs a lifecycle decision for grading around or after 2026-12-28, and can fail earlier after revocation/rotation. See [supplemental audit](additional-info-audit.md). Recheck before the submission window. Configuration presence alone does not prove unattended Drive availability.
 
 ## Evidence
 

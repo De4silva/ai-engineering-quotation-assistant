@@ -1,9 +1,10 @@
 # Architecture
 
-The private Codespaces preview runs the implemented FastAPI application. Supabase supplies managed PostgreSQL/pgvector and signed role-based authentication. Approval-bound Drive export passed real Google OAuth, approved PDF upload, repeated-file reuse and private preview on 2026-12-21. Permanent production hosting is optional under the assignment's Compose-or-hosting alternative.
+Render Free hosts the independent-review FastAPI application; Codespaces remains a private development environment. Current database authentication after credential rotation is unresolved; earlier acceptance does not establish current availability. Supabase supplies managed PostgreSQL/pgvector and signed role-based authentication. Approval-bound Drive export passed real Google OAuth, approved PDF upload, repeated-file reuse and private preview on 2026-12-21. Permanent production hosting is optional under the assignment's Compose-or-hosting alternative.
 
 ```mermaid
 flowchart TD
+  HOST["Render Free hosting"] --> API["FastAPI"]
   UI["Engineering and administration UI"] --> AUTH["Supabase sign-in and verified JWT"]
   UI --> API["FastAPI"]
   AUTH --> API

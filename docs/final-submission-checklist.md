@@ -1,5 +1,12 @@
 # Final submission checklist
 
+**Current blocker (2026-12-22): database authentication after password rotation is unresolved. The hosted workflow evidence predates that outage. Do not mark submission ready.**
+
+- [x] Supplemental Additional Info PDF audited against the original assignment; [mapping and operational gaps](additional-info-audit.md).
+- [ ] Restore database authentication and verify current hosted data loading.
+- [ ] Renew affected credentials and prove current Drive authorization through a new approved upload, not merely journal reuse.
+- [ ] Confirm the grading window fits the seven-day Testing OAuth lifetime or complete an explicit lifecycle decision.
+
 Updated 2026-12-21. Planned submission around 2026-12-24 from the owner's three-day window; exact deadline/time remains owner-confirmed. All required source and documentation are in this GitHub repository. No advance instructor approval or paid permanent hosting is required for the chosen course route.
 
 ## Implemented and verified
