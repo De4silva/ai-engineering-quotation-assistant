@@ -21,7 +21,8 @@ Updated 2026-12-21. Planned submission around 2026-12-24 from the owner's three-
 - [ ] Owner reviews final Hebrew wording/appearance and rehearses the explanation and demo. This is not a request to approve every implementation step.
 - [x] Public repository visibility approved by owner and verified.
 - [x] Free Render Docker deployment and unauthenticated access controls verified on 2026-12-22.
-- [ ] Finish new-host authenticated checks, renew exposed/expiring credentials, and deliver passwords privately.
+- [x] Hosted two-role workflow, exact pricing, Hebrew PDF and new/reused Drive export passed; [evidence and timeout/retry](verification-hosted-review.md).
+- [ ] Renew exposed/expiring credentials, recheck integration, and deliver passwords privately.
 - [ ] Instructor follows [independent review guide](instructor-review.md); no student attendance is required.
 - [ ] Confirm the exact course deadline/time and submit the repository URL before it.
 - [ ] Recheck free quotas and OAuth validity before submission; access must work independently of Codespaces.

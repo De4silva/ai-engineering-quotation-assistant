@@ -4,13 +4,13 @@ Educational final project for a fictional engineering consultancy. The real-worl
 
 ## Instructor access
 
-[Open the cloud application](https://ai-engineering-quotation-assistant.onrender.com) and follow the [independent review guide](docs/instructor-review.md). Two application roles are required; passwords are delivered privately through the course. Free hosting may take time to wake. New-host authenticated acceptance remains pending. GitHub is public.
+[Open the cloud application](https://ai-engineering-quotation-assistant.onrender.com) and follow the [independent review guide](docs/instructor-review.md). Two application roles are required; passwords are delivered privately through the course. Free hosting may take time to wake. Hosted two-role workflow, grounded answer/refusal retry, approved Hebrew PDF and new/reused Drive export passed; see [hosted acceptance](docs/verification-hosted-review.md). Credential renewal and private password delivery remain. GitHub is public.
 
 ## Status
 
 The quotation workflow, real Supabase sign-in, managed persistence, read-only LangChain/Gemini assistance and reviewed Hebrew PDF generation are implemented. Live RAG evidence covers 11 synthetic documents and 22 chunks. Frozen agent status agreement was 30/30 development and 11/12 held-out, with pricing attachments matching in all 42 cases; independent semantic review is pending. Full Compose workflow, vector storage, PDF and restart persistence have passed cloud CI.
 
-Approval-bound Google Drive export passed real owner OAuth, managed-role approval, PDF upload, repeated-export reuse and private Drive preview on 2026-12-21. See [live integration evidence](docs/verification-live-drive.md). Final owner acceptance and presentation rehearsal remain. Per the owner, scenario fit is assessed in final grading and requires no separate advance approval. Codespaces is a private development preview, not permanent production hosting. See [requirements/evidence](docs/requirements-traceability.md), [progress](docs/progress.md), [Drive setup](docs/drive-export.md) and [final demo](docs/demo-and-handoff.md).
+Approval-bound Google Drive export passed real owner OAuth, managed-role approval, PDF upload, repeated-export reuse and private Drive preview on 2026-12-21. See [live integration evidence](docs/verification-live-drive.md). Hosted independent-instructor workflow acceptance passed on 2026-12-22; credential renewal and private course handoff remain. Per the owner, scenario fit is assessed in final grading and requires no separate advance approval. Codespaces is a private development preview, not permanent production hosting. See [requirements/evidence](docs/requirements-traceability.md), [progress](docs/progress.md), [Drive setup](docs/drive-export.md) and [final demo](docs/demo-and-handoff.md).
 
 ## Problem and scope
 
@@ -92,7 +92,7 @@ Pydantic validates structured answer/refusal output and exact-source evidence. T
 | Vector search | pgvector in the same database |
 | Authentication | Supabase Auth with server-enforced engineering/administration roles |
 | LLM and embeddings | Gemini API; exact stable models selected after compatibility smoke tests |
-| Hosting | Private cloud development preview and verified Compose; optional permanent host requires access/budget |
+| Hosting | Render Free independent-review host plus verified cloud Compose; subject to free quotas and cold starts |
 | External integration | Google Drive API for final quotation storage |
 | Reproducible development | Docker Compose, run in the cloud development environment |
 
