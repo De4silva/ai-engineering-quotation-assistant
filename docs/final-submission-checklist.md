@@ -19,9 +19,12 @@ Updated 2026-12-21. Planned submission around 2026-12-24 from the owner's three-
 
 - [x] PR #12 merged after checks passed. Accepted implementation/evidence baseline: `2e3032403bd072ea4fc7f0446506ea7c5b9ba1a4`; main CI [50885944364](https://github.com/De4silva/ai-engineering-quotation-assistant/actions/runs/50885944364) passed. Any later rehearsal-documentation changes need their own checks.
 - [ ] Owner reviews final Hebrew wording/appearance and rehearses the explanation and demo. This is not a request to approve every implementation step.
-- [ ] Check the instructor can access the private repository using the course's required submission mechanism. Do not make the repository public merely to avoid this check.
+- [x] Public repository visibility approved by owner and verified.
+- [x] Free Render Docker deployment and unauthenticated access controls verified on 2026-12-22.
+- [ ] Finish new-host authenticated checks, renew exposed/expiring credentials, and deliver passwords privately.
+- [ ] Instructor follows [independent review guide](instructor-review.md); no student attendance is required.
 - [ ] Confirm the exact course deadline/time and submit the repository URL before it.
-- [ ] Recheck the preview and cloud quota before the live demo; OAuth/session expiry may require owner sign-in or consent.
+- [ ] Recheck free quotas and OAuth validity before submission; access must work independently of Codespaces.
 - [ ] Optional: independent semantic review. It remains pending and is not presented as completed or as an extra original assignment requirement.
 
 ## Honest boundaries to mention

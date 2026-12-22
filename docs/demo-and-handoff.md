@@ -1,5 +1,9 @@
 # Demonstration and final handoff
 
+## Current route: independent instructor review
+
+The owner cannot attend a live presentation. Use [instructor review](instructor-review.md) and the [Render application](https://ai-engineering-quotation-assistant.onrender.com). Codespaces/computer need not remain running. Older rehearsal sections below are optional learning material. Authenticated new-host final checks and private delivery of passwords remain.
+
 For the owner: [Hebrew click-by-click live demo and backup script](demo-guide-he.md). Practice on a separate synthetic quotation; preserve the approved revision-4 acceptance example.
 
 ## Cloud setup and restart

@@ -2,6 +2,10 @@
 
 Educational final project for a fictional engineering consultancy. The real-world workflow is inspiration only; no real company branding, customer data, or confidential price lists are included.
 
+## Instructor access
+
+[Open the cloud application](https://ai-engineering-quotation-assistant.onrender.com) and follow the [independent review guide](docs/instructor-review.md). Two application roles are required; passwords are delivered privately through the course. Free hosting may take time to wake. New-host authenticated acceptance remains pending. GitHub is public.
+
 ## Status
 
 The quotation workflow, real Supabase sign-in, managed persistence, read-only LangChain/Gemini assistance and reviewed Hebrew PDF generation are implemented. Live RAG evidence covers 11 synthetic documents and 22 chunks. Frozen agent status agreement was 30/30 development and 11/12 held-out, with pricing attachments matching in all 42 cases; independent semantic review is pending. Full Compose workflow, vector storage, PDF and restart persistence have passed cloud CI.
