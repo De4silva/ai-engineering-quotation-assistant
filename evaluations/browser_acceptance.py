@@ -113,11 +113,45 @@ def main():
             page.get_by_role("button", name="Submit for engineering review", exact=True).click()
             expect(page.locator("#notice")).to_contain_text(re.compile("discount", re.I))
             expect(page.locator("#detail .badge")).to_contain_text("Draft")
+            # Recovery feedback: JSON database failures and non-JSON proxy errors
+            # must remain readable without exposing diagnostics or losing the UI.
+            quotes_url = BASE + "/api/quotes"
+            def database_down(route):
+                route.fulfill(status=503, json={"detail": "Database is temporarily unavailable. Please try again later."})
+            page.route(quotes_url, database_down)
+            page.get_by_role("button", name="Refresh list", exact=True).click()
+            expect(page.locator("#notice")).to_contain_text("Database is temporarily unavailable")
+            expect(page.locator("#workspace")).to_be_visible()
+            page.unroute(quotes_url, database_down)
+            def proxy_down(route):
+                route.fulfill(status=502, content_type="text/html", body="<html>private-proxy-diagnostics</html>")
+            page.route(quotes_url, proxy_down)
+            page.get_by_role("button", name="Refresh list", exact=True).click()
+            expect(page.locator("#notice")).to_have_text("Service is temporarily unavailable. Please try again later.")
+            page.unroute(quotes_url, proxy_down)
+            # The PDF download error path uses the same safe response reader.
+            def pdf_proxy_down(route):
+                route.fulfill(status=503, content_type="text/plain", body="private-pdf-diagnostics")
+            page.route("**/document.pdf?*", pdf_proxy_down)
+            page.get_by_role("button", name="Prepare draft PDF", exact=True).click()
+            expect(page.locator("#detail")).to_contain_text("Service is temporarily unavailable. Please try again later.")
+            expect(page.locator("#detail")).not_to_contain_text("private-pdf-diagnostics")
+            page.unroute("**/document.pdf?*", pdf_proxy_down)
+            page.get_by_role("button", name="Refresh list", exact=True).click()
+            expect(page.locator("#notice")).to_have_text("Quotations refreshed.")
+            def session_expired(route):
+                route.fulfill(status=401, content_type="text/plain", body="private-auth-diagnostics")
+            page.route(quotes_url, session_expired)
+            page.get_by_role("button", name="Refresh list", exact=True).click()
+            expect(page.locator("#signin")).to_be_visible()
+            expect(page.locator("#notice")).to_have_text("Session expired. Please sign in again.")
+            page.unroute(quotes_url, session_expired)
             assert not errors, errors
             (out / "result.json").write_text(json.dumps({"status": "passed", "browser": "Chromium",
                 "real_ui": True, "database": "disposable PostgreSQL", "providers": "simulated",
                 "desktop_and_mobile": True, "approved_total": "3726.44", "export_count": 1,
-                "real_google_upload": False}, indent=2))
+                "real_google_upload": False, "safe_database_and_proxy_errors": True,
+                "non_json_expired_session": True}, indent=2))
         except Exception:
             page.screenshot(path=out / "failure.png", full_page=True)
             (out / "failure.txt").write_text(page.locator("body").inner_text())
