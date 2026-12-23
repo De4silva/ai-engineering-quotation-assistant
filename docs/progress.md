@@ -1,10 +1,10 @@
 # Project progress
 
-> Verification update 2026-12-23: database recovery, renewed Gemini live answer/refusal checks and owner Hebrew PDF review passed. Drive client-secret replacement was saved in both cloud environments and deployed on fbf9773; renewed Google consent, refresh-token deployment and a new-upload/reuse check remain pending. Recording, grading-window confirmation and private handoff remain. [Evidence](verification-recovery-2026-12-23.md).
+> Current checkpoint — 2026-12-23: database recovery, Gemini renewal and owner Hebrew PDF review passed. Renewed Drive consent, refresh-token deployment on 184d530, new approved PDF upload, same-file reuse and one export audit event passed. Remaining: grading-window confirmation, code-led recording/playback and private handoff. Earlier checkpoint pending lists are historical. [Post-renewal evidence](verification-renewed-drive-2026-12-23.md).
 
 ## Current status — 2026-12-23
 
-Independent instructor review replaces attendance/live student demonstration. Database authentication is restored after synchronizing the existing deployment password in Supabase. Render runtime `fbf97732c6141141b24e249fa31f5fabd7d714d2` is live; [fresh recovery evidence](verification-recovery-2026-12-23.md) covers both signed roles, exact pricing, grounded answer/refusal, approval, draft/final PDF generation and new/reused Drive upload with one audit event. Gemini renewal and owner PDF review passed. Drive renewal/new-upload verification, OAuth grading-window confirmation, code-led recording and private course handoff remain. Earlier outage records remain historical.
+Independent instructor review replaces attendance/live student demonstration. Database authentication is restored after synchronizing the existing deployment password in Supabase. Render runtime `184d530d7bc6a78a1f04b5960fe3c33f5d1f2512` is live; [fresh recovery evidence](verification-recovery-2026-12-23.md) covers both signed roles, exact pricing, grounded answer/refusal, approval, draft/final PDF generation and new/reused Drive upload with one audit event. Gemini renewal and owner PDF review passed. Post-renewal Drive acceptance passed; grading-window confirmation, recording and private course handoff remain. Earlier outage records remain historical.
 
 [Additional Info audit](additional-info-audit.md) confirms no extra messaging platform or MCP adapter is mandatory. It adds the explicit seven-day Testing OAuth lifecycle gate and grading-window check. Independent semantic review remains optional, not a new course requirement. Historical records below retain their original checkpoint context.
 
@@ -40,7 +40,7 @@ See [original-requirement mapping](requirements-traceability.md) for all six man
 | RAG | 20% | Live retrieval and frozen evaluation recorded; independent rubric review pending |
 | Agent/tools | 20% | Four implemented tools, real external API and LangChain orchestration evidence; final demonstration pending |
 | External integration | 20% | Real Auth/AI service evidence; selected Drive integration live-verified with approved Hebrew PDF, repeated-file reuse and private working link |
-| FastAPI/architecture/Docker | 20% | Backend and full cloud Compose/restart verified; final real-user document/export acceptance pending |
+| FastAPI/architecture/Docker | 20% | Backend and full cloud Compose/restart verified; post-renewal real-user document/export acceptance passed; grading-window confirmation remains |
 | Scope/unnecessary code | 10% | Single-company educational scope; no engineering design, autonomous writes or speculative platform features |
 | Presentation/docs | 10% | All required locations plus speaker notes/demo/review sheet present; final accuracy check and rehearsal pending |
 

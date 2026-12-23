@@ -1,8 +1,8 @@
 # Final submission checklist
 
-> Verification update 2026-12-23: database recovery, renewed Gemini live answer/refusal checks and owner Hebrew PDF review passed. Drive client-secret replacement was saved in both cloud environments and deployed on fbf9773; renewed Google consent, refresh-token deployment and a new-upload/reuse check remain pending. Recording, grading-window confirmation and private handoff remain. [Evidence](verification-recovery-2026-12-23.md).
+> Current checkpoint — 2026-12-23: database recovery, Gemini renewal and owner Hebrew PDF review passed. Renewed Drive consent, refresh-token deployment on 184d530, new approved PDF upload, same-file reuse and one export audit event passed. Remaining: grading-window confirmation, code-led recording/playback and private handoff. Earlier checkpoint pending lists are historical. [Post-renewal evidence](verification-renewed-drive-2026-12-23.md).
 
-**Current status (2026-12-23): database recovery, fresh two-role/PDF/Drive workflow, renewed Gemini-key hosted answer/refusal checks and owner Hebrew PDF visual confirmation passed. Remaining: Drive renewal/new-upload verification, OAuth grading-window confirmation, code-led recording and private instructor handoff.**
+**Current status (2026-12-23): database recovery, fresh two-role/PDF/Drive workflow, renewed Gemini-key hosted answer/refusal checks and owner Hebrew PDF visual confirmation passed. Remaining: OAuth grading-window confirmation, code-led recording/playback and private instructor handoff.**
 
 - [x] Supplemental Additional Info PDF audited against the original assignment; [mapping and operational gaps](additional-info-audit.md).
 - [x] Restore database authentication and verify current hosted data loading (2026-12-23).
@@ -10,7 +10,7 @@
 - [x] Renew Gemini key in both cloud environments, deploy and repeat hosted answer/refusal checks with all four tools.
 - [x] Owner confirms current Hebrew PDF appearance, table and total.
 - [x] Replace Drive client secret in both cloud environments and deploy it on Render commit fbf9773.
-- [ ] Complete renewed Google consent, deploy the new refresh token and verify a new upload/reuse; an existing-file result alone is insufficient.
+- [x] Complete renewed consent, new refresh-token deployment and a new approved upload/reuse with one export audit event (2026-12-23).
 - [ ] Confirm the grading window fits the seven-day Testing OAuth lifetime or complete an explicit lifecycle decision.
 
 Updated 2026-12-23. The owner reports today as the final preparation day; the exact institutional submission cutoff has not been supplied. All required source and documentation are in this GitHub repository. No advance instructor approval or paid permanent hosting is required for the chosen course route.
@@ -36,7 +36,8 @@ Updated 2026-12-23. The owner reports today as the final preparation day; the ex
 - [x] Public repository visibility approved by owner and verified.
 - [x] Free Render Docker deployment and unauthenticated access controls verified on 2026-12-22.
 - [x] Hosted two-role workflow, exact pricing, Hebrew PDF and new/reused Drive export passed; [evidence and timeout/retry](verification-hosted-review.md).
-- [ ] Renew exposed/expiring credentials, recheck integration, and deliver passwords privately.
+- [x] Complete planned Gemini/Drive renewal and post-renewal provider checks.
+- [ ] Deliver application passwords privately through the course.
 - [ ] Instructor follows [independent review guide](instructor-review.md); no student attendance is required.
 - [ ] Confirm the exact course deadline/time and submit the repository URL before it.
 - [ ] Recheck free quotas and OAuth validity before submission; access must work independently of Codespaces.
