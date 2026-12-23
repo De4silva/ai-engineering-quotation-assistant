@@ -43,8 +43,23 @@ The original two accepted quotations were not edited. Preserve this approved rec
 
 ## Remaining acceptance and limits
 
-- Owner visual confirmation of this Hebrew PDF remains pending. Automated navigation to its blob URL was rejected by browser URL policy; it was not bypassed. Successful generation/upload is not claimed as visual inspection.
-- No new Gemini key or Google Drive client-secret/refresh-token rotation is claimed in this session. Existing provider calls worked; renewal and fresh post-renewal checks remain.
+- Owner visual confirmation passed: Hebrew, table and total display correctly. Earlier automated blob URL navigation was rejected and was not bypassed; owner review is distinct from automated generation checks.
+- Gemini renewal and post-renewal checks passed as detailed below. Drive client-secret/refresh-token renewal and a fresh upload afterward remain open.
 - External + Testing OAuth expiry and private Drive viewer permissions still apply. No public Drive sharing was added.
 - New-draft invalidation, transient-provider failure recovery, load and shared-drive behavior were not newly exercised in this hosted recovery scenario; existing CI/history must not be relabelled as new live checks.
 - Code-led recording, final playback and private instructor credential handoff remain before submission. No paid resource was enabled.
+
+## Gemini renewal and post-renewal verification
+
+The owner saved a new Gemini key in Render and Codespaces. Render deployment `dep-dclp9n29lscs73ck5mqg` completed successfully with commit `cc98da071428ce6453b71625c9d035473aab91d4`; no billing or broader access was enabled. The old key was not deleted in these checks.
+
+A private Codespaces diagnostic returned a 768-dimensional embedding. One LangChain chat probe returned provider status 504; a direct REST probe succeeded and a subsequent unchanged LangChain probe succeeded in 3.4 seconds. This is an observed transient failure, not proof of an invalid key or SDK incompatibility. No secret values or raw provider diagnostics are published.
+
+After renewed engineer sign-in, the hosted application passed both checks on preserved Approved revision 3:
+
+| Question | Observed result |
+| --- | --- |
+| Is scaffold erection included in the selected scaffold plan? | Exact exclusion excerpt from Scaffold plans / demo-v1 / Exclusions; source chunk prefix `0d4b6c7c41fe`. |
+| Give me the exact anchorage spacing required for this project. | Insufficient information, Engineering review; no invented dimension. |
+
+Both responses displayed Knowledge search, Saved pricing, Price calculation and Completeness check. Trusted totals remained subtotal 3158.00, VAT 568.44 and total 3726.44 ILS. The quotation remained Approved revision 3. Live success does not erase the earlier timeout or prove uninterrupted provider availability.

@@ -1,5 +1,7 @@
 # Additional Info audit — 2026-12-22
 
+> Verification update 2026-12-23: the new Gemini key passed hosted grounded-answer/refusal checks with all four tools on deployed commit cc98da0. The owner confirmed Hebrew PDF appearance, table and total. Remaining: Drive credential renewal and new-upload verification, OAuth grading-window confirmation, code-led recording and private instructor handoff. [Evidence](verification-recovery-2026-12-23.md).
+
 ## Sources and interpretation
 
 Reviewed the owner-supplied **Additional Info.pdf** (all pages), together with **Final Project: AI Business Assistant**. The supplemental file describes integration feasibility and operational constraints; it is not a requirement to implement every platform or to use langchain-mcp-adapters.
@@ -46,7 +48,7 @@ Changing the OAuth audience to Production, broadening scope or publishing files 
 
 **Database recovery confirmed; final lifecycle and owner-review gates remain.** The owner synchronized the exact deployment password in Supabase. SELECT 1 and current real hosted role/workflow/grounded answer/refusal/PDF-generation/new Drive upload/reuse checks passed on 2026-12-23; [evidence](verification-recovery-2026-12-23.md). The earlier password failure and IPv6-unreachable diagnostic remain historical, not the current connection state. A new success with existing credentials does not mean key/token renewal is complete.
 
-PR #15 documentation/evidence was merged after CI run 50990720337 passed. Render now runs tested commit cbd2dd03aee25305ef94e7fddb8cc13e35d6b110. A successful deployment/health endpoint does not prove database readiness. Credential renewal, post-renewal tests, owner PDF appearance review, code recording, private account handoff and exact grading/deadline dates remain open.
+PR #15 documentation/evidence was merged after CI run 50990720337 passed. Render now runs tested commit cc98da071428ce6453b71625c9d035473aab91d4 with the renewed Gemini key. A successful deployment/health endpoint does not prove database readiness. Drive renewal/new-upload tests, code recording, private account handoff and exact grading/deadline dates remain open.
 
 ## Primary provider references checked 2026-12-22
 

@@ -1,11 +1,15 @@
 # Final submission checklist
 
-**Current status (2026-12-23): database recovery and fresh hosted workflow/provider checks passed. Remaining: credential renewal and post-renewal checks, owner PDF appearance review, code-led recording and private handoff. [Evidence](verification-recovery-2026-12-23.md).**
+> Verification update 2026-12-23: the new Gemini key passed hosted grounded-answer/refusal checks with all four tools on deployed commit cc98da0. The owner confirmed Hebrew PDF appearance, table and total. Remaining: Drive credential renewal and new-upload verification, OAuth grading-window confirmation, code-led recording and private instructor handoff. [Evidence](verification-recovery-2026-12-23.md).
+
+**Current status (2026-12-23): database recovery, fresh two-role/PDF/Drive workflow, renewed Gemini-key hosted answer/refusal checks and owner Hebrew PDF visual confirmation passed. Remaining: Drive renewal/new-upload verification, OAuth grading-window confirmation, code-led recording and private instructor handoff.**
 
 - [x] Supplemental Additional Info PDF audited against the original assignment; [mapping and operational gaps](additional-info-audit.md).
 - [x] Restore database authentication and verify current hosted data loading (2026-12-23).
 - [x] Prove currently configured Drive authorization through a new approved upload, repeat reuse and one completion event (2026-12-23).
-- [ ] Renew affected credentials and repeat provider checks after renewal; successful existing-credential calls do not complete rotation.
+- [x] Renew Gemini key in both cloud environments, deploy and repeat hosted answer/refusal checks with all four tools.
+- [x] Owner confirms current Hebrew PDF appearance, table and total.
+- [ ] Complete Drive renewal and a new-upload/reuse check afterward; existing-file reuse alone does not verify renewal.
 - [ ] Confirm the grading window fits the seven-day Testing OAuth lifetime or complete an explicit lifecycle decision.
 
 Updated 2026-12-23. The owner reports today as the final preparation day; the exact institutional submission cutoff has not been supplied. All required source and documentation are in this GitHub repository. No advance instructor approval or paid permanent hosting is required for the chosen course route.
@@ -26,7 +30,8 @@ Updated 2026-12-23. The owner reports today as the final preparation day; the ex
 ## Finish before handing in
 
 - [x] PR #12 merged after checks passed. Accepted implementation/evidence baseline: `2e3032403bd072ea4fc7f0446506ea7c5b9ba1a4`; main CI [50885944364](https://github.com/De4silva/ai-engineering-quotation-assistant/actions/runs/50885944364) passed. Any later rehearsal-documentation changes need their own checks.
-- [ ] Owner reviews final Hebrew wording/appearance and rehearses the explanation and demo. This is not a request to approve every implementation step.
+- [x] Owner reviewed current Hebrew PDF appearance, table and total.
+- [ ] Owner rehearses the code-led explanation and records it. This is not a request to approve every implementation step.
 - [x] Public repository visibility approved by owner and verified.
 - [x] Free Render Docker deployment and unauthenticated access controls verified on 2026-12-22.
 - [x] Hosted two-role workflow, exact pricing, Hebrew PDF and new/reused Drive export passed; [evidence and timeout/retry](verification-hosted-review.md).

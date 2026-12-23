@@ -1,6 +1,8 @@
 # Architecture
 
-Render Free hosts the independent-review FastAPI application; Codespaces remains a private development environment. Database access is restored and current hosted workflow/provider checks passed on 2026-12-23; see [recovery evidence](verification-recovery-2026-12-23.md). Credential renewal, post-renewal checks and owner PDF visual review remain. Supabase supplies managed PostgreSQL/pgvector and signed role-based authentication. Approval-bound Drive export passed real Google OAuth, approved PDF upload, repeated-file reuse and private preview on 2026-12-21. Permanent production hosting is optional under the assignment's Compose-or-hosting alternative.
+> Verification update 2026-12-23: the new Gemini key passed hosted grounded-answer/refusal checks with all four tools on deployed commit cc98da0. The owner confirmed Hebrew PDF appearance, table and total. Remaining: Drive credential renewal and new-upload verification, OAuth grading-window confirmation, code-led recording and private instructor handoff. [Evidence](verification-recovery-2026-12-23.md).
+
+Render Free hosts the independent-review FastAPI application; Codespaces remains a private development environment. Database access is restored and current hosted workflow/provider checks passed on 2026-12-23; see [recovery evidence](verification-recovery-2026-12-23.md). Gemini renewal and owner PDF review passed; Drive renewal/new-upload verification remains. Supabase supplies managed PostgreSQL/pgvector and signed role-based authentication. Approval-bound Drive export passed real Google OAuth, approved PDF upload, repeated-file reuse and private preview on 2026-12-21. Permanent production hosting is optional under the assignment's Compose-or-hosting alternative.
 
 ```mermaid
 flowchart TD
