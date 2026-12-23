@@ -1,13 +1,14 @@
 # Final submission checklist
 
-**Current blocker (2026-12-22): database authentication after password rotation is unresolved. The hosted workflow evidence predates that outage. Do not mark submission ready.**
+**Current status (2026-12-23): database recovery and fresh hosted workflow/provider checks passed. Remaining: credential renewal and post-renewal checks, owner PDF appearance review, code-led recording and private handoff. [Evidence](verification-recovery-2026-12-23.md).**
 
 - [x] Supplemental Additional Info PDF audited against the original assignment; [mapping and operational gaps](additional-info-audit.md).
-- [ ] Restore database authentication and verify current hosted data loading.
-- [ ] Renew affected credentials and prove current Drive authorization through a new approved upload, not merely journal reuse.
+- [x] Restore database authentication and verify current hosted data loading (2026-12-23).
+- [x] Prove currently configured Drive authorization through a new approved upload, repeat reuse and one completion event (2026-12-23).
+- [ ] Renew affected credentials and repeat provider checks after renewal; successful existing-credential calls do not complete rotation.
 - [ ] Confirm the grading window fits the seven-day Testing OAuth lifetime or complete an explicit lifecycle decision.
 
-Updated 2026-12-21. Planned submission around 2026-12-24 from the owner's three-day window; exact deadline/time remains owner-confirmed. All required source and documentation are in this GitHub repository. No advance instructor approval or paid permanent hosting is required for the chosen course route.
+Updated 2026-12-23. The owner reports today as the final preparation day; the exact institutional submission cutoff has not been supplied. All required source and documentation are in this GitHub repository. No advance instructor approval or paid permanent hosting is required for the chosen course route.
 
 ## Implemented and verified
 
@@ -18,7 +19,7 @@ Updated 2026-12-21. Planned submission around 2026-12-24 from the owner's three-
 - [x] FastAPI exposes the main workflow, assistant, PDF and integration functionality.
 - [x] Dockerfile and cloud Compose web+pgvector workflow/restart acceptance.
 - [x] Complete source, README, architecture, Compose YAML, Documentation, evaluation data and demo/presentation notes are in GitHub.
-- [x] Full CI previously passed 112 tests without skips plus JavaScript, Compose/restart and Chromium workflow/mobile/PDF/export checks. Final documentation-head checks must be verified separately.
+- [x] PR #18 passed 115 tests without skips plus JavaScript, Compose/restart and Chromium workflow/mobile/PDF/export/outage checks; CI 51174627181. Later documentation heads need their own checks.
 - [x] All frozen 42 outputs received a labelled implementation-assistant rubric review; raw failures and independent-review blanks are preserved.
 - [x] Student defense guide, English demo outline and Hebrew click-by-click full/short rehearsal scripts are prepared.
 
@@ -39,4 +40,4 @@ Updated 2026-12-21. Planned submission around 2026-12-24 from the owner's three-
 
 The data/company are synthetic; there is no measured real-company time saving, production hardening, structural engineering authority or financial profitability estimate. Frozen outputs include a Hebrew policy over-refusal (H02) and a less informative deposit-refusal reason (K26). Live network-failure recovery, load behavior and shared-drive configuration were not tested; controlled failure tests use simulated providers and disposable storage. A private Codespaces preview is not permanent hosting.
 
-Start with [README](../README.md), [course mapping](requirements-traceability.md), [presentation](presentation.md), [student defense](student-defense-guide.md), [live Drive acceptance](verification-live-drive.md) and [demo](demo-and-handoff.md).
+Start with the [code-led recording plan](code-walkthrough-he.md), [README](../README.md), [course mapping](requirements-traceability.md), [presentation](presentation.md), [student defense](student-defense-guide.md), [live Drive acceptance](verification-live-drive.md) and [demo](demo-and-handoff.md).

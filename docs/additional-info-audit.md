@@ -42,11 +42,11 @@ Before submission:
 
 Changing the OAuth audience to Production, broadening scope or publishing files is not part of this documentation correction. Production status would still require policy compliance and fresh verification; it is not an assertion of permanent token validity.
 
-## Current release status
+## Current release status — 2026-12-23
 
-**Not ready for independent submission.** The hosted two-role workflow/PDF/new Drive upload/reuse passed before the database-password rotation. Subsequent Render and independently restarted Codespaces connections returned password authentication failures. The direct IPv6 diagnostic was network-unreachable, so it did not establish whether the password is correct. The owner has been asked to synchronize the same saved credential in Supabase; completion and recovery have not been confirmed.
+**Database recovery confirmed; final lifecycle and owner-review gates remain.** The owner synchronized the exact deployment password in Supabase. SELECT 1 and current real hosted role/workflow/grounded answer/refusal/PDF-generation/new Drive upload/reuse checks passed on 2026-12-23; [evidence](verification-recovery-2026-12-23.md). The earlier password failure and IPv6-unreachable diagnostic remain historical, not the current connection state. A new success with existing credentials does not mean key/token renewal is complete.
 
-PR #15 documentation/evidence was merged after CI run 50990720337 passed. Render most recently deployed d743c73aacd56b503566463a2b8d0a837ef99ef1. A successful deployment/health endpoint does not prove database readiness. Credential renewal, post-renewal tests, private account handoff and exact grading/deadline dates remain open.
+PR #15 documentation/evidence was merged after CI run 50990720337 passed. Render now runs tested commit cbd2dd03aee25305ef94e7fddb8cc13e35d6b110. A successful deployment/health endpoint does not prove database readiness. Credential renewal, post-renewal tests, owner PDF appearance review, code recording, private account handoff and exact grading/deadline dates remain open.
 
 ## Primary provider references checked 2026-12-22
 
