@@ -2,7 +2,7 @@
 
 ## Current availability and supplemental audit
 
-**Current release gate (2026-12-22): database authentication is failing after password rotation. Earlier hosted acceptance remains historical evidence; the application is not ready for independent grading until connectivity and post-renewal checks pass. See [supplemental audit](docs/additional-info-audit.md).**
+**Current status (2026-12-23): database connectivity is restored and the deployed application passed a fresh two-role quotation, live grounded-answer/refusal, approved PDF-generation and new/reused Drive-upload workflow. Remaining release checks: credential renewal and post-renewal verification, owner visual PDF review, recording and private instructor handoff. See [recovery evidence](docs/verification-recovery-2026-12-23.md).**
 
 Render Free now hosts the independent instructor application. Successful two-role/PDF/new Drive/reuse acceptance is recorded in [hosted verification](docs/verification-hosted-review.md), but it predates the current credential-related database outage. No student attendance is required once recovery is verified. Gmail/Telegram/Discord/MCP adapters are not added: the original assignment permits direct external APIs and replaceable example services.
 
@@ -102,11 +102,11 @@ Compose includes a local-to-the-cloud PostgreSQL service and named volume. Set D
 | Agent tools/output | CI orchestration, live development cases and authenticated assistant UI/refresh verified; frozen development 30/30 and held-out 11/12 status agreement recorded; independent semantic review pending |
 | Model compatibility | Model listing did not guarantee inference access; tested 404/503/504 failures before successful Flash-Lite inference |
 | Hebrew PDF / Drive | Reviewed content snapshots, role/stale guards and visually inspected RTL PDF implemented; real owner consent, managed-role review, approved PDF upload/reuse and private preview verified; final owner acceptance remains |
-| Instructor hosting | Render Free deployed; two-role hosted acceptance recorded, then database authentication failed after credential rotation. Recovery and post-renewal checks remain |
+| Instructor hosting | Render Free runtime cbd2dd0 deployed; database authentication restored on 2026-12-23; current two-role/AI/PDF-generation/new Drive upload/reuse rechecked. Credential renewal and post-renewal checks remain |
 
 ## Remaining deliverables
 
-Real Drive authorization/upload/reuse is recorded in [live acceptance](docs/verification-live-drive.md). Hosted PDF/workflow acceptance passed before the outage. Restore connectivity, complete credential renewal and post-renewal checks, and privately deliver instructor accounts. Independent semantic review remains optional additional evidence; a live student presentation is not the selected route. Full Compose/restart checks passed; permanent production deployment is optional and subject to budget. Complete the architecture/documentation walkthrough and submission review against every course deliverable. No paid resources are authorized by these setup instructions.
+Real Drive authorization/upload/reuse is recorded in [live acceptance](docs/verification-live-drive.md). Hosted PDF/workflow acceptance was repeated after recovery on 2026-12-23; [evidence](docs/verification-recovery-2026-12-23.md). Complete credential renewal, post-renewal checks, owner visual PDF review and private instructor account delivery. Independent semantic review remains optional additional evidence; a live student presentation is not the selected route. Full Compose/restart checks passed; permanent production deployment is optional and subject to budget. Complete the architecture/documentation walkthrough and submission review against every course deliverable. No paid resources are authorized by these setup instructions.
 
 
 Authenticated assistant/refresh evidence is recorded in [assistant UI acceptance](docs/verification-assistant-ui.md). Known Supabase sign-in error codes map to fixed safe messages; provider bodies, passwords and refresh tokens are not returned as diagnostics. Field-validation feedback identifies incomplete/invalid form input. See tests/test_signin_diagnostics.py and the current CI run for executed checks.

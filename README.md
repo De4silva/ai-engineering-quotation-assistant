@@ -4,9 +4,9 @@ Educational final project for a fictional engineering consultancy. The real-worl
 
 ## Current availability
 
-**Current release gate (2026-12-22): database authentication is failing after password rotation. Earlier hosted acceptance remains historical evidence; the application is not ready for independent grading until connectivity and post-renewal checks pass. See [supplemental audit](docs/additional-info-audit.md).**
+**Current status (2026-12-23): database connectivity is restored and the deployed application passed a fresh two-role quotation, live grounded-answer/refusal, approved PDF-generation and new/reused Drive-upload workflow. Remaining release checks: credential renewal and post-renewal verification, owner visual PDF review, recording and private instructor handoff. See [recovery evidence](docs/verification-recovery-2026-12-23.md).**
 
-Cloud recovery preparation: database connection failures now return safe JSON 503 responses, and the client handles non-JSON proxy/PDF errors. This does not restore credentials or prove a live connection. See the [prioritized recovery session](docs/recovery-session-he.md); deployment and fresh live acceptance remain required.
+Cloud recovery preparation: database connection failures now return safe JSON 503 responses, and the client handles non-JSON proxy/PDF errors. The tested runtime was deployed and database synchronization subsequently restored connectivity; see the [recovery evidence](docs/verification-recovery-2026-12-23.md) and [remaining owner session](docs/recovery-session-he.md).
 
 ## Instructor access
 
@@ -16,7 +16,7 @@ Cloud recovery preparation: database connection failures now return safe JSON 50
 
 The quotation workflow, real Supabase sign-in, managed persistence, read-only LangChain/Gemini assistance and reviewed Hebrew PDF generation are implemented. Live RAG evidence covers 11 synthetic documents and 22 chunks. Frozen agent status agreement was 30/30 development and 11/12 held-out, with pricing attachments matching in all 42 cases; independent semantic review is pending. Full Compose workflow, vector storage, PDF and restart persistence have passed cloud CI.
 
-Approval-bound Google Drive export passed real owner OAuth, managed-role approval, PDF upload, repeated-export reuse and private Drive preview on 2026-12-21. See [live integration evidence](docs/verification-live-drive.md). Hosted independent-instructor workflow acceptance passed on 2026-12-22; credential renewal and private course handoff remain. Per the owner, scenario fit is assessed in final grading and requires no separate advance approval. Codespaces is a private development preview, not permanent production hosting. See [requirements/evidence](docs/requirements-traceability.md), [progress](docs/progress.md), [Drive setup](docs/drive-export.md) and [final demo](docs/demo-and-handoff.md).
+Approval-bound Google Drive export passed real owner OAuth, managed-role approval, PDF upload, repeated-export reuse and private Drive preview on 2026-12-21. See [live integration evidence](docs/verification-live-drive.md). Hosted independent-instructor workflow acceptance passed on 2026-12-22 and was repeated after database recovery on 2026-12-23; credential renewal, post-renewal verification and private course handoff remain. Per the owner, scenario fit is assessed in final grading and requires no separate advance approval. Codespaces is a private development preview, not permanent production hosting. See [requirements/evidence](docs/requirements-traceability.md), [progress](docs/progress.md), [Drive setup](docs/drive-export.md) and [final demo](docs/demo-and-handoff.md).
 
 ## Problem and scope
 
@@ -164,7 +164,7 @@ Repository write access is verified. See [Documentation.md](Documentation.md) fo
 
 ## Presentation and final review
 
-[Five-minute video submission pack](docs/video-submission/START_HERE_HE.md): timed Hebrew narration, offline voice recorder, visual walkthrough builder and synthetic CI screenshot provenance. The silent walkthrough is 4:45; it is not a live screen recording or proof of current availability. Microphone capture requires a short student-side test. Database recovery, credential renewal, fresh live acceptance and final rehearsal remain open.
+[Hebrew code-led recording guide](docs/code-walkthrough-he.md): requirement-by-requirement source paths, line ranges, short explanations and a 4:30 recording plan. This is the selected submission format. The older [visual recording pack](docs/video-submission/START_HERE_HE.md) remains dated rehearsal material, not current availability evidence. Credential renewal, post-renewal verification, visual PDF review and final recording remain open.
 
 [מדריך הדגמה בעברית — לחיצות, טקסט להקראה וגיבוי](docs/demo-guide-he.md). The English application/project documentation is unchanged; this is a Hebrew student rehearsal aid.
 

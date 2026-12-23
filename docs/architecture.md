@@ -1,6 +1,6 @@
 # Architecture
 
-Render Free hosts the independent-review FastAPI application; Codespaces remains a private development environment. Current database authentication after credential rotation is unresolved; earlier acceptance does not establish current availability. Supabase supplies managed PostgreSQL/pgvector and signed role-based authentication. Approval-bound Drive export passed real Google OAuth, approved PDF upload, repeated-file reuse and private preview on 2026-12-21. Permanent production hosting is optional under the assignment's Compose-or-hosting alternative.
+Render Free hosts the independent-review FastAPI application; Codespaces remains a private development environment. Database access is restored and current hosted workflow/provider checks passed on 2026-12-23; see [recovery evidence](verification-recovery-2026-12-23.md). Credential renewal, post-renewal checks and owner PDF visual review remain. Supabase supplies managed PostgreSQL/pgvector and signed role-based authentication. Approval-bound Drive export passed real Google OAuth, approved PDF upload, repeated-file reuse and private preview on 2026-12-21. Permanent production hosting is optional under the assignment's Compose-or-hosting alternative.
 
 ```mermaid
 flowchart TD

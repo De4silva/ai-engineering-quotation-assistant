@@ -1,8 +1,8 @@
 # Project progress
 
-## Current status — 2026-12-22
+## Current status — 2026-12-23
 
-Independent instructor review replaces attendance/live student demonstration. Render Free deployment, both real roles, exact pricing, current-revision approval, Hebrew PDF and fresh Drive upload/reuse passed; [hosted evidence](verification-hosted-review.md). PR #15 merged after CI passed. After password rotation, both Render and restarted Codespaces database authentication failed. **Release is blocked pending recovery**, credential renewal, new-upload verification and private account handoff. The owner has been asked to synchronize the saved credential in Supabase; completion is unconfirmed.
+Independent instructor review replaces attendance/live student demonstration. Database authentication is restored after synchronizing the existing deployment password in Supabase. Render runtime `cbd2dd03aee25305ef94e7fddb8cc13e35d6b110` is live; [fresh recovery evidence](verification-recovery-2026-12-23.md) covers both signed roles, exact pricing, grounded answer/refusal, approval, draft/final PDF generation and new/reused Drive upload with one audit event. Credential renewal and post-renewal checks, owner visual PDF review, code-led recording and private course handoff remain. Earlier outage records remain historical.
 
 [Additional Info audit](additional-info-audit.md) confirms no extra messaging platform or MCP adapter is mandatory. It adds the explicit seven-day Testing OAuth lifecycle gate and grading-window check. Independent semantic review remains optional, not a new course requirement. Historical records below retain their original checkpoint context.
 
@@ -50,7 +50,7 @@ Current changes proceed without incremental owner checks. Merge permission is al
 
 Finish final-head CI, integrate tested changes and keep the source/evidence current. The owner completed Google consent and both real application sign-ins; the managed revision-4 Hebrew PDF exported to Drive and a repeated request reused it. Near the end, combine final owner document acceptance, semantic rubric review and demonstration rehearsal into one session. Existing ChatGPT connector consent does not authorize the standalone application's Google connection. Do not request or send secrets in chat.
 
-Planned submission window from the owner: around 2026-12-24, exact cutoff unconfirmed. See [handoff plan](demo-and-handoff.md). Keep failed evaluation cases and all pending provider acceptance visible in the final submission.
+Owner reports 2026-12-23 as the final preparation day; the institution's exact submission cutoff has not been supplied. See [handoff plan](demo-and-handoff.md). Keep failed evaluation cases and all pending provider acceptance visible in the final submission.
 
 ## Final preparation
 
@@ -74,3 +74,8 @@ Historical verification records describe the state at their original checkpoint;
 ## Cloud-only recovery preparation — 2026-12-22
 
 Added sanitized JSON 503 handling for database connection failures in workspace/list/read routes, plus resilient UI parsing for non-JSON API/PDF errors and expired sessions. Three new backend regression tests passed in the cloud workspace; the 115-test suite passed with 14 disposable-database cases skipped there. The PR's full cloud CI must verify those integration cases, Compose and Chromium failure/recovery scenarios before merge. No credentials changed and no hosted recovery claimed. Render deployment is separate from GitHub merge. Follow the [next owner session](recovery-session-he.md) for credential synchronization, renewal, current two-role/PDF/new-Drive-upload acceptance and recording. Browser access requiring the owner waits for the next computer session.
+
+
+## Recovery execution — 2026-12-23
+
+PR #18 passed [CI 51174627181](https://github.com/De4silva/ai-engineering-quotation-assistant/actions/runs/51174627181): 115 tests with no skips, Compose/restart and Chromium checks, including JSON/non-JSON outage and session-expiry cases. Runtime cbd2dd0 deployed successfully. A first authenticated workspace request still failed; a read-only Codespaces probe categorized password authentication failure. The owner then saved the exact Render password in Supabase, after which SELECT 1, 15 services, five customers and existing quotations loaded. Current real hosted acceptance passed; no new key/token rotation is inferred from successful existing-provider calls. PDF visual review remains owner-side because automated blob URL navigation was rejected. See the [code recording plan](code-walkthrough-he.md).

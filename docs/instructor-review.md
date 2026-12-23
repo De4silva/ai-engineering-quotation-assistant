@@ -1,6 +1,6 @@
 # Independent instructor review
 
-**Current availability (2026-12-22): database authentication is unresolved after credential rotation. Do not send this URL as a ready submission until the owner confirms recovery and post-renewal acceptance.**
+**Current availability (2026-12-23): database access is restored; a fresh real two-role quotation/AI/PDF-generation/Drive-upload-and-reuse workflow passed on runtime cbd2dd0. [Recovery evidence](verification-recovery-2026-12-23.md). Before final handoff: renew credentials and repeat provider checks, complete owner visual PDF review, and deliver both application passwords privately.**
 
 The student does not need to attend or keep a computer/Codespace running.
 
@@ -16,7 +16,7 @@ Free hosting may take a minute or longer to wake after inactivity. Quotas/provid
 
 ## Quick existing-example review
 
-As administration select **DEMO — Cloud acceptance 001**, revision 4, Approved. Preserve this example without editing it. Expected subtotal **3158.00 ILS**, VAT **568.44 ILS**, total **3726.44 ILS**. Review Hebrew document fields, select **Prepare approved PDF**, then **Open approved PDF** (may download).
+As administration select **DEMO — Final recovery 2026-12-23**, revision 3, Approved. Preserve this new example without editing it. Earlier **DEMO — Cloud acceptance 001**, revision 4, remains historical. Expected subtotal **3158.00 ILS**, VAT **568.44 ILS**, total **3726.44 ILS**. Review Hebrew document fields, select **Prepare approved PDF**, then **Open approved PDF** (may download).
 
 Ask **Is scaffold erection included in the selected scaffold plan?** Inspect source excerpts, source/version/section references, saved pricing and tool trace. A network/provider error is not a passed AI check.
 
@@ -50,3 +50,8 @@ Data/company are synthetic. The app does not perform structural design or establ
 Render Free Docker successfully deployed commit cea5c3e9fcaeca115f9399860ada2b750b1fefe6. Public sign-in page loaded. Independent HTTP checks: /health **200**; /api/quotes **401**; /api/workspace **401**; /api/integrations/drive **401**. These confirm startup and access denial without a session, not authenticated end-to-end acceptance on this host.
 
 Both-role sign-in, a fresh create/discount/document/submit/approve/PDF/export/reuse workflow and a grounded answer/refusal retry passed on the host; see [hosted acceptance](verification-hosted-review.md). An initial provider-response timeout is preserved there. Remaining: credential renewal, post-renewal integration check, and private delivery of passwords. No payment method was added or paid compute selected. Auto-deploy is disabled; runtime version stays explicit. Data remains in Supabase, not the ephemeral container.
+
+
+## Recovery verification — 2026-12-23
+
+Current runtime cbd2dd0 passed a new real hosted workflow after database synchronization: 3726.44 ILS final total, correct source exclusion, engineering-review refusal, approved PDF generation and a new Drive file reused on subsequent requests with one export audit event. PDF visual confirmation for this artifact remains pending. Existing successful provider credentials have not yet been newly rotated in this session. The selected student submission format is a [recorded code walkthrough](code-walkthrough-he.md); instructor testing remains independent.
