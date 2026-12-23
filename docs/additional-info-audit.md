@@ -1,6 +1,6 @@
 # Additional Info audit — 2026-12-22
 
-> Verification update 2026-12-23: the new Gemini key passed hosted grounded-answer/refusal checks with all four tools on deployed commit cc98da0. The owner confirmed Hebrew PDF appearance, table and total. Remaining: Drive credential renewal and new-upload verification, OAuth grading-window confirmation, code-led recording and private instructor handoff. [Evidence](verification-recovery-2026-12-23.md).
+> Current checkpoint — 2026-12-23: database recovery, Gemini renewal and owner Hebrew PDF review passed. Renewed Drive consent, refresh-token deployment on 184d530, new approved PDF upload, same-file reuse and one export audit event passed. Remaining: grading-window confirmation, code-led recording/playback and private handoff. Earlier checkpoint pending lists are historical. [Post-renewal evidence](verification-renewed-drive-2026-12-23.md).
 
 ## Sources and interpretation
 

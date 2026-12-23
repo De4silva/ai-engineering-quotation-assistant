@@ -1,8 +1,8 @@
 # Independent instructor review
 
-> Verification update 2026-12-23: database recovery, renewed Gemini live answer/refusal checks and owner Hebrew PDF review passed. Drive client-secret replacement was saved in both cloud environments and deployed on fbf9773; renewed Google consent, refresh-token deployment and a new-upload/reuse check remain pending. Recording, grading-window confirmation and private handoff remain. [Evidence](verification-recovery-2026-12-23.md).
+> Current checkpoint — 2026-12-23: database recovery, Gemini renewal and owner Hebrew PDF review passed. Renewed Drive consent, refresh-token deployment on 184d530, new approved PDF upload, same-file reuse and one export audit event passed. Remaining: grading-window confirmation, code-led recording/playback and private handoff. Earlier checkpoint pending lists are historical. [Post-renewal evidence](verification-renewed-drive-2026-12-23.md).
 
-**Current availability (2026-12-23): database recovery and fresh two-role/PDF/Drive checks passed. The new Gemini key passed hosted answer/refusal checks on cc98da0; the owner confirmed Hebrew PDF appearance/table/total. Complete Drive renewal/new-upload verification and confirm the grading window before final private account handoff.**
+**Current availability (2026-12-23): renewed Gemini and Drive two-role/PDF/new upload/reuse acceptance passed on 184d530. Confirm the grading access window and deliver application passwords privately before final handoff.**
 
 The student does not need to attend or keep a computer/Codespace running.
 
@@ -39,7 +39,7 @@ Ask **Is scaffold erection included in the selected scaffold plan?** Inspect sou
 
 Export uses the fictional company's server-managed Drive connection. It does not sign the instructor into the student's Google account or make Drive files public. The Drive viewer link can require file permission, distinct from export failure. Application PDF download is available to administration without Drive viewer access. Assess export through reused-artifact result/activity and integration tests.
 
-Google OAuth is External + Testing: drive.file refresh credentials expire after seven days. Access-token refresh cannot extend that lifetime. The original 2026-12-21 consent therefore needs a lifecycle decision for grading around or after 2026-12-28, and can fail earlier after revocation/rotation. See [supplemental audit](additional-info-audit.md). Recheck before the submission window. Configuration presence alone does not prove unattended Drive availability.
+Google OAuth is External + Testing: drive.file refresh credentials expire after seven days. Access-token refresh cannot extend that lifetime. Renewed consent was saved on 2026-12-23 at 16:27:39 UTC. The approximate seven-day Testing boundary is 2026-12-30 at 16:27 UTC (18:27 Israel time), subject to earlier revocation/failure. The instructor review date is not yet known; plan access around the review window, not only the submission date. See [supplemental audit](additional-info-audit.md). Recheck before the submission window. Configuration presence alone does not prove unattended Drive availability.
 
 ## Evidence
 
@@ -51,9 +51,11 @@ Data/company are synthetic. The app does not perform structural design or establ
 
 Render Free Docker successfully deployed commit cea5c3e9fcaeca115f9399860ada2b750b1fefe6. Public sign-in page loaded. Independent HTTP checks: /health **200**; /api/quotes **401**; /api/workspace **401**; /api/integrations/drive **401**. These confirm startup and access denial without a session, not authenticated end-to-end acceptance on this host.
 
-Both-role sign-in, a fresh create/discount/document/submit/approve/PDF/export/reuse workflow and a grounded answer/refusal retry passed on the host; see [hosted acceptance](verification-hosted-review.md). An initial provider-response timeout is preserved there. Remaining: Drive renewal/new-upload verification, grading-window confirmation, and private delivery of passwords. No payment method was added or paid compute selected. Auto-deploy is disabled; runtime version stays explicit. Data remains in Supabase, not the ephemeral container.
+Both-role sign-in, a fresh create/discount/document/submit/approve/PDF/export/reuse workflow and a grounded answer/refusal retry passed on the host; see [hosted acceptance](verification-hosted-review.md). An initial provider-response timeout is preserved there. Remaining: grading-window confirmation and private delivery of passwords. No payment method was added or paid compute selected. Auto-deploy is disabled; runtime version stays explicit. Data remains in Supabase, not the ephemeral container.
 
 
 ## Recovery verification — 2026-12-23
 
-Current runtime cbd2dd0 passed a new real hosted workflow after database synchronization: 3726.44 ILS final total, correct source exclusion, engineering-review refusal, approved PDF generation and a new Drive file reused on subsequent requests with one export audit event. Owner PDF visual confirmation passed. Gemini renewal and hosted answer/refusal checks passed on cc98da0. Drive renewal and a new-upload check afterward remain pending. The selected student submission format is a [recorded code walkthrough](code-walkthrough-he.md); instructor testing remains independent.
+Current runtime cbd2dd0 passed a new real hosted workflow after database synchronization: 3726.44 ILS final total, correct source exclusion, engineering-review refusal, approved PDF generation and a new Drive file reused on subsequent requests with one export audit event. Owner PDF visual confirmation passed. Gemini renewal and hosted answer/refusal checks passed on cc98da0. Drive renewal and a new-upload/reuse check afterward passed; see the later post-renewal record. The selected student submission format is a [recorded code walkthrough](code-walkthrough-he.md); instructor testing remains independent.
+
+Newest accepted example: **DEMO — Drive renewal 2026-12-23**, Approved revision 3, total **3726.44 ILS**. Its new-upload and same-file reuse passed after credential renewal. Preserve it and use a separate quotation for new tests. [Evidence](verification-renewed-drive-2026-12-23.md).

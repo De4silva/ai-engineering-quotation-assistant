@@ -1,5 +1,7 @@
 # Hosted recovery verification — 2026-12-23
 
+> Current checkpoint — 2026-12-23: database recovery, Gemini renewal and owner Hebrew PDF review passed. Renewed Drive consent, refresh-token deployment on 184d530, new approved PDF upload, same-file reuse and one export audit event passed. Remaining: grading-window confirmation, code-led recording/playback and private handoff. Earlier checkpoint pending lists are historical. [Post-renewal evidence](verification-renewed-drive-2026-12-23.md).
+
 ## Scope and runtime
 
 Real deployed application: https://ai-engineering-quotation-assistant.onrender.com . Runtime commit `cbd2dd03aee25305ef94e7fddb8cc13e35d6b110`; Render deployment `dep-dclnv9ks728c73fla3h0` completed successfully on 2026-12-23. PR #18 CI [51174627181](https://github.com/De4silva/ai-engineering-quotation-assistant/actions/runs/51174627181) passed 115 tests without skips plus Compose/restart and Chromium acceptance. This record describes current real provider use separately from those disposable/simulated CI checks.

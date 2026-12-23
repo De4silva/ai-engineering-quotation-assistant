@@ -1,10 +1,10 @@
 # Implementation documentation
 
-> Verification update 2026-12-23: database recovery, renewed Gemini live answer/refusal checks and owner Hebrew PDF review passed. Drive client-secret replacement was saved in both cloud environments and deployed on fbf9773; renewed Google consent, refresh-token deployment and a new-upload/reuse check remain pending. Recording, grading-window confirmation and private handoff remain. [Evidence](docs/verification-recovery-2026-12-23.md).
+> Current checkpoint — 2026-12-23: database recovery, Gemini renewal and owner Hebrew PDF review passed. Renewed Drive consent, refresh-token deployment on 184d530, new approved PDF upload, same-file reuse and one export audit event passed. Remaining: grading-window confirmation, code-led recording/playback and private handoff. Earlier checkpoint pending lists are historical. [Post-renewal evidence](docs/verification-renewed-drive-2026-12-23.md).
 
 ## Current availability and supplemental audit
 
-**Current status (2026-12-23): database recovery, fresh two-role/PDF/Drive workflow, renewed Gemini-key hosted answer/refusal checks and owner Hebrew PDF visual confirmation passed. Remaining: Drive renewal/new-upload verification, OAuth grading-window confirmation, code-led recording and private instructor handoff.**
+**Current status (2026-12-23): database recovery, fresh two-role/PDF/Drive workflow, renewed Gemini-key hosted answer/refusal checks and owner Hebrew PDF visual confirmation passed. Remaining: OAuth grading-window confirmation, code-led recording/playback and private instructor handoff.**
 
 Render Free now hosts the independent instructor application. Successful two-role/PDF/new Drive/reuse acceptance is recorded in [hosted verification](docs/verification-hosted-review.md), and was repeated after database recovery. No student attendance is required for instructor review. Gmail/Telegram/Discord/MCP adapters are not added: the original assignment permits direct external APIs and replaceable example services.
 
@@ -104,11 +104,11 @@ Compose includes a local-to-the-cloud PostgreSQL service and named volume. Set D
 | Agent tools/output | CI orchestration, live development cases and authenticated assistant UI/refresh verified; frozen development 30/30 and held-out 11/12 status agreement recorded; independent semantic review pending |
 | Model compatibility | Model listing did not guarantee inference access; tested 404/503/504 failures before successful Flash-Lite inference |
 | Hebrew PDF / Drive | Reviewed content snapshots, role/stale guards and visually inspected RTL PDF implemented; real owner consent, managed-role review, approved PDF upload/reuse and private preview verified; owner confirmed current Hebrew PDF appearance/table/total |
-| Instructor hosting | Render Free runtime cc98da0 deployed with the renewed Gemini key; database authentication restored on 2026-12-23; current two-role/AI/PDF-generation/new Drive upload/reuse rechecked. Gemini renewal passed; Drive renewal/new-upload verification remains |
+| Instructor hosting | Render Free runtime 184d530 deployed with renewed Gemini and Drive credentials; database authentication restored on 2026-12-23; current two-role/AI/PDF-generation/new Drive upload/reuse rechecked. Gemini and post-renewal Drive acceptance passed; grading-window confirmation remains |
 
 ## Remaining deliverables
 
-Real Drive authorization/upload/reuse is recorded in [live acceptance](docs/verification-live-drive.md). Hosted PDF/workflow acceptance was repeated after recovery on 2026-12-23; [evidence](docs/verification-recovery-2026-12-23.md). Gemini renewal and owner PDF review passed. Complete Drive renewal/new-upload verification, grading-window confirmation and private instructor account delivery. Independent semantic review remains optional additional evidence; a live student presentation is not the selected route. Full Compose/restart checks passed; permanent production deployment is optional and subject to budget. Complete the architecture/documentation walkthrough and submission review against every course deliverable. No paid resources are authorized by these setup instructions.
+Real Drive authorization/upload/reuse is recorded in [live acceptance](docs/verification-live-drive.md). Hosted PDF/workflow acceptance was repeated after recovery on 2026-12-23; [evidence](docs/verification-recovery-2026-12-23.md). Gemini renewal and owner PDF review passed. Post-renewal Drive acceptance passed. Complete grading-window confirmation and private instructor account delivery. Independent semantic review remains optional additional evidence; a live student presentation is not the selected route. Full Compose/restart checks passed; permanent production deployment is optional and subject to budget. Complete the architecture/documentation walkthrough and submission review against every course deliverable. No paid resources are authorized by these setup instructions.
 
 
 Authenticated assistant/refresh evidence is recorded in [assistant UI acceptance](docs/verification-assistant-ui.md). Known Supabase sign-in error codes map to fixed safe messages; provider bodies, passwords and refresh tokens are not returned as diagnostics. Field-validation feedback identifies incomplete/invalid form input. See tests/test_signin_diagnostics.py and the current CI run for executed checks.

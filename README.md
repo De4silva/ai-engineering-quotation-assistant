@@ -1,24 +1,24 @@
 # AI Engineering Quotation Assistant
 
-> Verification update 2026-12-23: database recovery, renewed Gemini live answer/refusal checks and owner Hebrew PDF review passed. Drive client-secret replacement was saved in both cloud environments and deployed on fbf9773; renewed Google consent, refresh-token deployment and a new-upload/reuse check remain pending. Recording, grading-window confirmation and private handoff remain. [Evidence](docs/verification-recovery-2026-12-23.md).
+> Current checkpoint — 2026-12-23: database recovery, Gemini renewal and owner Hebrew PDF review passed. Renewed Drive consent, refresh-token deployment on 184d530, new approved PDF upload, same-file reuse and one export audit event passed. Remaining: grading-window confirmation, code-led recording/playback and private handoff. Earlier checkpoint pending lists are historical. [Post-renewal evidence](docs/verification-renewed-drive-2026-12-23.md).
 
 Educational final project for a fictional engineering consultancy. The real-world workflow is inspiration only; no real company branding, customer data, or confidential price lists are included.
 
 ## Current availability
 
-**Current status (2026-12-23): database recovery, fresh two-role/PDF/Drive workflow, renewed Gemini-key hosted answer/refusal checks and owner Hebrew PDF visual confirmation passed. Remaining: Drive renewal/new-upload verification, OAuth grading-window confirmation, code-led recording and private instructor handoff.**
+**Current status (2026-12-23): database recovery, fresh two-role/PDF/Drive workflow, renewed Gemini-key hosted answer/refusal checks and owner Hebrew PDF visual confirmation passed. Remaining: OAuth grading-window confirmation, code-led recording/playback and private instructor handoff.**
 
 Cloud recovery preparation: database connection failures now return safe JSON 503 responses, and the client handles non-JSON proxy/PDF errors. The tested runtime was deployed and database synchronization subsequently restored connectivity; see the [recovery evidence](docs/verification-recovery-2026-12-23.md) and [remaining owner session](docs/recovery-session-he.md).
 
 ## Instructor access
 
-[Open the cloud application](https://ai-engineering-quotation-assistant.onrender.com) and follow the [independent review guide](docs/instructor-review.md). Two application roles are required; passwords are delivered privately through the course. Free hosting may take time to wake. Hosted two-role workflow, grounded answer/refusal retry, approved Hebrew PDF and new/reused Drive export passed; see [hosted acceptance](docs/verification-hosted-review.md). Drive renewal/new-upload verification and private password delivery remain. GitHub is public.
+[Open the cloud application](https://ai-engineering-quotation-assistant.onrender.com) and follow the [independent review guide](docs/instructor-review.md). Two application roles are required; passwords are delivered privately through the course. Free hosting may take time to wake. Hosted two-role workflow, grounded answer/refusal retry, approved Hebrew PDF and new/reused Drive export passed; see [hosted acceptance](docs/verification-hosted-review.md). Post-renewal Drive acceptance passed; grading-window confirmation and private password delivery remain. GitHub is public.
 
 ## Status
 
 The quotation workflow, real Supabase sign-in, managed persistence, read-only LangChain/Gemini assistance and reviewed Hebrew PDF generation are implemented. Live RAG evidence covers 11 synthetic documents and 22 chunks. Frozen agent status agreement was 30/30 development and 11/12 held-out, with pricing attachments matching in all 42 cases; independent semantic review is pending. Full Compose workflow, vector storage, PDF and restart persistence have passed cloud CI.
 
-Approval-bound Google Drive export passed real owner OAuth, managed-role approval, PDF upload, repeated-export reuse and private Drive preview on 2026-12-21. See [live integration evidence](docs/verification-live-drive.md). Hosted independent-instructor workflow acceptance passed on 2026-12-22 and was repeated after database recovery on 2026-12-23; Drive renewal/new-upload verification and private course handoff remain. Per the owner, scenario fit is assessed in final grading and requires no separate advance approval. Codespaces is a private development preview, not permanent production hosting. See [requirements/evidence](docs/requirements-traceability.md), [progress](docs/progress.md), [Drive setup](docs/drive-export.md) and [final demo](docs/demo-and-handoff.md).
+Approval-bound Google Drive export passed real owner OAuth, managed-role approval, PDF upload, repeated-export reuse and private Drive preview on 2026-12-21. See [live integration evidence](docs/verification-live-drive.md). Hosted independent-instructor workflow acceptance passed on 2026-12-22 and was repeated after database recovery on 2026-12-23; Post-renewal Drive acceptance passed; grading-window confirmation and private course handoff remain. Per the owner, scenario fit is assessed in final grading and requires no separate advance approval. Codespaces is a private development preview, not permanent production hosting. See [requirements/evidence](docs/requirements-traceability.md), [progress](docs/progress.md), [Drive setup](docs/drive-export.md) and [final demo](docs/demo-and-handoff.md).
 
 ## Problem and scope
 
@@ -166,7 +166,7 @@ Repository write access is verified. See [Documentation.md](Documentation.md) fo
 
 ## Presentation and final review
 
-[Hebrew code-led recording guide](docs/code-walkthrough-he.md): requirement-by-requirement source paths, line ranges, short explanations and a 4:30 recording plan. This is the selected submission format. The older [visual recording pack](docs/video-submission/START_HERE_HE.md) remains dated rehearsal material, not current availability evidence. Gemini renewal and owner PDF review passed. Drive renewal/new-upload verification, grading-window confirmation and recording remain open.
+[Hebrew code-led recording guide](docs/code-walkthrough-he.md): requirement-by-requirement source paths, line ranges, short explanations and a 4:30 recording plan. This is the selected submission format. The older [visual recording pack](docs/video-submission/START_HERE_HE.md) remains dated rehearsal material, not current availability evidence. Gemini renewal and owner PDF review passed. Post-renewal Drive acceptance passed; grading-window confirmation and recording remain open.
 
 [מדריך הדגמה בעברית — לחיצות, טקסט להקראה וגיבוי](docs/demo-guide-he.md). The English application/project documentation is unchanged; this is a Hebrew student rehearsal aid.
 
