@@ -1,6 +1,6 @@
 # Independent instructor review
 
-> Verification update 2026-12-23: the new Gemini key passed hosted grounded-answer/refusal checks with all four tools on deployed commit cc98da0. The owner confirmed Hebrew PDF appearance, table and total. Remaining: Drive credential renewal and new-upload verification, OAuth grading-window confirmation, code-led recording and private instructor handoff. [Evidence](verification-recovery-2026-12-23.md).
+> Verification update 2026-12-23: database recovery, renewed Gemini live answer/refusal checks and owner Hebrew PDF review passed. Drive client-secret replacement was saved in both cloud environments and deployed on fbf9773; renewed Google consent, refresh-token deployment and a new-upload/reuse check remain pending. Recording, grading-window confirmation and private handoff remain. [Evidence](verification-recovery-2026-12-23.md).
 
 **Current availability (2026-12-23): database recovery and fresh two-role/PDF/Drive checks passed. The new Gemini key passed hosted answer/refusal checks on cc98da0; the owner confirmed Hebrew PDF appearance/table/total. Complete Drive renewal/new-upload verification and confirm the grading window before final private account handoff.**
 
