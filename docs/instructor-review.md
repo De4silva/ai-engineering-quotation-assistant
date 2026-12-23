@@ -1,6 +1,8 @@
 # Independent instructor review
 
-**Current availability (2026-12-23): database access is restored; a fresh real two-role quotation/AI/PDF-generation/Drive-upload-and-reuse workflow passed on runtime cbd2dd0. [Recovery evidence](verification-recovery-2026-12-23.md). Before final handoff: renew credentials and repeat provider checks, complete owner visual PDF review, and deliver both application passwords privately.**
+> Verification update 2026-12-23: the new Gemini key passed hosted grounded-answer/refusal checks with all four tools on deployed commit cc98da0. The owner confirmed Hebrew PDF appearance, table and total. Remaining: Drive credential renewal and new-upload verification, OAuth grading-window confirmation, code-led recording and private instructor handoff. [Evidence](verification-recovery-2026-12-23.md).
+
+**Current availability (2026-12-23): database recovery and fresh two-role/PDF/Drive checks passed. The new Gemini key passed hosted answer/refusal checks on cc98da0; the owner confirmed Hebrew PDF appearance/table/total. Complete Drive renewal/new-upload verification and confirm the grading window before final private account handoff.**
 
 The student does not need to attend or keep a computer/Codespace running.
 
@@ -49,9 +51,9 @@ Data/company are synthetic. The app does not perform structural design or establ
 
 Render Free Docker successfully deployed commit cea5c3e9fcaeca115f9399860ada2b750b1fefe6. Public sign-in page loaded. Independent HTTP checks: /health **200**; /api/quotes **401**; /api/workspace **401**; /api/integrations/drive **401**. These confirm startup and access denial without a session, not authenticated end-to-end acceptance on this host.
 
-Both-role sign-in, a fresh create/discount/document/submit/approve/PDF/export/reuse workflow and a grounded answer/refusal retry passed on the host; see [hosted acceptance](verification-hosted-review.md). An initial provider-response timeout is preserved there. Remaining: credential renewal, post-renewal integration check, and private delivery of passwords. No payment method was added or paid compute selected. Auto-deploy is disabled; runtime version stays explicit. Data remains in Supabase, not the ephemeral container.
+Both-role sign-in, a fresh create/discount/document/submit/approve/PDF/export/reuse workflow and a grounded answer/refusal retry passed on the host; see [hosted acceptance](verification-hosted-review.md). An initial provider-response timeout is preserved there. Remaining: Drive renewal/new-upload verification, grading-window confirmation, and private delivery of passwords. No payment method was added or paid compute selected. Auto-deploy is disabled; runtime version stays explicit. Data remains in Supabase, not the ephemeral container.
 
 
 ## Recovery verification — 2026-12-23
 
-Current runtime cbd2dd0 passed a new real hosted workflow after database synchronization: 3726.44 ILS final total, correct source exclusion, engineering-review refusal, approved PDF generation and a new Drive file reused on subsequent requests with one export audit event. PDF visual confirmation for this artifact remains pending. Existing successful provider credentials have not yet been newly rotated in this session. The selected student submission format is a [recorded code walkthrough](code-walkthrough-he.md); instructor testing remains independent.
+Current runtime cbd2dd0 passed a new real hosted workflow after database synchronization: 3726.44 ILS final total, correct source exclusion, engineering-review refusal, approved PDF generation and a new Drive file reused on subsequent requests with one export audit event. Owner PDF visual confirmation passed. Gemini renewal and hosted answer/refusal checks passed on cc98da0. Drive renewal and a new-upload check afterward remain pending. The selected student submission format is a [recorded code walkthrough](code-walkthrough-he.md); instructor testing remains independent.
