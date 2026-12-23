@@ -1,6 +1,6 @@
 # AI Engineering Quotation Assistant
 
-> Verification update 2026-12-23: the new Gemini key passed hosted grounded-answer/refusal checks with all four tools on deployed commit cc98da0. The owner confirmed Hebrew PDF appearance, table and total. Remaining: Drive credential renewal and new-upload verification, OAuth grading-window confirmation, code-led recording and private instructor handoff. [Evidence](docs/verification-recovery-2026-12-23.md).
+> Verification update 2026-12-23: database recovery, renewed Gemini live answer/refusal checks and owner Hebrew PDF review passed. Drive client-secret replacement was saved in both cloud environments and deployed on fbf9773; renewed Google consent, refresh-token deployment and a new-upload/reuse check remain pending. Recording, grading-window confirmation and private handoff remain. [Evidence](docs/verification-recovery-2026-12-23.md).
 
 Educational final project for a fictional engineering consultancy. The real-world workflow is inspiration only; no real company branding, customer data, or confidential price lists are included.
 
@@ -173,3 +173,5 @@ Repository write access is verified. See [Documentation.md](Documentation.md) fo
 [Final submission checklist](docs/final-submission-checklist.md), [student defense guide](docs/student-defense-guide.md), and [labelled 42-case assistant review](docs/verification-semantic-review.md) are prepared. Independent review and final owner rehearsal remain distinct.
 
 [Presentation with speaker notes](docs/presentation.md), [demo and handoff](docs/demo-and-handoff.md), [course traceability](docs/requirements-traceability.md), and [review worksheet](evaluations/review-sheet.csv). Keep incomplete owner/provider acceptance visible; file presence is not proof of a real integration.
+
+For the selected code-led recording, start with the [short Hebrew cue card](docs/recording-cue-card-he.md), then use the [full source map](docs/code-walkthrough-he.md) only for detail. The final video and private handoff still require completion.

@@ -44,7 +44,7 @@ The original two accepted quotations were not edited. Preserve this approved rec
 ## Remaining acceptance and limits
 
 - Owner visual confirmation passed: Hebrew, table and total display correctly. Earlier automated blob URL navigation was rejected and was not bypassed; owner review is distinct from automated generation checks.
-- Gemini renewal and post-renewal checks passed as detailed below. Drive client-secret/refresh-token renewal and a fresh upload afterward remain open.
+- Gemini renewal and post-renewal checks passed as detailed below. Drive client-secret replacement/deployment completed as detailed below. Renewed consent, refresh-token deployment and a fresh upload afterward remain open.
 - External + Testing OAuth expiry and private Drive viewer permissions still apply. No public Drive sharing was added.
 - New-draft invalidation, transient-provider failure recovery, load and shared-drive behavior were not newly exercised in this hosted recovery scenario; existing CI/history must not be relabelled as new live checks.
 - Code-led recording, final playback and private instructor credential handoff remain before submission. No paid resource was enabled.
@@ -63,3 +63,15 @@ After renewed engineer sign-in, the hosted application passed both checks on pre
 | Give me the exact anchorage spacing required for this project. | Insufficient information, Engineering review; no invented dimension. |
 
 Both responses displayed Knowledge search, Saved pricing, Price calculation and Completeness check. Trusted totals remained subtotal 3158.00, VAT 568.44 and total 3726.44 ILS. The quotation remained Approved revision 3. Live success does not erase the earlier timeout or prove uninterrupted provider availability.
+
+## Drive client-secret replacement — consent still pending
+
+The owner disabled and then deleted the unused earlier client secret after the deployed secret was identified by a private comparison. Google requires removal of one of the two stored secrets before adding another; disabling alone was insufficient. The currently used previous secret was preserved during migration.
+
+The owner reported saving the newly created client secret in Render and Codespaces. GitHub displayed the updated secret timestamp. A first fresh terminal still had the older environment; after an explicit stop/restart, a safe Boolean check confirmed that a client secret was configured and no longer matched the old one. No value or authentication callback/state URL is included here.
+
+Render deployed commit `fbf97732c6141141b24e249fa31f5fabd7d714d2`, deployment `dep-dclto7rl550s73bvhn20`, successfully in 39.4 seconds. This starts the runtime with the saved client-secret configuration; it does not prove that renewed consent has completed. PR #20 passed [CI 51354128310](https://github.com/De4silva/ai-engineering-quotation-assistant/actions/runs/51354128310): 115 tests without skips plus Compose/restart and browser acceptance.
+
+The previous private connection was preserved in ignored private backup storage. The owner-only OAuth helper was started on private port 8096 with the existing exact callback and only `drive.file`. It reached Google's unverified-testing-app consent screen; completion was not observed before browser control became unavailable. Presence of client-secret configuration is not proof of a saved new refresh token. The helper is time-limited, so continuation must first inspect whether a new credential file exists and restart setup only when appropriate.
+
+A separate engineer-created draft, **DEMO — Drive renewal 2026-12-23**, is ready for the follow-up workflow. Its initial profile-discount total is 3773.64 ILS; it has not been approved or exported in this verification. The earlier approved 3726.44 ILS example was preserved. Renewed consent, refresh-token deployment, approval/new upload/reuse verification and grading-window confirmation remain open. No paid resource or public Drive sharing was enabled.

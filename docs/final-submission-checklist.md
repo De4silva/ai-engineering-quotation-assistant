@@ -1,6 +1,6 @@
 # Final submission checklist
 
-> Verification update 2026-12-23: the new Gemini key passed hosted grounded-answer/refusal checks with all four tools on deployed commit cc98da0. The owner confirmed Hebrew PDF appearance, table and total. Remaining: Drive credential renewal and new-upload verification, OAuth grading-window confirmation, code-led recording and private instructor handoff. [Evidence](verification-recovery-2026-12-23.md).
+> Verification update 2026-12-23: database recovery, renewed Gemini live answer/refusal checks and owner Hebrew PDF review passed. Drive client-secret replacement was saved in both cloud environments and deployed on fbf9773; renewed Google consent, refresh-token deployment and a new-upload/reuse check remain pending. Recording, grading-window confirmation and private handoff remain. [Evidence](verification-recovery-2026-12-23.md).
 
 **Current status (2026-12-23): database recovery, fresh two-role/PDF/Drive workflow, renewed Gemini-key hosted answer/refusal checks and owner Hebrew PDF visual confirmation passed. Remaining: Drive renewal/new-upload verification, OAuth grading-window confirmation, code-led recording and private instructor handoff.**
 
@@ -9,7 +9,8 @@
 - [x] Prove currently configured Drive authorization through a new approved upload, repeat reuse and one completion event (2026-12-23).
 - [x] Renew Gemini key in both cloud environments, deploy and repeat hosted answer/refusal checks with all four tools.
 - [x] Owner confirms current Hebrew PDF appearance, table and total.
-- [ ] Complete Drive renewal and a new-upload/reuse check afterward; existing-file reuse alone does not verify renewal.
+- [x] Replace Drive client secret in both cloud environments and deploy it on Render commit fbf9773.
+- [ ] Complete renewed Google consent, deploy the new refresh token and verify a new upload/reuse; an existing-file result alone is insufficient.
 - [ ] Confirm the grading window fits the seven-day Testing OAuth lifetime or complete an explicit lifecycle decision.
 
 Updated 2026-12-23. The owner reports today as the final preparation day; the exact institutional submission cutoff has not been supplied. All required source and documentation are in this GitHub repository. No advance instructor approval or paid permanent hosting is required for the chosen course route.
@@ -46,3 +47,5 @@ Updated 2026-12-23. The owner reports today as the final preparation day; the ex
 The data/company are synthetic; there is no measured real-company time saving, production hardening, structural engineering authority or financial profitability estimate. Frozen outputs include a Hebrew policy over-refusal (H02) and a less informative deposit-refusal reason (K26). Live network-failure recovery, load behavior and shared-drive configuration were not tested; controlled failure tests use simulated providers and disposable storage. A private Codespaces preview is not permanent hosting.
 
 Start with the [code-led recording plan](code-walkthrough-he.md), [README](../README.md), [course mapping](requirements-traceability.md), [presentation](presentation.md), [student defense](student-defense-guide.md), [live Drive acceptance](verification-live-drive.md) and [demo](demo-and-handoff.md).
+
+Use the [short Hebrew recording cue card](recording-cue-card-he.md): ten code stations, planned 4:45 with 15 seconds margin. The actual final recording/playback remains outstanding.
