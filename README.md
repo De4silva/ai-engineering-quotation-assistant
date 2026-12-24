@@ -1,12 +1,12 @@
 # AI Engineering Quotation Assistant
 
-> Current checkpoint — 2026-12-24: hosted two-role approval and PDF-generation acceptance passed (4463.35 ILS). Source-bound assistant rules, provider recovery limits and repeated development evidence are tracked in [assistant stability closure](docs/assistant-stability-closure.md). Drive continuity is deferred by the owner. Earlier dated deployment and pending lists are historical.
+> Current checkpoint — 2026-12-24: hosted two-role approval and the actual two-page approved PDF passed at **4463.35 ILS**; [PDF evidence](docs/verification-hosted-pdf-2026-12-24.md). Policy `source-bound-v4` passed **151** cloud tests without skips; the separately recorded defined development regression matched **12/12** final-output checks and **6/6** repeated signatures; [latest source, provider evidence and limits](docs/assistant-stability-closure.md). Previous runs, including the mixed-question failure, remain preserved. Drive continuity is deferred by the owner.
 
 Educational final project for a fictional engineering consultancy. The real-world workflow is inspiration only; no real company branding, customer data, or confidential price lists are included.
 
 ## Current availability
 
-**The hosted quotation workflow, two-role approval and approved Hebrew PDF generation passed on 2026-12-24. The newest preserved example is DEMO — Business review 2026-12-24, Approved revision 3, total 4463.35 ILS. Exact assistant release/evaluation and hosted-PDF visual status are recorded in the stability closure linked above.**
+**The hosted quotation workflow, two-role approval and approved Hebrew PDF generation passed on 2026-12-24. The newest preserved example is DEMO — Business review 2026-12-24, Approved revision 3, total 4463.35 ILS. Visual review of that actual two-page PDF also passed; [PDF evidence](docs/verification-hosted-pdf-2026-12-24.md). Assistant version/evaluation status is recorded in the stability closure linked above.**
 
 Cloud recovery preparation: database connection failures now return safe JSON 503 responses, and the client handles non-JSON proxy/PDF errors. The tested runtime was deployed and database synchronization subsequently restored connectivity; see the [recovery evidence](docs/verification-recovery-2026-12-23.md) and [remaining owner session](docs/recovery-session-he.md).
 
@@ -16,13 +16,13 @@ The agent still uses four read-only tools and Pydantic. After normal tool/citati
 
 ## Instructor access
 
-[Open the cloud application](https://ai-engineering-quotation-assistant.onrender.com) and follow the [independent review guide](docs/instructor-review.md). Two application roles are required; passwords are delivered privately through the course. Free hosting may take time to wake. Hosted two-role workflow, grounded answer/refusal retry, approved Hebrew PDF and new/reused Drive export passed; see [hosted acceptance](docs/verification-hosted-review.md). Post-renewal Drive acceptance passed; grading-window confirmation and private password delivery remain. GitHub is public.
+[Open the cloud application](https://ai-engineering-quotation-assistant.onrender.com) and follow the [independent review guide](docs/instructor-review.md). Two application roles are required; passwords are delivered privately through the course. Free hosting may take time to wake. Hosted two-role approval and approved-PDF generation passed on 2026-12-24 at 4463.35 ILS. The actual two-page hosted PDF was supplied, rendered and visually reviewed: RTL, table, units and totals passed without clipping; [PDF evidence](docs/verification-hosted-pdf-2026-12-24.md). Drive upload/reuse passed after renewal on 2026-12-23, but continuing authorization is explicitly deferred by the owner. Ordinary PDF review is independent of Drive. GitHub is public.
 
 ## Status
 
-The quotation workflow, real Supabase sign-in, managed persistence, read-only LangChain/Gemini assistance and reviewed Hebrew PDF generation are implemented. Live RAG evidence covers 11 synthetic documents and 22 chunks. Frozen agent status agreement was 30/30 development and 11/12 held-out, with pricing attachments matching in all 42 cases; independent semantic review remains optional additional evidence. The later repeated development checks are separate, tuned evidence, not a replacement for the frozen v1 scores. Full Compose workflow, vector storage, PDF and restart persistence have passed cloud CI.
+The quotation workflow, real Supabase sign-in, managed persistence, read-only LangChain/Gemini assistance and Hebrew PDF generation are implemented. Policy `source-bound-v4` source `0b2fe308694b09ff3c52ca41d787ec1e61accde4` passed **151** cloud tests without skips plus full Compose workflow/vector/PDF/restart and browser/mobile acceptance. Live RAG evidence covers 11 synthetic documents and 22 chunks. The first mixed-question audit run matched 11/12 expected checks and exposed a partial answer; its raw evidence is preserved, and a server-side recognized engineering-quantity boundary was added. The latest separately recorded regression is linked in [stability closure](docs/assistant-stability-closure.md). Earlier v2 24-attempt results and frozen v1 30/30 development, 11/12 held-out status agreement remain historical evidence for their own exact source. Tuned development results do not establish universal accuracy or arbitrary-question consistency; independent semantic review is optional additional evidence.
 
-Approval-bound Google Drive export passed real owner OAuth, managed-role approval, PDF upload, repeated-export reuse and private Drive preview on 2026-12-21. See [live integration evidence](docs/verification-live-drive.md). Hosted independent-instructor workflow acceptance passed on 2026-12-22 and was repeated after database recovery on 2026-12-23; Post-renewal Drive acceptance passed; grading-window confirmation and private course handoff remain. Per the owner, scenario fit is assessed in final grading and requires no separate advance approval. Codespaces is a private development preview, not permanent production hosting. See [requirements/evidence](docs/requirements-traceability.md), [progress](docs/progress.md), [Drive setup](docs/drive-export.md) and [final demo](docs/demo-and-handoff.md).
+Approval-bound Google Drive export passed real owner OAuth, managed-role approval, PDF upload, repeated-export reuse and private Drive preview on 2026-12-21; post-renewal upload/reuse passed on 2026-12-23. These are dated integration results, not proof of ongoing authorization. Drive continuity is currently deferred. Hosted business approval/PDF generation passed on 2026-12-24; visual review of that actual two-page hosted PDF passed, including RTL, table, units, totals and no clipping; [PDF evidence](docs/verification-hosted-pdf-2026-12-24.md). Private course handoff remains separate. Per the owner, scenario fit is assessed in final grading and requires no separate advance approval. Codespaces is a private development preview, not permanent production hosting. See [requirements/evidence](docs/requirements-traceability.md), [progress](docs/progress.md), [Drive setup](docs/drive-export.md) and [final demo](docs/demo-and-handoff.md).
 
 ## Problem and scope
 
@@ -41,7 +41,7 @@ Development and execution must be cloud-based, with no development installation 
 5. The assistant retrieves approved service scope, exclusions, and procedures with sources and prepares draft content.
 6. Administration submits a complete revision for engineering review.
 7. Engineer approves or requests changes.
-8. Administration generates the approved Hebrew PDF and exports it to Google Drive.
+8. Administration generates the approved Hebrew PDF. The explicit Drive export is available when its owner authorization is valid; continuity is currently deferred.
 
 Statuses: Draft, Pending Review, Changes Requested and Approved. Export completion is stored in a separate artifact journal and audit event; it is not delivery to the customer or a new approval status.
 
@@ -108,11 +108,13 @@ Pydantic validates structured answer/refusal output and exact-source evidence. T
 | External integration | Google Drive API for final quotation storage |
 | Reproducible development | Docker Compose, run in the cloud development environment |
 
-Persistent data must not depend on the Cloud Run container filesystem. Secrets belong in provider secret storage, never committed to Git or copied into notebook output. No paid resources or subscriptions may be enabled without a separately agreed budget. Service availability, prices, OAuth permissions, and runtime access must be verified during setup.
+Persistent data must not depend on the hosting container filesystem. Secrets belong in provider secret storage, never committed to Git or copied into notebook output. No paid resources or subscriptions may be enabled without a separately agreed budget. Service availability, prices, OAuth permissions, and runtime access must be verified during setup.
 
 ## Course requirement coverage
 
-| Mandatory requirement | Planned evidence |
+[Complete audit of every original requirement, deliverable and grading component](docs/full-assignment-audit.md).
+
+| Mandatory requirement | Implementation / evidence |
 | --- | --- |
 | RAG | Ingestion, chunking, embeddings, vector persistence, grounded retrieval, insufficient-information handling |
 | LangChain agent | Agent orchestration and at least three implemented tools |
@@ -136,7 +138,7 @@ Implement ingestion, embeddings, retrieval with citations, the LangChain agent, 
 
 ### 3. Output, integration, and delivery
 
-Reviewed Hebrew PDFs and full Compose acceptance are implemented. Real Drive authorization/upload and repeated-file reuse are verified. Complete final owner acceptance, rubric review and demonstration rehearsal. Permanent production deployment is optional under the assignment's Compose-or-hosting alternative and requires separate budget approval.
+Hebrew PDF generation and full Compose acceptance are implemented. Historical PDF visual review and real Drive authorization/upload/reuse are documented. Visual review of the actual 2026-12-24 two-page hosted PDF passed; [PDF evidence](docs/verification-hosted-pdf-2026-12-24.md). Drive continuity is explicitly deferred. Complete the final walkthrough and private handoff separately. Render Free hosts independent review; a paid permanent deployment is not required by the assignment's Compose-or-hosting alternative and needs separate budget approval.
 
 Financial cases require exact expected results. Missing data must block approval. A non-engineer must not approve. Stale approvals must not authorize changed revisions. Master-data updates must preserve historical quotations. Hebrew output must be checked for RTL, mixed numbers, currency, long descriptions, and multipage tables.
 
@@ -146,12 +148,12 @@ All deliverables belong in this repository, not in separate submission locations
 
 | Grading component | Weight | Current state |
 | --- | --- | --- |
-| RAG quality | 20% | Real ingestion/retrieval and development recall verified; frozen development/held-out runs recorded; independent semantic review pending |
-| Agent and tools | 20% | Four read-only tools and Pydantic output implemented; CI and live positive smoke verified; authenticated UI verified; frozen development 30/30 and held-out 11/12 status agreement recorded; independent semantic review pending |
-| External integration | 20% | Drive adapter/UI and retry journal tested; real OAuth, approved PDF upload, repeated-file reuse and private Drive preview verified |
-| FastAPI, architecture, Docker | 20% | API and managed browser workflow verified; Docker CI passed; full Compose/restart acceptance passed; hosted two-role business acceptance passed on 2026-12-24 |
-| Project size / unnecessary code | 10% | Scope constrained; assess during implementation |
-| Presentation and documentation | 10% | Requirements traceability, architecture, documentation, presentation and demo script present; final rehearsal pending |
+| RAG quality | 20% | Real ingestion/retrieval, source/refusal checks, frozen evidence and separately recorded mixed-question regressions; no general accuracy claim |
+| Agent and tools | 20% | Four read-only tools, Pydantic, real provider/UI evidence and source-bound-v4 151-test cloud CI; original failures retained with separate correction evidence |
+| External integration | 20% | Drive adapter/UI/retry journal tested and real OAuth/upload/reuse/private preview historically verified; ongoing Drive authorization deferred |
+| FastAPI, architecture, Docker | 20% | API, architecture, full Compose/restart and browser/mobile CI passed; hosted business approval/PDF generation passed on 2026-12-24; actual two-page hosted-PDF visual review passed |
+| Project size / unnecessary code | 10% | Scope constrained to one fictional company and quotation preparation; grading remains the instructor's judgment |
+| Presentation and documentation | 10% | Requirements traceability, architecture, documentation and code-led recording guide present; student recording/private handoff remain separate |
 
 Deliverable checklist:
 
@@ -161,16 +163,36 @@ Deliverable checklist:
 - [x] Working Docker Compose YAML with full cloud CI acceptance
 - [x] Documentation.md: components, tools, integrations, challenges, decisions
 - [x] Automated financial/workflow tests and raw RAG/agent evaluation results
-- [x] End-to-end cloud demonstration with real managed roles, approved PDF and Drive upload/reuse
+- [x] Dated end-to-end cloud demonstration with real managed roles, approved PDF generation and Drive upload/reuse
+- [x] Visual review of the actual 2026-12-24 two-page hosted PDF; [evidence](docs/verification-hosted-pdf-2026-12-24.md)
 - [ ] Final owner rehearsal and submission freeze
+
+The checklist includes the required repository deliverables and additional verification evidence. PDF visual review is completed; final handoff remains a project acceptance step; Drive continuity is paused by the owner's decision.
 
 ## Setup instructions
 
-Repository write access is verified. See [Documentation.md](Documentation.md) for cloud setup commands and [architecture](docs/architecture.md). The .devcontainer configuration prepares Codespaces; do not start billable resources without checking quota and budget. GitHub Actions is configured to execute tests and a container smoke test. Runtime verification results must be checked before claiming completion.
+Run from the repository root in GitHub Codespaces after configuring the database, Supabase sign-in/roles and Gemini environment described in [Documentation.md](Documentation.md):
+
+```sh
+sudo apt-get update
+sudo apt-get install -y --no-install-recommends fonts-dejavu-core
+python -m pip install -e '.[test]'
+uvicorn app.main:app --host 0.0.0.0 --port 8080
+```
+
+Keep port 8080 private. For a new demo database only, initialize explicitly before starting the application:
+
+```sh
+python -m app.database --init-demo
+python -m app.knowledge --init
+python -m app.knowledge --ingest-demo
+```
+
+Ingestion calls the external embedding API; do not repeat it merely to restart. The existing Drive-enabled Codespace uses its private `.env.drive` startup instructions in Documentation; do not restart OAuth as part of ordinary startup. [Full Compose cloud setup](docs/compose-acceptance.md) is a separate reproducible web/database option. The dev container prepares Python dependencies; Docker installs the PDF fonts automatically. No workstation installation is required. Do not start billable resources without checking quota and budget. [Architecture](docs/architecture.md).
 
 ## Presentation and final review
 
-[Hebrew code-led recording guide](docs/code-walkthrough-he.md): requirement-by-requirement source paths, line ranges, short explanations and a 4:30 recording plan. This is the selected submission format. The older [visual recording pack](docs/video-submission/START_HERE_HE.md) remains dated rehearsal material, not current availability evidence. Gemini renewal and owner PDF review passed. Post-renewal Drive acceptance passed; grading-window confirmation and recording remain open.
+[Hebrew code-led recording guide](docs/code-walkthrough-he.md): requirement-by-requirement source paths, line ranges, short explanations and a 4:30 recording plan. This is the selected submission format. The older [visual recording pack](docs/video-submission/START_HERE_HE.md) remains dated rehearsal material, not current availability evidence. Gemini renewal, earlier owner PDF review and post-renewal Drive acceptance are historical results. The actual 2026-12-24 two-page hosted PDF passed file-based visual review; [evidence](docs/verification-hosted-pdf-2026-12-24.md). Drive continuity remains deferred. Student recording and private handoff remain open.
 
 [מדריך הדגמה בעברית — לחיצות, טקסט להקראה וגיבוי](docs/demo-guide-he.md). The English application/project documentation is unchanged; this is a Hebrew student rehearsal aid.
 

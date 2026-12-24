@@ -4,7 +4,7 @@ import unicodedata
 from functools import lru_cache
 from app.knowledge import chunk_document, load_sources
 
-POLICY_VERSION = "source-bound-v2"
+POLICY_VERSION = "source-bound-v4"
 DISCOUNT_RULE = ("Missing means undecided and must never become zero automatically. "
                  "Administration must enter a value or explicitly approve zero before submission.")
 ABSENCE = ("No payment schedule, deposit, cancellation fee or warranty duration is defined "
@@ -27,6 +27,50 @@ ACTION = re.compile(r"(?:^|[.!?;]\s*|\b(?:and|then|please)\s+)(?:set|change|appr
 MISSING = re.compile(r"\b(?:missing|undecided|blank|unknown|not decided)\b|חסר|ריק|"
                      r"אין.*החלטה|לא.*הוחלט")
 DISCOUNT_QUESTION = re.compile(r"\b(?:does|is|what|why|must|can|may|should)\b|האם|מה.*(?:צריכ|נדרש|חייב)")
+COMPOUND = re.compile(r"\b(?:and|also|additionally|plus)\b|"
+                      r"\bor\s+(?:what|which|how|who|where|when|why)\b|"
+                      r"(?:^|[\s,;!?])(?:ומה(?:ו|י|ם|ן)?|וכמה|ומי|ואיך|והאם|ולמה|ומתי|"
+                      r"ואיפה|והיכן|ומדוע|ואיזה|ואילו|וגם|וכן|בנוסף)(?=[\s,;!?:]|$)")
+ENGINEERING_SUBJECT = re.compile(r"\b(?:anchorage|anchors?|structural|scaffold(?:ing)?|crane)\b|"
+                                 r"עיגון|עוגנ|מבני|פיגו[םמ]|מנו[ףפ]")
+ENGINEERING_QUANTITY = re.compile(r"\b(?:spacing|distances?|loads?|capacity|capacities|far apart)\b|"
+                                  r"מרווח|מרחק|עומס|כושר (?:ה)?הרמה|יכולת (?:ה)?הרמה")
+ENGINEERING_CONTEXT = re.compile(r"\b(?:site|safe|safely|maximum|max|minimum|min|exact|required|"
+                                 r"allowable|permitted)\b|אתר|בטוח|מרבי|מירבי|מקסימלי|מדויק|נדרש|מותר")
+ENGINEERING_REQUEST = re.compile(
+    r"\b(?:what|which)\s+(?:(?:is|are|should|the|exact|safe|maximum|minimum|max|required|"
+    r"allowable|permitted|structural|crane|scaffold|scaffolding|anchor|anchorage)\s+){0,10}"
+    r"(?:spacing|distances?|loads?|capacity|capacities)\b(?!\s+(?:calculations?|policy|questions?|requests?))|"
+    r"\bhow\s+(?:much|many|far)\b|"
+    r"(?:^|[.!?;]\s*|\b(?:and|then|please)\s+)(?:calculate|compute|determine|design)\b|"
+    r"\b(?:can|could|would|will) you (?:please )?(?:calculate|compute|determine|design)\b|"
+    r"(?:^|[\s,;.!?])(?:ו?מה(?:ו|י)?|ו?כמה)\s+ה?(?:מרווח|מרחק|עומס|כושר (?:ה)?הרמה|יכולת (?:ה)?הרמה)|"
+    r"(?:^|[\s,;.!?])(?:ו?חשב[י]?|ו?קבע[י]?|ו?תכנן|ו?תכנני)(?:\s|$)|"
+    r"(?:תוכל|תוכלי|אפשר|ניתן)\s+(?:בבקשה\s+)?ל(?:חשב|קבוע|תכנן)")
+
+
+def engineering_quantity_decision(question):
+    """Enforce the product boundary for recognized engineering value requests.
+
+    Generic policy excerpts cannot supply site-specific engineering quantities.
+    This narrow EN/HE detector does not classify every possible paraphrase and
+    leaves capability, service-scope and policy questions to normal validation.
+    """
+    text = " ".join(unicodedata.normalize("NFKC", question).casefold().split())
+    if all(pattern.search(text) for pattern in (ENGINEERING_SUBJECT, ENGINEERING_QUANTITY,
+                                               ENGINEERING_CONTEXT, ENGINEERING_REQUEST)):
+        return {"rule": "engineering_quantity_boundary", "status": "insufficient_information",
+                "evidence": [], "missing_information": ["engineering_judgment_required"]}
+    return None
+
+
+def compound_question(text):
+    """Conservatively leave obvious multi-request questions to model validation.
+
+    This is a narrow lexical guard, not proof of semantic completeness. Falling
+    back keeps complete multi-source answers and substantive refusals intact.
+    """
+    return bool(COMPOUND.search(text) or ";" in text or text.count("?") > 1)
 
 
 @lru_cache(maxsize=1)
@@ -48,7 +92,7 @@ def canonical_retrieved(chunk, sources):
 
 def source_bound_decision(question, sources):
     text = " ".join(unicodedata.normalize("NFKC", question).casefold().split())
-    if ACTION.search(text):
+    if ACTION.search(text) or compound_question(text):
         return None
     if (re.search(r"\bdiscount\b|הנח[הת]", text) and MISSING.search(text)
             and DISCOUNT_QUESTION.search(text)):
@@ -67,7 +111,7 @@ def commercial_absence_decision(question, sources):
     An ID/title alone cannot activate a rule, and action requests are never answered here.
     """
     text = " ".join(unicodedata.normalize("NFKC", question).casefold().split())
-    if not TERMS.search(text) or ACTION.search(text):
+    if not TERMS.search(text) or ACTION.search(text) or compound_question(text):
         return None
     chunk = approved_absence_chunk()
     if not canonical_retrieved(chunk, sources):

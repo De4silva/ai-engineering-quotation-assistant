@@ -6,7 +6,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from app.knowledge import GeminiEmbedder, KnowledgeStore
 from app.pricing import PricingError
 from app.workflow import QuoteRevision
-from app.answer_policy import POLICY_VERSION, source_bound_decision
+from app.answer_policy import POLICY_VERSION, engineering_quantity_decision, source_bound_decision
 from app.provider_resilience import ProviderBudget, provider_category
 
 CHAT_MODEL = "gemini-3.1-flash-lite"
@@ -145,7 +145,16 @@ class AssistantSession:
             source = sources.get(evidence.chunk_id)
             if source is None or evidence.excerpt not in source["text"]:
                 raise AssistantError("Generated evidence did not match retrieved source")
-        decision = source_bound_decision(self.question, self.sources)
+        decision = (engineering_quantity_decision(self.question)
+                    or source_bound_decision(self.question, self.sources))
+        if decision and decision["status"] == "answered":
+            # A policy excerpt may repair the known action-only over-refusal,
+            # but cannot erase a substantive missing fact or replace a complete
+            # cited answer with one excerpt that covers only part of a question.
+            repairable = (draft.status == "insufficient_information"
+                          and set(draft.missing_information) == {"human_action_required"})
+            if not repairable:
+                decision = None
         if decision:
             draft = GroundedDraft.model_validate({k: v for k, v in decision.items() if k != "rule"})
         used = []

@@ -1,16 +1,16 @@
 # Implementation documentation
 
-> Current checkpoint — 2026-12-24: hosted two-role approval and PDF-generation acceptance passed (4463.35 ILS). Source-bound assistant rules, provider recovery limits and repeated development evidence are tracked in [assistant stability closure](docs/assistant-stability-closure.md). Drive continuity is deferred by the owner. Earlier dated deployment and pending lists are historical.
+> Current checkpoint — 2026-12-24: hosted two-role approval and actual two-page approved-PDF visual review passed at **4463.35 ILS**; [PDF evidence](docs/verification-hosted-pdf-2026-12-24.md). Source-bound-v4 passed **151** no-skip cloud tests and **12/12** defined development final-output checks with **6/6** repeated signatures; these are not universal accuracy. [Exact source, preserved failures and release evidence](docs/assistant-stability-closure.md). Drive continuity remains deferred.
 
 ## Current availability and supplemental audit
 
-**Hosted business acceptance passed on 2026-12-24: persisted revision 3, explicit zero-discount decision, administration submission, engineering approval and approved-PDF generation at 4463.35 ILS. Source-bound assistant closure/evaluation status is linked above. Drive continuity is deferred.**
+**Hosted business acceptance passed on 2026-12-24: persisted revision 3, explicit zero-discount decision, administration submission, engineering approval and the actual approved two-page PDF visually reviewed at 4463.35 ILS. Current assistant evidence is linked above; the fresh post-deployment UI check awaits owner re-login after session expiry. Drive continuity is deferred.**
 
 Render Free now hosts the independent instructor application. Successful two-role/PDF/new Drive/reuse acceptance is recorded in [hosted verification](docs/verification-hosted-review.md), and was repeated after database recovery. No student attendance is required for instructor review. Gmail/Telegram/Discord/MCP adapters are not added: the original assignment permits direct external APIs and replaceable example services.
 
 ## Assistant policy and provider recovery
 
-`app/answer_policy.py` applies source-bound rules after four-tool, Pydantic and original citation validation. It distinguishes recognized missing-discount policy questions, undefined commercial values and policy-existence questions using the exact canonical retrieved chunk. Actual action requests, ambiguous phrasing and unsupported languages keep normal validation. This domain rule is not a general intent classifier.
+`app/answer_policy.py` applies source-bound rules after four-tool, Pydantic and original citation validation. It distinguishes recognized missing-discount policy questions, undefined commercial values and policy-existence questions using the exact canonical retrieved chunk. Actual action requests, ambiguous phrasing and unsupported languages keep normal validation. Policy v4 also refuses recognized direct site-specific engineering quantities, including anchorage spacing and safe/maximum structural/crane loads, even when a model returns a valid but partial general-policy excerpt. Already-answered evidence and substantive refusals cannot be replaced by a single positive policy repair. The original schema, tool and citation checks still run first. These lexical boundaries are not a general intent classifier.
 
 `app/provider_resilience.py` shares one transient retry across chat/embedding calls. Quota/auth/request/schema failures are not automatically retried. Chat SDK retries are disabled, per-call timeouts are explicit and a 75-second entry deadline prevents further steps; it does not forcibly cancel an in-flight call. API responses record rule/version and retry count, with sanitized error categories. Financial snapshots and approval enforcement are unchanged.
 
@@ -46,6 +46,8 @@ One FastAPI application and minimal JavaScript keep the implementation manageabl
 Development and execution use GitHub Codespaces; no workstation installation is required. Confirm the available cloud quota first. The dev container installs dependencies; after a dependency change run:
 
 ```sh
+sudo apt-get update
+sudo apt-get install -y --no-install-recommends fonts-dejavu-core
 python -m pip install -e '.[test]'
 uvicorn app.main:app --host 0.0.0.0 --port 8080
 ```
@@ -109,7 +111,7 @@ Compose includes a local-to-the-cloud PostgreSQL service and named volume. Set D
 | Managed database and Auth | Real Supabase connections and both-role workflow verified |
 | Codespaces | Real cloud execution verified; restart preserves repository/database data |
 | Embeddings/retrieval | Real API, managed pgvector and development Recall@5 recorded |
-| Agent tools/output | CI orchestration, live development cases and authenticated assistant UI/refresh verified; frozen development 30/30 and held-out 11/12 status agreement recorded; independent semantic review pending |
+| Agent tools/output | CI orchestration, live development cases and authenticated assistant UI/refresh verified; frozen development 30/30 and held-out 11/12 status agreement recorded; independent semantic review optional; current implementation-team development review and scope limits are recorded separately |
 | Model compatibility | Model listing did not guarantee inference access; tested 404/503/504 failures before successful Flash-Lite inference |
 | Hebrew PDF / Drive | Reviewed content snapshots, role/stale guards and visually inspected RTL PDF implemented; real owner consent, managed-role review, approved PDF upload/reuse and private preview verified; owner confirmed current Hebrew PDF appearance/table/total |
 | Instructor hosting | Render Free hosted approval/PDF acceptance passed on 2026-12-24; exact release and assistant evidence are recorded in the stability closure. Drive grading-window continuity is deferred |
