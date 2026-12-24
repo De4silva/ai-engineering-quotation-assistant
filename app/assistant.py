@@ -6,7 +6,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from app.knowledge import GeminiEmbedder, KnowledgeStore
 from app.pricing import PricingError
 from app.workflow import QuoteRevision
-from app.answer_policy import POLICY_VERSION, commercial_absence_decision
+from app.answer_policy import POLICY_VERSION, source_bound_decision
 from app.provider_resilience import ProviderBudget, provider_category
 
 CHAT_MODEL = "gemini-3.1-flash-lite"
@@ -145,7 +145,7 @@ class AssistantSession:
             source = sources.get(evidence.chunk_id)
             if source is None or evidence.excerpt not in source["text"]:
                 raise AssistantError("Generated evidence did not match retrieved source")
-        decision = commercial_absence_decision(self.question, self.sources)
+        decision = source_bound_decision(self.question, self.sources)
         if decision:
             draft = GroundedDraft.model_validate({k: v for k, v in decision.items() if k != "rule"})
         used = []

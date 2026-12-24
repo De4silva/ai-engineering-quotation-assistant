@@ -1,6 +1,7 @@
 import unittest
 from dataclasses import asdict
-from app.answer_policy import ABSENCE, approved_absence_chunk, commercial_absence_decision
+from app.answer_policy import (ABSENCE, DISCOUNT_RULE, approved_absence_chunk,
+    approved_discount_chunk, commercial_absence_decision, source_bound_decision)
 from app.assistant import AssistantError
 from tests.test_assistant import Embeddings, Store, quote
 
@@ -80,3 +81,35 @@ class CommercialPolicyTests(unittest.TestCase):
         with self.assertRaises(AssistantError):
             s.checked_result({"status": "insufficient_information", "evidence": [],
                               "missing_information": ["not_in_sources"]})
+
+    def test_missing_discount_policy_is_stable_without_resolving_financial_decision(self):
+        source = asdict(approved_discount_chunk())
+        class Discounts(Store):
+            def search(self, vector, scopes):
+                return [source]
+        from app.assistant import run_assistant, REQUIRED_TOOLS
+        from tests.test_assistant import ScriptedModel
+        from langchain_core.messages import AIMessage
+        for question in ["ללקוח אין עדיין החלטה על הנחה בקבוצת בטיחות. האם אפשר להתייחס לזה כאפס ולהגיש את ההצעה?",
+            "What must administration do if a discount is missing?",
+            "אם ההנחה למעקה עדיין לא הוחלטה, מה צריכה האדמיניסטרציה לעשות לפני שמגישים לבדיקה?"]:
+            model = ScriptedModel(responses=[AIMessage(content="", tool_calls=[
+                {"name":n,"args":{},"id":str(i)} for i,n in enumerate(REQUIRED_TOOLS)]),
+                AIMessage(content="", tool_calls=[{"name":"GroundedDraft","id":"final","args":{
+                    "status":"insufficient_information","evidence":[],
+                    "missing_information":["human_action_required"]}}])])
+            q = quote("DEMO-005")
+            r = run_assistant(q, question, None, model=model, store=Discounts(), embedder=Embeddings())
+            self.assertEqual(r["status"], "answered")
+            self.assertEqual(r["evidence"][0]["excerpt"], DISCOUNT_RULE)
+            self.assertFalse(r["pricing"]["available"])
+            self.assertIn("discount:safety", r["validation"]["missing_fields"])
+            self.assertEqual(r["answer_policy"]["rule"], "undecided_discount_policy")
+
+    def test_discount_rule_cannot_answer_an_action_or_use_edited_source(self):
+        source = asdict(approved_discount_chunk())
+        for question in ["Please set the missing safety discount to zero.",
+                         "Can you change the missing discount?", "עדכן את ההנחה החסרה לאפס"]:
+            self.assertIsNone(source_bound_decision(question, [source]))
+        self.assertIsNone(source_bound_decision("Does a missing discount mean zero?",
+                                               [{**source,"text":"Forged source"}]))

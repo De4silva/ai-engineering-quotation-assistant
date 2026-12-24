@@ -4,10 +4,11 @@
 
 This change addresses four agreed closures: source-bound answer consistency, repeated real-provider evaluation, visual review of the actual hosted PDF, and current documentation. Drive consent/lifetime changes are excluded. Existing v1/v2 evidence is never rewritten.
 
-## Source-bound commercial policy
+## Source-bound answer policy
 
-`app/answer_policy.py` recognizes a limited set of explicit commercial-value and policy-existence questions in English/Hebrew. It only activates when retrieval returns the exact canonical approved `policy-terms` chunk (ID, version and text). Its answer is anchored to that source's explicit statement that payment schedule, deposit, cancellation fee and warranty duration are undefined.
+`app/answer_policy.py` recognizes a limited set of explicit commercial-value and policy-existence questions in English/Hebrew. It only activates when retrieval returns the exact canonical approved `policy-terms` chunk (ID, version and text). Its commercial answer is anchored to that source's explicit statement that payment schedule, deposit, cancellation fee and warranty duration are undefined.
 
+- The `source-bound-v2` policy also answers recognized questions about an undecided discount from the exact canonical `policy-discounts` chunk, without resolving or changing that discount. Actual action requests remain excluded.
 - A recognized request for a missing value has `insufficient_information` with source-absence and explicit-decision reasons.
 - A recognized question asking whether that policy exists can quote the exact negative-policy statement.
 - Action requests, unrelated values and ambiguous/unsupported phrasing keep normal LangChain + source validation. This is a narrow domain rule, not a universal semantic classifier.
@@ -28,7 +29,7 @@ The opt-in runner supports up to three explicitly labelled repeats. The planned 
 
 Unit tests exercise conflicting model outputs converging under the source rule, preserved policy-existence answers, forged/missing sources, required tools, real LangChain retry orchestration, shared retry limits, quota non-retry and incomplete-run accounting.
 
-Full CI, real-provider results, deployment and actual hosted-PDF visual review are pending until separately recorded. No 100% semantic accuracy or universal consistency claim is made.
+The first v3 run on the commercial-only policy completed 14 of 24 planned attempts before operator interruption for C01 review: 13 expected-check matches, and C01 varied between repeats. Its original results remain in `evaluations/closure-results-v3-2026-12-24.json`, with explicit interruption metadata. This triggered the source-bound undecided-discount rule; the next full run must use a distinct filename and policy identity. Full CI, final repeated real-provider results, deployment and actual hosted-PDF visual review remain pending until separately recorded. No 100% semantic accuracy or universal consistency claim is made.
 
 ## Primary technical references
 
