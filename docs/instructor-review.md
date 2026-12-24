@@ -1,6 +1,6 @@
 # Independent instructor review
 
-> Current checkpoint — 2026-12-24: hosted two-role approval, PDF generation and visual review of the actual two-page approved PDF passed (4463.35 ILS); [PDF evidence](verification-hosted-pdf-2026-12-24.md). The 139-test/24-attempt results describe the previous source-bound-v2 checkpoint; policy-v3 refinements are undergoing new CI/provider checks. [Assistant evidence and limits](assistant-stability-closure.md). Drive continuity remains deferred.
+> Current checkpoint — 2026-12-24: hosted two-role approval and actual two-page approved-PDF visual review passed at **4463.35 ILS**; [PDF evidence](verification-hosted-pdf-2026-12-24.md). Policy `source-bound-v4` passed **151** cloud tests without skips; the separately recorded defined development regression matched **12/12** final-output checks and **6/6** repeated signatures. Old provider results and the first mixed-question failure remain preserved; [latest source, evaluation and release evidence](assistant-stability-closure.md). No universal accuracy claim. Drive continuity remains deferred.
 
 **Hosted business approval, PDF generation and actual two-page PDF visual review passed on 2026-12-24. Current assistant version/evaluation status is linked above. Drive continuity is deferred; use the ordinary PDF path independently of Drive and confirm its review window before expecting a fresh export.**
 
@@ -56,6 +56,6 @@ Both-role sign-in, a fresh create/discount/document/submit/approve/PDF/export/re
 
 ## Recovery verification — 2026-12-23
 
-Current runtime cbd2dd0 passed a new real hosted workflow after database synchronization: 3726.44 ILS final total, correct source exclusion, engineering-review refusal, approved PDF generation and a new Drive file reused on subsequent requests with one export audit event. Owner PDF visual confirmation passed. Gemini renewal and hosted answer/refusal checks passed on cc98da0. Drive renewal and a new-upload/reuse check afterward passed; see the later post-renewal record. The selected student submission format is a [recorded code walkthrough](code-walkthrough-he.md); instructor testing remains independent.
+The 2026-12-23 runtime cbd2dd0 passed a new real hosted workflow after database synchronization: 3726.44 ILS final total, correct source exclusion, engineering-review refusal, approved PDF generation and a new Drive file reused on subsequent requests with one export audit event. Owner PDF visual confirmation passed. Gemini renewal and hosted answer/refusal checks passed on cc98da0. Drive renewal and a new-upload/reuse check afterward passed; see the later post-renewal record. The selected student submission format is a [recorded code walkthrough](code-walkthrough-he.md); instructor testing remains independent.
 
 Historical Drive acceptance example: **DEMO — Drive renewal 2026-12-23**, Approved revision 3, total **3726.44 ILS**. Its new-upload and same-file reuse passed after credential renewal. Preserve it and use a separate quotation for new tests. [Evidence](verification-renewed-drive-2026-12-23.md).

@@ -2,7 +2,7 @@
 
 > Re-audited against both original attached PDFs on 2026-12-24. The assignment has six mandatory sections, six deliverables and six grading components. **[Complete item-by-item assignment audit](full-assignment-audit.md)** is the current authoritative mapping, including every RAG/agent sub-bullet and implementation/evidence limits.
 
-All mandatory sections and GitHub deliverables have implementations. The audit found and fixed a real mixed-question policy override bug (`source-bound-v3`), corrected instructor example totals and synchronized current documentation. Verification/release identity and the boundaries of model evidence are tracked in [assistant stability closure](assistant-stability-closure.md).
+All mandatory sections and GitHub deliverables have implementations. The audit found and fixed a real mixed-question policy override bug (`source-bound-v3`) and then added a recognized engineering-quantity boundary (`source-bound-v4`) after preserving a live model partial-answer failure, corrected instructor example totals and synchronized current documentation. Verification/release identity and the boundaries of model evidence are tracked in [assistant stability closure](assistant-stability-closure.md).
 
 - [Full mapping: overview, mandatory requirements, deliverables, grading and supplemental guidance](full-assignment-audit.md)
 - [Business workflow and pricing acceptance](verification-business-review-2026-12-24.md)

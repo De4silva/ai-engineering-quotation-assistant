@@ -1,6 +1,6 @@
 # AI Engineering Quotation Assistant
 
-> Current checkpoint — 2026-12-24: hosted two-role approval, PDF generation and visual review of the actual two-page approved PDF passed (4463.35 ILS); [PDF evidence](docs/verification-hosted-pdf-2026-12-24.md). The 139-test/24-attempt results describe the previous source-bound-v2 checkpoint; policy-v3 refinements are undergoing new CI/provider verification. [Assistant evidence and limits](docs/assistant-stability-closure.md). Drive continuity is deferred by the owner.
+> Current checkpoint — 2026-12-24: hosted two-role approval and the actual two-page approved PDF passed at **4463.35 ILS**; [PDF evidence](docs/verification-hosted-pdf-2026-12-24.md). Policy `source-bound-v4` passed **151** cloud tests without skips; the separately recorded defined development regression matched **12/12** final-output checks and **6/6** repeated signatures; [latest source, provider evidence and limits](docs/assistant-stability-closure.md). Previous runs, including the mixed-question failure, remain preserved. Drive continuity is deferred by the owner.
 
 Educational final project for a fictional engineering consultancy. The real-world workflow is inspiration only; no real company branding, customer data, or confidential price lists are included.
 
@@ -20,7 +20,7 @@ The agent still uses four read-only tools and Pydantic. After normal tool/citati
 
 ## Status
 
-The quotation workflow, real Supabase sign-in, managed persistence, read-only LangChain/Gemini assistance and Hebrew PDF generation are implemented. At the previous source-bound-v2 checkpoint, cloud CI passed 139 tests without skips plus full Compose workflow/vector/PDF/restart and browser/mobile acceptance. Policy-v3 refinements are undergoing new CI/provider checks; the earlier counts are not evidence for that new policy version. Live RAG evidence covers 11 synthetic documents and 22 chunks. The previous source-bound-v2 development run completed all 24 planned attempts with matching expected status/reason/source-subset/pricing checks; 12 question signatures matched across two repeats. This tuned development sample does not establish universal accuracy or arbitrary-question consistency. Frozen v1 status agreement remains 30/30 development and 11/12 held-out, with pricing attachments matching in all 42 cases. Independent semantic review is optional additional evidence. [Exact source, deployment and evaluation limits](docs/assistant-stability-closure.md).
+The quotation workflow, real Supabase sign-in, managed persistence, read-only LangChain/Gemini assistance and Hebrew PDF generation are implemented. Policy `source-bound-v4` source `0b2fe308694b09ff3c52ca41d787ec1e61accde4` passed **151** cloud tests without skips plus full Compose workflow/vector/PDF/restart and browser/mobile acceptance. Live RAG evidence covers 11 synthetic documents and 22 chunks. The first mixed-question audit run matched 11/12 expected checks and exposed a partial answer; its raw evidence is preserved, and a server-side recognized engineering-quantity boundary was added. The latest separately recorded regression is linked in [stability closure](docs/assistant-stability-closure.md). Earlier v2 24-attempt results and frozen v1 30/30 development, 11/12 held-out status agreement remain historical evidence for their own exact source. Tuned development results do not establish universal accuracy or arbitrary-question consistency; independent semantic review is optional additional evidence.
 
 Approval-bound Google Drive export passed real owner OAuth, managed-role approval, PDF upload, repeated-export reuse and private Drive preview on 2026-12-21; post-renewal upload/reuse passed on 2026-12-23. These are dated integration results, not proof of ongoing authorization. Drive continuity is currently deferred. Hosted business approval/PDF generation passed on 2026-12-24; visual review of that actual two-page hosted PDF passed, including RTL, table, units, totals and no clipping; [PDF evidence](docs/verification-hosted-pdf-2026-12-24.md). Private course handoff remains separate. Per the owner, scenario fit is assessed in final grading and requires no separate advance approval. Codespaces is a private development preview, not permanent production hosting. See [requirements/evidence](docs/requirements-traceability.md), [progress](docs/progress.md), [Drive setup](docs/drive-export.md) and [final demo](docs/demo-and-handoff.md).
 
@@ -112,6 +112,8 @@ Persistent data must not depend on the hosting container filesystem. Secrets bel
 
 ## Course requirement coverage
 
+[Complete audit of every original requirement, deliverable and grading component](docs/full-assignment-audit.md).
+
 | Mandatory requirement | Implementation / evidence |
 | --- | --- |
 | RAG | Ingestion, chunking, embeddings, vector persistence, grounded retrieval, insufficient-information handling |
@@ -146,8 +148,8 @@ All deliverables belong in this repository, not in separate submission locations
 
 | Grading component | Weight | Current state |
 | --- | --- | --- |
-| RAG quality | 20% | Real ingestion/retrieval and development recall verified; frozen development/held-out evidence and previous source-bound-v2 24/24 defined development checks retained; policy-v3 verification in progress; independent review optional; no general accuracy claim |
-| Agent and tools | 20% | Four read-only tools, Pydantic, real provider/UI evidence and previous source-bound-v2 139-test CI/12 repeated signatures verified; policy-v3 checks in progress; known frozen v1 failure retained |
+| RAG quality | 20% | Real ingestion/retrieval, source/refusal checks, frozen evidence and separately recorded mixed-question regressions; no general accuracy claim |
+| Agent and tools | 20% | Four read-only tools, Pydantic, real provider/UI evidence and source-bound-v4 151-test cloud CI; original failures retained with separate correction evidence |
 | External integration | 20% | Drive adapter/UI/retry journal tested and real OAuth/upload/reuse/private preview historically verified; ongoing Drive authorization deferred |
 | FastAPI, architecture, Docker | 20% | API, architecture, full Compose/restart and browser/mobile CI passed; hosted business approval/PDF generation passed on 2026-12-24; actual two-page hosted-PDF visual review passed |
 | Project size / unnecessary code | 10% | Scope constrained to one fictional company and quotation preparation; grading remains the instructor's judgment |

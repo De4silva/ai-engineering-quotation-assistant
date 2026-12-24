@@ -1,6 +1,6 @@
 # Assistant stability closure — 2026-12-24
 
-> Requirements-audit follow-up: policy `source-bound-v3` fixes mixed-question override safety. Earlier v2 release/results below remain historical evidence for their exact source; they are not proof of the changed application. See the follow-up section.
+> Current audit follow-up: policy `source-bound-v4` adds a recognized engineering-quantity boundary after the v3 override fix and a separately preserved live model partial-answer failure. Earlier v2/v3 release/results below are historical evidence for their exact source. Latest verification/release follows at the end. Actual hosted-PDF visual review passed; Drive continuity remains deferred.
 
 ## Scope and evidence boundary
 
@@ -59,7 +59,7 @@ Render Free deployed the tested source commit `5cf10f7e9e1aaaf440ba6daae663a6f4d
 
 On the hosted administration session, **What deposit percentage is contractually required?** returned insufficient information with both source-absence and explicit-decision explanations. The UI showed all four tool checks and the unchanged approved revision 3 / 4463.35 ILS quotation. Static client code was unchanged, so no tab reload/sign-in reset was required.
 
-## Four-closure status and remaining action
+## Earlier four-closure checkpoint — before assignment re-audit
 
 | Closure | Status |
 | --- | --- |
@@ -82,3 +82,41 @@ Policy v3 permits an answered-rule repair only when the original model result is
 Six regression methods were added; the targeted policy/agent/provider suite passed **37 tests** offline. `requirements-audit-cases-v4.json` defines six development regressions, including the discovered mixed questions, Hebrew variation, negated-discount context and retained C01/C04 behavior. These are implementation-informed checks, not a held-out sample. New real-provider evidence, cloud CI and release identity will be recorded here when completed; the previous v3 files are frozen.
 
 The audit also corrected ambiguous instructor-test totals, stale current-status documentation and direct README setup instructions. [Full assignment mapping](full-assignment-audit.md) covers every original sub-requirement, deliverable and grading component. The actual owner-supplied hosted PDF now passed both-page visual review; owner-deferred Drive continuity remains unchanged.
+
+
+Cloud CI for the v3 correction: [51657856611](https://github.com/De4silva/ai-engineering-quotation-assistant/actions/runs/51657856611), source `891fed24ce418e2e8c73b31d69a3e5809fab0cab`, passed **145 tests without skips**, JavaScript syntax, full Compose workflow/PDF/vector, restart persistence and browser/mobile acceptance. The scratch offline suite also passed145 with 14 database-dependent skips; the cloud result is the complete no-skip check. Live provider regression and release results follow when completed.
+
+
+## Live regression finding and engineering quantity boundary — source-bound-v4
+
+The first new six-case/two-repeat audit run completed 12/12 requests but matched 11/12 expected checks, with 5/6 repeated signatures consistent. A01 repeat 2 answered only missing-discount policy while omitting a site-specific anchorage-spacing request. This was a genuine model partial answer (`model_source_checked`), not the earlier override bug. All twelve raw attempts remain unchanged in [first audit results](../evaluations/requirements-audit-results-v4-2026-12-24.json); [failure review](../evaluations/requirements-audit-review-v4.md). Pricing matched 12/12; no final provider failures occurred. The 12/12 expected-source-subset counter includes empty expected-source sets and is not citation accuracy.
+
+Policy v4 adds a server-side refusal boundary for recognized direct engineering quantity/design requests: site-specific anchor spacing and safe/maximum structural or crane loads/capacity, in English/Hebrew, including mixed questions. This applies independently of generic policy retrieval and before single-policy answer repairs, after original schema/tool/citation validation. It cannot turn forged citations into valid output. Capability, service scope and general policy questions are counterexamples in the regression tests. This lexical scope guard remains bounded and is not a universal semantic classifier. A separate complete repeat run and CI/release evidence will follow.
+
+
+Cloud CI for policy v4: [51659643602](https://github.com/De4silva/ai-engineering-quotation-assistant/actions/runs/51659643602), source `0b2fe308694b09ff3c52ca41d787ec1e61accde4`, passed **151 tests without skips**, JavaScript syntax, full Compose workflow/PDF/vector, restart persistence and browser/mobile acceptance. The offline targeted suite passed **43**; scratch full suite passed **151** with 14 database-dependent skips, separately from the full no-skip cloud result.
+
+
+## Final policy-v4 evidence and release
+
+[Complete stabilized raw results](../evaluations/requirements-audit-results-v4-stabilized-2026-12-24.json) evaluated source `0b2fe308694b09ff3c52ca41d787ec1e61accde4`, application tree `6abbd1feba7da9f04857f4ce709a020cae9092d0`, policy `source-bound-v4`, from 2026-12-24T20:14:59Z to 20:18:19Z.
+
+- All 12 planned requests completed and matched expected status/reason/source-subset/pricing checks.
+- All 6 questions had matching final status/reason/source-document signatures across two repeats.
+- A01/A02/A03, including the discovered counterexample, were refused by the explicit server engineering boundary in both repeats. This is evidence of guarded application behavior, not proof that the raw model independently reasoned correctly.
+- A04/A05/A06 yielded six sourced answers in total: thirty-day validity, undecided-discount policy and absent deposit/commercial schedule. All cited the expected exact source. The 12-row source-subset counter includes six refusal rows and is not twelve-answer citation accuracy.
+- One request used the shared transient retry and succeeded; no final provider failures occurred. Every pricing attachment matched deterministic code; missing-discount fixtures remained unresolved.
+- This is a tuned development regression on six known questions, not held-out/independent evaluation, universal model accuracy or future availability. [Implementation-team review and preserved earlier failure](../evaluations/requirements-audit-review-v4.md).
+
+Render Free deployed the tested source as `dep-dcmns3ek1f9s73eb5p30`; dashboard status **Deploy succeeded|Live**, duration 1m 20s. Source identity was confirmed in the dashboard. No paid compute, secrets, scopes or OAuth continuity changes were made.
+
+The first post-deployment administration request encountered the existing session-expiry boundary and returned the sign-in form. No assistant result was obtained from that request, and no post-deployment UI success is claimed. The role email was prepared for owner re-login while repository finalization continued. This is separate from the completed real-provider run and historical hosted two-role business/PDF acceptance.
+
+| Current closure | Result |
+| --- | --- |
+| Source-bound answer and provider safeguards | Implemented; 151-test no-skip cloud CI; recognized engineering-value boundary and substantive-refusal preservation |
+| Complete repeated real-provider regression on current application | 12/12 defined final-output checks; 6/6 repeat signatures; limitations above |
+| Exact hosted customer PDF | Owner attachment, both-page visual/business review passed; 4463.35 ILS |
+| Requirements, README and code walkthrough | Complete mapping and corrected exact-source navigation; all original deliverables present |
+| Drive continuity | Owner-deferred; no fresh consent/upload claimed |
+| Fresh deployed UI assistant check | Awaiting owner re-login after session expiry; do not substitute deployment status for this check |

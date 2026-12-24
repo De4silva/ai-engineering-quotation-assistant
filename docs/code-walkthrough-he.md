@@ -1,12 +1,16 @@
 # מפת קוד להקלטת הפרויקט — De4Silva
 
-> מצב נוכחי — 23.12.2026: שחזור המסד, Gemini ובדיקת ה־PDF הושלמו. הסכמת Drive והאסימון חודשו ונפרסו; העלאה חדשה ושימוש חוזר נבדקו עם אירוע ייצוא יחיד. נותרו חלון בדיקת המרצה, הקלטה ובדיקת הסרטון ומסירה פרטית. רשימות קודמות של משימות חידוש הן היסטוריות. [ראיות](verification-renewed-drive-2026-12-23.md).
+> נקודת ביקורת — 24.12.2026: קובץ ה־PDF המקורי של ההצעה המאושרת, שנמסר כקובץ מצורף, עבר בדיקה חזותית של העברית, הטבלה והסכומים; [ראיות PDF](verification-hosted-pdf-2026-12-24.md). רציפות חיבור Drive בהמתנה לפי החלטת בעל הפרויקט. גרסת הקוד `0b2fe308694b09ff3c52ca41d787ec1e61accde4`, עם גבול הבקשות ההנדסיות במדיניות `source-bound-v4`, עברה 151 בדיקות בענן ללא דילוגים וכן 12 מתוך 12 בדיקות פלט במדגם פיתוח מוגדר, עם 6 מתוך 6 חתימות עקביות בין שתי חזרות. זה אינו מדד דיוק כללי; [מקור ותוצאות](assistant-stability-closure.md).
+
+> נקודת ביקורת היסטורית — 23.12.2026: שחזור המסד, Gemini ובדיקת ה־PDF הושלמו. הסכמת Drive והאסימון חודשו ונפרסו; העלאה חדשה ושימוש חוזר נבדקו עם אירוע ייצוא יחיד. נותרו חלון בדיקת המרצה, הקלטה ובדיקת הסרטון ומסירה פרטית. רשימות קודמות של משימות חידוש הן היסטוריות. [ראיות](verification-renewed-drive-2026-12-23.md).
 
 **להקלטה עצמה: השתמש ב[דף הקריינות הקצר](recording-cue-card-he.md). המסמך הזה הוא מפת העמקה.**
 
 עודכן 23.12.2026: זהו פורמט ההגשה שנבחר — מעבר מוקלט בקבצי הפרויקט, עם קריינות של הסטודנט. תמונות ההדמיה נמצאות בחבילה שנמסרה בצ׳אט; הקישורים כאן פותחים קוד אמיתי ב־GitHub.
 
 **זהו מעבר על הפרויקט עצמו, ולא סרטון מצגת.** פותחים קובץ אמיתי, מסמנים שורות, ומסבירים מדוע הן נכתבו ואיזו דרישה הן מממשות. נוצרו 18 הדמיות נאמנות של קטעי קוד ומסמכי מקור. אלו אינן תמונות מעורך חי: הטקסט, נתיבי הקבצים ומספרי השורות הועתקו בדיוק מגרסת GitHub ‏`bab23db5bc0d067f5a16e9d946940117f249b46a`.
+
+עדכון ניווט בקוד — 24.12.2026: קישורי `assistant.py` ומספרי המיקוד להלן מתייחסים לגרסת הקוד `0b2fe308694b09ff3c52ca41d787ec1e61accde4`, ויכולים להיות שונים ממספרי השורות בהדמיות המקוריות. קישורי README נשארו בנקודת הקוד `891fed24ce418e2e8c73b31d69a3e5809fab0cab`; שאר קישורי ההדמיות נשארו מוצמדים לגרסת `bab23db5bc0d067f5a16e9d946940117f249b46a`. למצב הזמינות העדכני פתח את [README בענף הראשי](https://github.com/De4silva/ai-engineering-quotation-assistant/blob/main/README.md), ולא צילום או סטטוס היסטורי.
 
 ## איך מגיעים לקוד בהקלטה
 
@@ -74,50 +78,50 @@
 קוד/תיעוד משלים:
 
 - [app/knowledge.py:108–125 — קריאת API חיצונית ל־Gemini embeddings](https://github.com/De4silva/ai-engineering-quotation-assistant/blob/bab23db5bc0d067f5a16e9d946940117f249b46a/app/knowledge.py#L108-L125)
-- [app/assistant.py:89–93 — כלי הסוכן מפיק וקטור לשאלה ומפעיל את החיפוש](https://github.com/De4silva/ai-engineering-quotation-assistant/blob/bab23db5bc0d067f5a16e9d946940117f249b46a/app/assistant.py#L89-L93)
+- [app/assistant.py:95–99 — כלי הסוכן מפיק וקטור לשאלה ומפעיל את החיפוש](https://github.com/De4silva/ai-engineering-quotation-assistant/blob/0b2fe308694b09ff3c52ca41d787ec1e61accde4/app/assistant.py#L95-L99)
 
 ### 03 — LangChain: ארבעת הכלים של העוזר
 
 דרישה: Mandatory 2
 
-- [app/assistant.py — שורות 109–130](https://github.com/De4silva/ai-engineering-quotation-assistant/blob/bab23db5bc0d067f5a16e9d946940117f249b46a/app/assistant.py#L109-L130)
+- [app/assistant.py — שורות 115–136](https://github.com/De4silva/ai-engineering-quotation-assistant/blob/0b2fe308694b09ff3c52ca41d787ec1e61accde4/app/assistant.py#L115-L136)
 
-**מה לסמן:** סמן את ארבע שורות def ואת הרשימה בשורה 130. הסבר שזה עוזר בתוך היישום, ולא בוט טלגרם או שירות מייל.
+**מה לסמן:** סמן את ארבע שורות def ואת הרשימה בשורה 136. הסבר שזה עוזר בתוך היישום, ולא בוט טלגרם או שירות מייל.
 
 **מה לומר:** אלו ארבעת הכלים שהסוכן מקבל: אחזור ידע, שליפת נתוני מחיר, חישוב ואימות. הכלים פועלים על ההצעה הנוכחית לקריאה בלבד; אין כלי שמאשר או מייצא הצעה.
 
 קוד/תיעוד משלים:
 
-- [app/assistant.py:83–104 — מימוש הכלים והקריאה ל־embedder](https://github.com/De4silva/ai-engineering-quotation-assistant/blob/bab23db5bc0d067f5a16e9d946940117f249b46a/app/assistant.py#L83-L104)
+- [app/assistant.py:88–110 — מימוש הכלים והקריאה ל־embedder](https://github.com/De4silva/ai-engineering-quotation-assistant/blob/0b2fe308694b09ff3c52ca41d787ec1e61accde4/app/assistant.py#L88-L110)
 - [app/knowledge.py:108–125 — ה־API החיצוני של כלי הידע](https://github.com/De4silva/ai-engineering-quotation-assistant/blob/bab23db5bc0d067f5a16e9d946940117f249b46a/app/knowledge.py#L108-L125)
 
 ### 04 — Pydantic: תשובה מובנית ובדיקת עקביות
 
 דרישה: Mandatory 3
 
-- [app/assistant.py — שורות 25–39](https://github.com/De4silva/ai-engineering-quotation-assistant/blob/bab23db5bc0d067f5a16e9d946940117f249b46a/app/assistant.py#L25-L39)
+- [app/assistant.py — שורות 29–43](https://github.com/De4silva/ai-engineering-quotation-assistant/blob/0b2fe308694b09ff3c52ca41d787ec1e61accde4/app/assistant.py#L29-L43)
 
-**מה לסמן:** סמן status בשורה 28, evidence בשורה 29 ואת model_validator בשורה 33. בשורות 35–38 נאכפת התאמה בין הסטטוס לראיות.
+**מה לסמן:** סמן status בשורה 32, evidence בשורה 33 ואת model_validator בשורה 37. בשורות 39–42 נאכפת התאמה בין הסטטוס לראיות.
 
 **מה לומר:** המודל חייב להחזיר מבנה קבוע: תשובה עם ראיות, או חוסר מידע עם סיבה. Pydantic דוחה שדות לא מוכרים ומצבים סותרים. זה לא מוכיח לבדו שהתוכן מדויק או מלא.
 
 קוד/תיעוד משלים:
 
-- [app/assistant.py:19–22 — מבנה ראיה: chunk_id וציטוט](https://github.com/De4silva/ai-engineering-quotation-assistant/blob/bab23db5bc0d067f5a16e9d946940117f249b46a/app/assistant.py#L19-L22)
+- [app/assistant.py:23–26 — מבנה ראיה: chunk_id וציטוט](https://github.com/De4silva/ai-engineering-quotation-assistant/blob/0b2fe308694b09ff3c52ca41d787ec1e61accde4/app/assistant.py#L23-L26)
 
 ### 05 — הפעלת הסוכן ומבנה התשובה
 
 דרישה: Mandatory 2 + 3
 
-- [app/assistant.py — שורות 184–196](https://github.com/De4silva/ai-engineering-quotation-assistant/blob/bab23db5bc0d067f5a16e9d946940117f249b46a/app/assistant.py#L184-L196)
+- [app/assistant.py — שורות 235–254](https://github.com/De4silva/ai-engineering-quotation-assistant/blob/0b2fe308694b09ff3c52ca41d787ec1e61accde4/app/assistant.py#L235-L254)
 
-**מה לסמן:** סמן create_agent בשורה 191, tools בשורה 192, ToolStrategy בשורה 193 ו־checked_result בשורה 196.
+**מה לסמן:** סמן create_agent בשורה 248, tools בשורה 249, ToolStrategy בשורה 251 ו־checked_result בשורה 254.
 
 **מה לומר:** כאן נוצר סוכן LangChain בפועל. הוא מקבל מודל, כלים, הנחיית מערכת ואסטרטגיית פלט מובנה. התוצאה עוברת בדיקה נוספת לפני שהיא מוחזרת למשתמש.
 
 קוד/תיעוד משלים:
 
-- [app/assistant.py:153–171 — הנחיית המערכת וגבולות הסמכות](https://github.com/De4silva/ai-engineering-quotation-assistant/blob/bab23db5bc0d067f5a16e9d946940117f249b46a/app/assistant.py#L153-L171)
+- [app/assistant.py:179–223 — הנחיית המערכת וגבולות הסמכות](https://github.com/De4silva/ai-engineering-quotation-assistant/blob/0b2fe308694b09ff3c52ca41d787ec1e61accde4/app/assistant.py#L179-L223)
 
 ### 06 — אינטגרציה חיצונית: העלאת PDF ל־Drive
 
@@ -233,7 +237,7 @@
 
 דרישה: Required README / handoff
 
-- [README.md — שורות 27–36](https://github.com/De4silva/ai-engineering-quotation-assistant/blob/bab23db5bc0d067f5a16e9d946940117f249b46a/README.md#L27-L36)
+- [README.md — שורות 35–44](https://github.com/De4silva/ai-engineering-quotation-assistant/blob/891fed24ce418e2e8c73b31d69a3e5809fab0cab/README.md#L35-L44)
 
 **מה לסמן:** פתח README במצב Preview ב־GitHub, ולא רק כתמונה. הצג Approved workflow ואז עבור לכותרות Architecture choices, Required deliverables ו־Setup instructions.
 
@@ -241,7 +245,7 @@
 
 קוד/תיעוד משלים:
 
-- [README.md:1–17 — הצגת הפרויקט ומצב הזמינות הנוכחי](https://github.com/De4silva/ai-engineering-quotation-assistant/blob/bab23db5bc0d067f5a16e9d946940117f249b46a/README.md#L1-L17)
+- [README.md:1–25 — הצגת הפרויקט ומצב הזמינות הנוכחי](https://github.com/De4silva/ai-engineering-quotation-assistant/blob/891fed24ce418e2e8c73b31d69a3e5809fab0cab/README.md#L1-L25)
 - [Documentation.md:1–118 — תיעוד רכיבים, הרצה, החלטות וקשיים](https://github.com/De4silva/ai-engineering-quotation-assistant/blob/bab23db5bc0d067f5a16e9d946940117f249b46a/Documentation.md#L1-L118)
 
 ### 15 — קשיים ובדיקות: עיגול והנחה חסרה
@@ -272,11 +276,13 @@
 
 דרישה: Grounded answers / server checks
 
-- [app/assistant.py — שורות 132–150](https://github.com/De4silva/ai-engineering-quotation-assistant/blob/bab23db5bc0d067f5a16e9d946940117f249b46a/app/assistant.py#L132-L150)
+- [app/assistant.py — שורות 138–176](https://github.com/De4silva/ai-engineering-quotation-assistant/blob/0b2fe308694b09ff3c52ca41d787ec1e61accde4/app/assistant.py#L138-L176)
 
-**מה לסמן:** סמן את excerpt not in source בשורה 141 ואת calculation(self.quote) בשורה 148. כך אפשר להסביר את ההפרדה בין ידע סמנטי לחישוב כספי.
+**מה לסמן:** סמן את excerpt not in source בשורות 146 ו־164 ואת calculation(self.quote) בשורה 171. בשורות 148–149 מופעל תחילה הגבול לבקשות מזוהות לחישוב הנדסי. בשורות 150–157 רואים שכלל שמחזיר תשובה אינו מוחק סיבת חוסר מידע מהותית ואינו מחליף תשובה קיימת עם ראיות. כך אפשר להסביר את ההפרדה בין ידע סמנטי לחישוב כספי.
 
 **מה לומר:** גם אחרי פלט מובנה השרת בודק שהכלים נקראו ושהציטוט מופיע במקור שנשלף. הסכומים מצורפים מחישוב השרת. עדיין נדרשת בדיקת רלוונטיות; התאמה מילולית אינה מוכיחה תשובה מלאה.
+
+עדכון גבולות העוזר: בסקירה נמצאה תשובה שהתייחסה להנחה אך התעלמה מבקשה למרווחי עיגון באתר. בגרסת `source-bound-v4` נוסף [כלל מצומצם לבקשות לכמויות הנדסיות](https://github.com/De4silva/ai-engineering-quotation-assistant/blob/0b2fe308694b09ff3c52ca41d787ec1e61accde4/app/answer_policy.py#L52-L64): בניסוחים מזוהים בעברית ובאנגלית מוחזר צורך בשיקול דעת הנדסי גם אם המודל בחר ציטוט מדיניות תקין. שאלות על יכולות העוזר ותכולת שירות נשארות במסלול הרגיל. זהו תיאור מנגנון הקוד, לא הצהרת הצלחה של ריצה חיה חדשה; צילומי ההדמיה המקוריים היסטוריים.
 
 ### 18 — מניעת ייצוא כפול: שימוש חוזר בקובץ
 
@@ -295,3 +301,4 @@
 ## עדכון למשפט על קשיי החיבור
 
 אפשר לומר: ״היה פער בין סיסמת המסד לבין הערך בפריסה. בדקתי חיבור אמיתי, סנכרנתי את הסוד וביצעתי שוב את התהליך בשני התפקידים. לאחר חידוש Gemini התקבלה גם שגיאת זמן המתנה אחת; בדיקה חוזרת הצליחה, ובאפליקציה בדקתי תשובה עם מקור וסירוב לשאלה הנדסית ללא מידע.״ אין לטעון שהוכחה הסיבה הפנימית לתקלה הזמנית אצל הספק. חידוש Drive ובדיקתו הושלמו; חלון הבדיקה, ההקלטה והמסירה הפרטית עדיין פתוחים.
+
