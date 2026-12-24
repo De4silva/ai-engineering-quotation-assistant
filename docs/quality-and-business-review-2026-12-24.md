@@ -1,5 +1,7 @@
 # Assistant quality and business review — 2026-12-24
 
+> Latest closure: source-bound-v2 policy and shared provider recovery were implemented and deployed. The separate stabilized development run completed 24/24 expected checks with 12/12 repeated status/reason/document signatures consistent. See [current closure and PDF-access gate](assistant-stability-closure.md). Sections below preserve earlier v1/v2 evidence and release checkpoints; they are not overwritten by later success.
+
 ## Implemented changes
 
 - Clarify policy questions versus requests to execute an action, in Hebrew and English. Missing pricing must not prevent an exact-source policy explanation or implicitly become zero.
