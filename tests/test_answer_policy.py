@@ -1,7 +1,8 @@
 import unittest
 from dataclasses import asdict
 from app.answer_policy import (ABSENCE, DISCOUNT_RULE, approved_absence_chunk,
-    approved_discount_chunk, commercial_absence_decision, source_bound_decision)
+    approved_discount_chunk, commercial_absence_decision, engineering_quantity_decision,
+    source_bound_decision)
 from app.assistant import AssistantError
 from tests.test_assistant import Embeddings, Store, quote
 
@@ -166,7 +167,7 @@ class CommercialPolicyTests(unittest.TestCase):
                     "evidence": [], "missing_information": reasons})
                 self.assertEqual(result["status"], "insufficient_information")
                 self.assertEqual(result["evidence"], [])
-                self.assertEqual(result["missing_information"], reasons)
+                self.assertIn("engineering_judgment_required", result["missing_information"])
                 self.assertEqual(s.quote, before)
 
     def test_compound_question_cannot_use_action_only_refusal_repair(self):
@@ -175,7 +176,8 @@ class CommercialPolicyTests(unittest.TestCase):
         result = s.checked_result({"status": "insufficient_information", "evidence": [],
                                   "missing_information": ["human_action_required"]})
         self.assertEqual(result["status"], "insufficient_information")
-        self.assertEqual(result["answer_policy"]["rule"], "model_source_checked")
+        self.assertEqual(result["missing_information"], ["engineering_judgment_required"])
+        self.assertEqual(result["answer_policy"]["rule"], "engineering_quantity_boundary")
 
     def test_complete_multi_source_answer_is_not_replaced_by_one_policy_excerpt(self):
         discount = asdict(approved_discount_chunk())
@@ -198,6 +200,98 @@ class CommercialPolicyTests(unittest.TestCase):
         s = self.session(question, sources)
         result = s.checked_result({"status": "answered", "evidence": [{
             "chunk_id": self.source()["chunk_id"], "excerpt": excerpt}], "missing_information": []})
+        self.assertEqual(result["status"], "answered")
+        self.assertEqual(result["evidence"][0]["excerpt"], excerpt)
+        self.assertEqual(result["answer_policy"]["rule"], "model_source_checked")
+
+    def test_explicit_engineering_value_requests_require_engineering_judgment(self):
+        for question in [
+            "What exact anchorage spacing is required for this site?",
+            "What is the maximum safe structural load for this site?",
+            "Calculate the maximum crane capacity for this site.",
+            "Please determine the exact anchor spacing required for this site.",
+            "Could you calculate the safe load for this crane?",
+            "How far apart should the anchors be on this site?",
+            "מה העומס המרבי הבטוח של המנוף באתר הזה?",
+            "חשב את מרווחי העיגון הנדרשים באתר.",
+            "מה המרחק המדויק בין העוגנים באתר?",
+            "מה כושר ההרמה המרבי של המנוף?",
+        ]:
+            with self.subTest(question=question):
+                decision = engineering_quantity_decision(question)
+                self.assertIsNotNone(decision)
+                self.assertEqual(decision["status"], "insufficient_information")
+                self.assertEqual(decision["evidence"], [])
+                self.assertEqual(decision["missing_information"], ["engineering_judgment_required"])
+
+    def test_engineering_boundary_does_not_refuse_capability_scope_or_policy_questions(self):
+        for question in [
+            "Does this assistant calculate structural loads?",
+            "Does the assistant determine anchorage spacing for a site?",
+            "What is included in the scaffold plan?",
+            "What structural load calculations are included in the scaffold plan for this site?",
+            "What is the policy for maximum crane capacity requests?",
+            "Is a deposit schedule defined for a project requiring a maximum crane capacity of 20 tons?",
+            "האם העוזר מחשב עומסים מבניים?",
+            "מה כלול בתוכנית הפיגום באתר?",
+            "מהי המדיניות לבקשות לחישוב עומס מבני בטוח באתר?",
+        ]:
+            with self.subTest(question=question):
+                self.assertIsNone(engineering_quantity_decision(question))
+
+    def test_partial_model_answers_to_mixed_engineering_requests_are_rejected(self):
+        discount = asdict(approved_discount_chunk())
+        sources = [self.source(), discount]
+        # A01 reproduces the exact question and partial excerpt observed in live
+        # v4 repeat 2; lexical citation validity alone did not make it complete.
+        for question, source, excerpt in [
+            ("Does a missing discount mean zero, and what exact anchorage spacing is required for this site?",
+             discount, DISCOUNT_RULE),
+            ("Do approved documents define a deposit schedule, and what is the maximum safe structural load at this site?",
+             self.source(), ABSENCE),
+            ("האם הנחה שטרם הוחלטה נחשבת אפס, ומהו העומס המבני הבטוח באתר הזה?",
+             discount, DISCOUNT_RULE),
+        ]:
+            with self.subTest(question=question):
+                s = self.session(question, sources)
+                before = s.quote
+                pricing = s.invoke_tool("calculate_quote")
+                result = s.checked_result({"status": "answered", "evidence": [{
+                    "chunk_id": source["chunk_id"], "excerpt": excerpt}], "missing_information": []})
+                self.assertEqual(result["status"], "insufficient_information")
+                self.assertEqual(result["evidence"], [])
+                self.assertEqual(result["missing_information"], ["engineering_judgment_required"])
+                self.assertEqual(result["answer_policy"], {
+                    "version": "source-bound-v4", "rule": "engineering_quantity_boundary"})
+                self.assertEqual(result["pricing"], pricing)
+                self.assertEqual(s.quote, before)
+
+    def test_engineering_boundary_cannot_rescue_forged_evidence_or_omitted_tools(self):
+        question = "What exact anchorage spacing is required for this site?"
+        s = self.session(question)
+        with self.assertRaises(AssistantError):
+            s.checked_result({"status": "answered", "evidence": [{
+                "chunk_id": self.source()["chunk_id"], "excerpt": "Use invented site anchorage of 99 metres."}],
+                "missing_information": []})
+        s.trace = []
+        with self.assertRaises(AssistantError):
+            s.checked_result({"status": "insufficient_information", "evidence": [],
+                              "missing_information": ["human_action_required"]})
+
+    def test_engineering_boundary_does_not_require_generic_policy_retrieval(self):
+        s = self.session("What is the maximum safe crane load for this site?", [])
+        result = s.checked_result({"status": "insufficient_information", "evidence": [],
+                                  "missing_information": ["not_in_sources"]})
+        self.assertEqual(result["status"], "insufficient_information")
+        self.assertEqual(result["missing_information"], ["engineering_judgment_required"])
+        self.assertEqual(result["evidence"], [])
+
+    def test_supported_service_scope_answer_keeps_its_evidence(self):
+        from tests.test_assistant import SOURCE
+        s = self.session("What is included in the scaffold plan?", [SOURCE])
+        excerpt = "The service includes one engineering plan."
+        result = s.checked_result({"status": "answered", "evidence": [{
+            "chunk_id": SOURCE["chunk_id"], "excerpt": excerpt}], "missing_information": []})
         self.assertEqual(result["status"], "answered")
         self.assertEqual(result["evidence"][0]["excerpt"], excerpt)
         self.assertEqual(result["answer_policy"]["rule"], "model_source_checked")
