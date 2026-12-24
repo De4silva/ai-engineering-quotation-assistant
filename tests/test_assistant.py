@@ -104,6 +104,32 @@ class AssistantTests(unittest.TestCase):
         self.assertFalse(calculation(q)["available"])
         self.assertIn("discount:safety", validation(q)["missing_fields"])
 
+    def test_grounded_policy_answer_does_not_resolve_missing_discount(self):
+        from app.knowledge import chunk_document, load_sources
+        policy = next(d for d in load_sources() if d.document_id == "policy-discounts")
+        chunk = chunk_document(policy)[0]
+        source = {"chunk_id": chunk.chunk_id, "document_id": chunk.document_id,
+            "version": chunk.version, "title": chunk.title, "section": chunk.section,
+            "text": chunk.text}
+        class PolicyStore(Store):
+            def search(self, vector, scopes):
+                return [source]
+        model = scripted_answer()
+        model.responses[1] = AIMessage(content="", tool_calls=[{
+            "name": "GroundedDraft", "id": "policy-answer", "args": {
+                "status": "answered", "evidence": [{"chunk_id": chunk.chunk_id,
+                "excerpt": "Missing means undecided and must never become zero automatically."}],
+                "missing_information": []}}])
+        q = quote("DEMO-005")
+        before = q
+        result = run_assistant(q, "Does an undecided discount count as zero?", None,
+            model=model, store=PolicyStore(), embedder=Embeddings())
+        self.assertEqual(result["status"], "answered")
+        self.assertFalse(result["pricing"]["available"])
+        self.assertIn("discount:safety", result["validation"]["missing_fields"])
+        self.assertTrue(any(line.discount is None for line in q.lines))
+        self.assertEqual(q, before)
+
     def test_repeated_retrieval_cached_and_budget_bounded(self):
         s = self.session()
         for _ in range(8):

@@ -122,7 +122,7 @@ async function show(id){
       for(const evidence of result.evidence){
         output.append(el("blockquote",evidence.excerpt),el("p","Source: "+evidence.title+" · "+evidence.version+" · "+evidence.section+" · "+evidence.chunk_id.slice(0,12)));
       }
-      if(result.missing_information.length)output.append(el("p","Needs clarification: "+result.missing_information.map(x=>({not_in_sources:"More approved source information",engineering_judgment_required:"Engineering review",customer_decision_required:"Customer decision",human_action_required:"An authorized person must perform this action"}[x])).join(", ")));
+      if(result.missing_information.length)output.append(el("p","Needs clarification: "+result.missing_information.map(x=>({not_in_sources:"The requested information is not defined in the approved sources",engineering_judgment_required:"Engineering review is required for site-specific values",customer_decision_required:"An explicit customer or administration decision is required",human_action_required:"An authorized person must perform the requested action; this assistant is read-only"}[x])).join("; ")));
       if(result.pricing.available)output.append(el("p","Saved quotation: subtotal "+result.pricing.subtotal+" · VAT "+result.pricing.vat_amount+" · total "+result.pricing.total+" "+result.pricing.currency));
       if(result.validation.missing_fields.length)output.append(el("p","Missing fields: "+result.validation.missing_fields.join(", ")));
       output.append(el("p",result.warning),el("p","Checks completed: "+result.tool_trace.map(t=>({retrieve_service_knowledge:"Knowledge search",get_pricing_context:"Saved pricing",calculate_quote:"Price calculation",validate_quote:"Completeness check"}[t.tool])).join(", ")));

@@ -10,7 +10,7 @@ from fastapi.testclient import TestClient
 from app.catalog import Selection, load_demo_catalog
 from app.document_content import DocumentError, DocumentLine, validate_document
 from app.workflow import Actor, Role, QuoteWorkflow, QuoteRevision, WorkflowError
-from app.pdf_document import render_document
+from app.pdf_document import quantity_text, render_document
 from app.main import app
 from app.auth import current_actor
 from app.quotation_api import repository
@@ -83,6 +83,28 @@ class DocumentTests(unittest.TestCase):
             for font in fonts.values()))
         self.assertGreaterEqual(len(reader.pages),1)
         self.assertEqual(q,self.flow.get(q.quote_id))
+
+    def test_customer_quantity_labels_distinguish_plans_visits_and_hours(self):
+        q = self.flow.create(ENGINEER, "DEMO-001", "Units", "Demo Site", (
+            Selection("SCF-001", D("2")), Selection("CON-004", D("1")),
+            Selection("CON-001", D("1.5"))))
+        self.assertEqual([quantity_text(line) for line in q.lines],
+                         ["2 תכניות", "1 ביקור", "1.5 שעות"])
+        self.flow.submit(ADMIN, q.quote_id, 1)
+        q = self.flow.approve(ENGINEER, q.quote_id, 1)
+        reader = PdfReader(BytesIO(render_document(q, draft=False)))
+        text = "\n".join(page.extract_text() for page in reader.pages)
+        for code in ("SCF-001", "CON-004", "CON-001"):
+            self.assertIn(code, text)
+        self.assertIn(format(q.totals().total, ".2f"), text)
+
+    def test_every_catalog_service_has_reviewed_document_content_and_known_unit(self):
+        catalog = load_demo_catalog()
+        for service in catalog.services:
+            q = self.flow.create(ENGINEER, "DEMO-001", "Catalog scope", "Demo Site",
+                                 (Selection(service.code, D("1")),))
+            validate_document(q.document, q.lines)
+            self.assertTrue(quantity_text(q.lines[0]).startswith("1 "))
 
     def test_missing_discount_allows_draft_but_blocks_final(self):
         q=self.flow.create(ENGINEER,"DEMO-005","Missing decision","Demo",
