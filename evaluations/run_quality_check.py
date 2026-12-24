@@ -13,6 +13,7 @@ from app.assistant import AssistantError, CHAT_MODEL, SYSTEM_PROMPT, calculation
 from app.catalog import Selection, load_demo_catalog
 from app.database import PostgresRepository
 from app.workflow import Actor, Role, QuoteWorkflow
+from app.answer_policy import POLICY_VERSION
 from evaluations.run_benchmark import corpus_guard, failure_category, git
 
 
@@ -37,7 +38,9 @@ def evaluate_case(case, repo, *, run=run_assistant):
             "reason_matches": set(row["expected_reasons"]) <= set(result["missing_information"]),
             "pricing_matches": result["pricing"] == calculation(quote)})
     except AssistantError as exc:
-        row.update({"completed": False, "failure_category": failure_category(exc),
+        category = getattr(exc, "category", "unverified_response")
+        row.update({"completed": False, "failure_category": category if category != "unverified_response" else failure_category(exc),
+            "provider_retry_count": getattr(exc, "retry_count", 0),
             "status_matches": False, "expected_sources_cited": False,
             "reason_matches": False, "pricing_matches": False})
     row["elapsed_seconds"] = round(time.monotonic() - started, 2)
@@ -49,9 +52,14 @@ def main():
     parser.add_argument("--dataset", default="evaluations/quality-cases-v2.json")
     parser.add_argument("--output", required=True)
     parser.add_argument("--pause", type=float, default=15)
+    parser.add_argument("--repeats", type=int, default=1)
+    parser.add_argument("--continue-provider-errors", action="store_true",
+        help="Record each distinct planned case/repeat after provider failure; never retry an attempt")
     args = parser.parse_args()
     if not 0 <= args.pause <= 60:
         parser.error("Pause must be between zero and sixty seconds")
+    if not 1 <= args.repeats <= 3:
+        parser.error("Use one to three labelled repeats")
     output = Path(args.output)
     if output.exists():
         parser.error("Output exists; preserve it and use a new filename")
@@ -68,30 +76,47 @@ def main():
         "dataset_sha256": hashlib.sha256(raw).hexdigest(),
         "corpus_manifest_sha256": corpus_guard(repo),
         "started_at": datetime.now(timezone.utc).isoformat(), "cases": [],
-        "held_out": False, "tuned_after_v1_review": True, "independent_review": "pending"}
-    for case in cases:
+        "held_out": False, "tuned_after_v1_review": True, "independent_review": "pending",
+        "answer_policy_version": POLICY_VERSION, "repeats": args.repeats,
+        "continue_provider_errors": args.continue_provider_errors}
+    planned = [(case, repeat) for repeat in range(1, args.repeats + 1) for case in cases]
+    for case, repeat in planned:
         row = evaluate_case(case, repo)
+        row["repeat"] = repeat
         report["cases"].append(row)
-        stop = row.get("failure_category", "").startswith("provider_")
+        failure = row.get("failure_category", "")
+        stop = failure.startswith("provider_") and (not args.continue_provider_errors or
+            failure not in {"provider_availability", "provider_network", "provider_deadline"})
         rows = report["cases"]
-        report["summary"] = {"planned": len(cases), "attempted": len(rows),
+        report["summary"] = {"planned": len(planned), "attempted": len(rows),
             "completed": sum(r["completed"] for r in rows),
             **{key: sum(r[key] for r in rows) for key in (
                 "status_matches", "expected_sources_cited", "reason_matches", "pricing_matches")},
             "semantic_accuracy_established": False}
-        report["finished"] = len(rows) == len(cases)
+        report["summary"]["provider_failures"] = sum(r.get("failure_category", "").startswith("provider_") for r in rows)
+        report["summary"]["all_expected_checks"] = sum(all(r[k] for k in (
+            "completed", "status_matches", "expected_sources_cited", "reason_matches", "pricing_matches")) for r in rows)
+        repeated = [[r for r in rows if r["id"] == c["id"] and r["completed"]] for c in cases]
+        assessed = [rs for rs in repeated if args.repeats > 1 and len(rs) == args.repeats]
+        def signature(r):
+            a = r["result"]
+            return (a["status"], tuple(sorted(a["missing_information"])),
+                    tuple(sorted({e["document_id"] for e in a["evidence"]})))
+        report["summary"]["repeated_cases_assessed"] = len(assessed)
+        report["summary"]["repeated_cases_consistent"] = sum(len({signature(r) for r in rs}) == 1 for rs in assessed)
+        report["finished"] = len(rows) == len(planned)
         report["stopped_for_provider"] = stop
         report["updated_at"] = datetime.now(timezone.utc).isoformat()
         output.parent.mkdir(parents=True, exist_ok=True)
         temporary = output.with_suffix(output.suffix + ".tmp")
         temporary.write_text(json.dumps(report, ensure_ascii=False, indent=2))
         temporary.replace(output)
-        print(json.dumps({"id": row["id"], "completed": row["completed"],
+        print(json.dumps({"id": row["id"], "repeat": repeat, "completed": row["completed"],
             "status_matches": row["status_matches"], "reason_matches": row["reason_matches"],
             "failure_category": row.get("failure_category")}), flush=True)
         if stop:
             break  # Preserve failed attempt, without an automatic retry/quota loop.
-        if len(rows) < len(cases):
+        if len(rows) < len(planned):
             time.sleep(args.pause)
 
 

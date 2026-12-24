@@ -6,6 +6,8 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from app.knowledge import GeminiEmbedder, KnowledgeStore
 from app.pricing import PricingError
 from app.workflow import QuoteRevision
+from app.answer_policy import POLICY_VERSION, commercial_absence_decision
+from app.provider_resilience import ProviderBudget, provider_category
 
 CHAT_MODEL = "gemini-3.1-flash-lite"
 REQUIRED_TOOLS = {"retrieve_service_knowledge", "get_pricing_context",
@@ -13,7 +15,9 @@ REQUIRED_TOOLS = {"retrieve_service_knowledge", "get_pricing_context",
 
 
 class AssistantError(RuntimeError):
-    pass
+    def __init__(self, message, *, category="unverified_response", retry_count=0):
+        super().__init__(message)
+        self.category, self.retry_count = category, retry_count
 
 
 class Evidence(BaseModel):
@@ -72,15 +76,17 @@ def validation(quote: QuoteRevision) -> dict:
 
 class AssistantSession:
     """Tools accept no model-supplied IDs, prices, roles, quantities, or SQL."""
-    def __init__(self, quote, question, store, embedder):
+    def __init__(self, quote, question, store, embedder, budget=None):
         self.quote, self.question = quote, question
         self.store, self.embedder = store, embedder
         self.sources = []
         self.trace = []
         self.cache = {}
         self.lock = Lock()
+        self.budget = budget if budget is not None else ProviderBudget()
 
     def invoke_tool(self, name):
+        self.budget.check()
         with self.lock:
             if len(self.trace) >= 8:
                 raise AssistantError("Tool budget exceeded")
@@ -134,6 +140,14 @@ class AssistantSession:
         if not REQUIRED_TOOLS <= {x["tool"] for x in self.trace}:
             raise AssistantError("Agent omitted required tools")
         sources = {s["chunk_id"]: s for s in self.sources}
+        # Validate the model's original citations before applying a domain rule.
+        for evidence in draft.evidence:
+            source = sources.get(evidence.chunk_id)
+            if source is None or evidence.excerpt not in source["text"]:
+                raise AssistantError("Generated evidence did not match retrieved source")
+        decision = commercial_absence_decision(self.question, self.sources)
+        if decision:
+            draft = GroundedDraft.model_validate({k: v for k, v in decision.items() if k != "rule"})
         used = []
         for evidence in draft.evidence:
             source = sources.get(evidence.chunk_id)
@@ -147,6 +161,9 @@ class AssistantSession:
                 "missing_information": draft.missing_information,
                 "pricing": calculation(self.quote), "validation": validation(self.quote),
                 "tool_trace": self.trace, "synthetic_demo": True, "read_only": True,
+                "answer_policy": {"version": POLICY_VERSION,
+                    "rule": decision["rule"] if decision else "model_source_checked"},
+                "provider_retry_count": self.budget.retries,
                 "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."}
 
 
@@ -203,24 +220,39 @@ def make_model():
         raise AssistantError("GEMINI_API_KEY is not configured")
     from langchain_google_genai import ChatGoogleGenerativeAI
     return ChatGoogleGenerativeAI(model=CHAT_MODEL, api_key=key, vertexai=False,
-        thinking_level="low", max_tokens=4096, timeout=30, max_retries=0)
+        thinking_level="low", max_tokens=4096, timeout=25, max_retries=1)
 
 
 def run_assistant(quote, question, repository, *, model=None, store=None, embedder=None):
     from langchain.agents import create_agent
     from langchain.agents.structured_output import ToolStrategy
-    session = AssistantSession(quote, question,
-        store if store is not None else KnowledgeStore(repository),
-        embedder if embedder is not None else GeminiEmbedder())
+    from langchain.agents.middleware import wrap_model_call
+    budget = ProviderBudget()
+    @wrap_model_call
+    def bounded_provider_call(request, handler):
+        return budget.run(lambda: handler(request))
+
     try:
+        session = AssistantSession(quote, question,
+            store if store is not None else KnowledgeStore(repository),
+            embedder if embedder is not None else GeminiEmbedder(budget=budget), budget)
         agent = create_agent(model=model if model is not None else make_model(),
             tools=session.tools(), system_prompt=SYSTEM_PROMPT,
+            middleware=[bounded_provider_call],
             response_format=ToolStrategy(GroundedDraft, handle_errors=True))
         state = agent.invoke({"messages": [{"role": "user", "content": question}]},
                              config={"recursion_limit": 12})
         return session.checked_result(state["structured_response"])
     except AssistantError:
         raise
-    except Exception:
+    except Exception as exc:
         # Provider diagnostics can contain prompts or credentials; never expose them.
-        raise AssistantError("Assistant could not produce a verified response; no quotation was changed") from None
+        category = provider_category(exc)
+        message = {"provider_rate_limit": "Assistant provider quota is unavailable; retry later",
+            "provider_access": "Assistant provider configuration needs owner review",
+            "provider_network": "Assistant provider connection failed; retry later",
+            "provider_availability": "Assistant provider is temporarily unavailable; retry later",
+            "provider_deadline": "Assistant request exceeded its time budget; retry later"}.get(
+                category, "Assistant could not produce a verified response")
+        raise AssistantError(message + "; no quotation was changed",
+            category=category, retry_count=budget.retries) from None

@@ -14,7 +14,9 @@ DIMENSIONS = 768
 
 
 class KnowledgeError(RuntimeError):
-    pass
+    def __init__(self, message, *, code=None):
+        super().__init__(message)
+        self.code = code
 
 
 class SourceDocument(BaseModel):
@@ -99,11 +101,12 @@ def vector_literal(values) -> str:
 
 class GeminiEmbedder:
     """One bounded request per text. Keys are headers, never URL parameters."""
-    def __init__(self, api_key: str | None = None, transport=None):
+    def __init__(self, api_key: str | None = None, transport=None, *, budget=None):
         self.key = api_key if api_key is not None else os.getenv("GEMINI_API_KEY", "")
         if not self.key:
             raise KnowledgeError("GEMINI_API_KEY is not configured")
         self.transport = transport
+        self.budget = budget
 
     def embed(self, text: str, *, query=False) -> list[float]:
         if not text.strip() or len(text) > 20000:
@@ -112,15 +115,18 @@ class GeminiEmbedder:
                 "content": {"parts": [{"text": text}]},
                 "taskType": "RETRIEVAL_QUERY" if query else "RETRIEVAL_DOCUMENT",
                 "outputDimensionality": DIMENSIONS}
-        try:
-            with httpx.Client(transport=self.transport, timeout=20) as client:
+        def request():
+            with httpx.Client(transport=self.transport, timeout=15) as client:
                 response = client.post(
                     "https://generativelanguage.googleapis.com/v1beta/models/"
                     + EMBEDDING_MODEL + ":embedContent",
                     headers={"x-goog-api-key": self.key}, json=body)
             if response.status_code != 200:
-                raise KnowledgeError(f"Embedding provider returned status {response.status_code}")
+                raise KnowledgeError(f"Embedding provider returned status {response.status_code}",
+                                     code=response.status_code)
             return normalize_vector(response.json()["embedding"]["values"])
+        try:
+            return self.budget.run(request) if self.budget is not None else request()
         except (httpx.HTTPError, KeyError, TypeError, ValueError):
             raise KnowledgeError("Embedding service failed or returned invalid data") from None
 
