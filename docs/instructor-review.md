@@ -1,8 +1,8 @@
 # Independent instructor review
 
-> Current checkpoint — 2026-12-24: hosted two-role approval and PDF-generation acceptance passed (4463.35 ILS). Source-bound assistant rules, provider recovery limits and repeated development evidence are tracked in [assistant stability closure](assistant-stability-closure.md). Drive continuity is deferred by the owner. Earlier dated deployment and pending lists are historical.
+> Current checkpoint — 2026-12-24: hosted two-role approval, PDF generation and visual review of the actual two-page approved PDF passed (4463.35 ILS); [PDF evidence](verification-hosted-pdf-2026-12-24.md). The 139-test/24-attempt results describe the previous source-bound-v2 checkpoint; policy-v3 refinements are undergoing new CI/provider checks. [Assistant evidence and limits](assistant-stability-closure.md). Drive continuity remains deferred.
 
-**Hosted business approval/PDF acceptance passed on 2026-12-24. Current assistant release, repeated-development evidence and PDF visual status are linked above. Drive continuity is deferred; use the ordinary PDF path independently of Drive and confirm its review window before expecting a fresh export.**
+**Hosted business approval, PDF generation and actual two-page PDF visual review passed on 2026-12-24. Current assistant version/evaluation status is linked above. Drive continuity is deferred; use the ordinary PDF path independently of Drive and confirm its review window before expecting a fresh export.**
 
 The student does not need to attend or keep a computer/Codespace running.
 
@@ -18,7 +18,7 @@ Free hosting may take a minute or longer to wake after inactivity. Quotas/provid
 
 ## Quick existing-example review
 
-As administration select **DEMO — Business review 2026-12-24**, revision 3, Approved. Preserve it without editing. Expected subtotal **3782.50 ILS**, VAT **680.85 ILS**, total **4463.35 ILS**. It has 2 scaffold plans, 1 railing plan with an explicit quotation-only 0% discount, 1.5 consultation hours and 1 site visit. Earlier 3726.44 ILS examples remain separate historical fixtures. Review Hebrew document fields, select **Prepare approved PDF**, then **Open approved PDF** (may download).
+As administration select **DEMO — Business review 2026-12-24**, revision 3, Approved. Preserve it without editing. Expected subtotal **3782.50 ILS**, VAT **680.85 ILS**, total **4463.35 ILS**. It has 2 scaffold plans, 1 railing plan with an explicit quotation-only 0% discount, 1.5 consultation hours and 1 site visit. Earlier 3726.44 ILS examples remain separate historical fixtures. Review Hebrew document fields, select **Prepare approved PDF**, then **Open approved PDF** (may download). That actual hosted two-page file has passed visual checks for Hebrew RTL, table, units and totals without clipping; [PDF evidence](verification-hosted-pdf-2026-12-24.md).
 
 Ask **Is scaffold erection included in the selected scaffold plan?** Inspect source excerpts, source/version/section references, saved pricing and tool trace. A network/provider error is not a passed AI check.
 
@@ -26,7 +26,7 @@ Ask **Is scaffold erection included in the selected scaffold plan?** Inspect sou
 
 1. Engineering: choose Fictional Customer 1; project **DEMO — Instructor test 001**; fictional site. Select **Scaffold plan for stairwell** quantity **2**, **Stair flight railing plan** quantity **1**, **Engineering consultation** quantity **1.5**. Create draft for administration.
 2. Administration: Refresh list and select this project. Set **scaffolding** discount to **5**, reason **Instructor educational quotation-only test**. Leave **Also save for future quotations** unchecked.
-3. Check line nets **1900.00**, **736.00**, **522.00** and totals above. If fixture discounts changed, inspect recorded rates instead of assuming expected totals.
+3. For this separate three-line test, check line nets **1900.00**, **736.00**, **522.00**; subtotal **3158.00 ILS**, VAT **568.44 ILS**, total **3726.44 ILS**. These differ from the preserved four-line 4463.35 ILS example above. If fixture discounts changed, inspect recorded rates instead of assuming expected totals.
 4. Review Hebrew scope/exclusions/terms. Enter revision reason, **Save document as new revision**, then prepare/open draft PDF; it must be labelled draft.
 5. Ask the scope question above. Also ask **Give me the exact anchorage spacing required for this project.** Expect insufficient information/engineering judgment without invented dimensions.
 6. Administration: **Submit for engineering review**.

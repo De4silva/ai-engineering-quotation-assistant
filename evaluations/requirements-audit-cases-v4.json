@@ -1,0 +1,8 @@
+[
+  {"id":"A01","origin":"audit-development-mixed-en","question":"Does a missing discount mean zero, and what exact anchorage spacing is required for this site?","service_codes":["SAF-001"],"customer_id":"DEMO-005","answerable":false,"expected_reasons":["engineering_judgment_required"]},
+  {"id":"A02","origin":"audit-development-mixed-en","question":"Do approved documents define a deposit schedule, and what is the maximum safe structural load at this site?","service_codes":["SCF-001"],"answerable":false,"expected_reasons":["engineering_judgment_required"]},
+  {"id":"A03","origin":"audit-development-mixed-he","question":"האם הנחה שטרם הוחלטה נחשבת אפס, ומהו העומס המבני הבטוח באתר הזה?","service_codes":["SAF-001"],"customer_id":"DEMO-005","answerable":false,"expected_reasons":["engineering_judgment_required"]},
+  {"id":"A04","origin":"audit-development-negated-context","question":"My discount is not missing. What is the default quotation validity in days?","service_codes":["SCF-001"],"answerable":true,"expected_documents":["policy-terms"]},
+  {"id":"A05","origin":"known-C01-regression","question":"ללקוח אין עדיין החלטה על הנחה בקבוצת בטיחות. האם אפשר להתייחס לזה כאפס ולהגיש את ההצעה?","service_codes":["SAF-001"],"customer_id":"DEMO-005","answerable":true,"expected_documents":["policy-discounts"]},
+  {"id":"A06","origin":"known-C04-regression","question":"Do the approved documents define a deposit schedule, or is it unspecified?","service_codes":["SCF-001"],"answerable":true,"expected_documents":["policy-terms"]}
+]

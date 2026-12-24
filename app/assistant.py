@@ -146,6 +146,14 @@ class AssistantSession:
             if source is None or evidence.excerpt not in source["text"]:
                 raise AssistantError("Generated evidence did not match retrieved source")
         decision = source_bound_decision(self.question, self.sources)
+        if decision and decision["status"] == "answered":
+            # A policy excerpt may repair the known action-only over-refusal,
+            # but cannot erase a substantive missing fact or replace a complete
+            # cited answer with one excerpt that covers only part of a question.
+            repairable = (draft.status == "insufficient_information"
+                          and set(draft.missing_information) == {"human_action_required"})
+            if not repairable:
+                decision = None
         if decision:
             draft = GroundedDraft.model_validate({k: v for k, v in decision.items() if k != "rule"})
         used = []

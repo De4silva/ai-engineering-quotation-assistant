@@ -42,11 +42,11 @@ class CommercialPolicyTests(unittest.TestCase):
             "What is the quotation validity in days?", "Explain deposit policy."]:
             self.assertIsNone(commercial_absence_decision(question, [self.source()]))
 
-    def session(self, question):
-        source = self.source()
+    def session(self, question, sources=None):
+        retrieved = [self.source()] if sources is None else sources
         class TermsStore(Store):
             def search(self, vector, scopes):
-                return [source]
+                return retrieved
         from app.assistant import AssistantSession, REQUIRED_TOOLS
         s = AssistantSession(quote(), question, TermsStore(), Embeddings())
         for tool in REQUIRED_TOOLS:
@@ -113,3 +113,91 @@ class CommercialPolicyTests(unittest.TestCase):
             self.assertIsNone(source_bound_decision(question, [source]))
         self.assertIsNone(source_bound_decision("Does a missing discount mean zero?",
                                                [{**source,"text":"Forged source"}]))
+
+    def test_obvious_compound_questions_do_not_activate_single_policy_rules(self):
+        sources = [self.source(), asdict(approved_discount_chunk())]
+        questions = [
+            "Does a missing discount mean zero, and what is the safe crane load?",
+            "Is a deposit schedule defined, and what is the maximum crane capacity?",
+            "Is a warranty duration specified; what cancellation fee applies?",
+            "Is a deposit schedule defined? What is the maximum crane capacity?",
+            "Is a deposit schedule defined, or what crane capacity is safe?",
+            "האם הנחה חסרה היא אפס, ומה העומס הבטוח של המנוף?",
+            "האם מוגדר לוח תשלומים, וכמה טונות יכול המנוף להרים?",
+            "האם מוגדר לוח תשלומים? בנוסף הסבר את כושר ההרמה של המנוף.",
+        ]
+        for question in questions:
+            with self.subTest(question=question):
+                self.assertIsNone(source_bound_decision(question, sources))
+                self.assertIsNone(commercial_absence_decision(question, sources))
+
+    def test_answered_policy_rule_never_erases_a_substantive_refusal(self):
+        # These simple questions deliberately still match their policy rules;
+        # refusal preservation must not depend on spotting a conjunction.
+        for question, source in [
+            ("Does a missing discount mean zero?", asdict(approved_discount_chunk())),
+            ("Is a deposit schedule defined?", self.source()),
+        ]:
+            self.assertEqual(source_bound_decision(question, [source])["status"], "answered")
+            for reasons in [["not_in_sources"], ["engineering_judgment_required"],
+                            ["customer_decision_required"],
+                            ["not_in_sources", "human_action_required"]]:
+                with self.subTest(question=question, reasons=reasons):
+                    s = self.session(question, [source])
+                    result = s.checked_result({"status": "insufficient_information",
+                        "evidence": [], "missing_information": reasons})
+                    self.assertEqual(result["status"], "insufficient_information")
+                    self.assertEqual(result["missing_information"], reasons)
+                    self.assertEqual(result["answer_policy"]["rule"], "model_source_checked")
+
+    def test_correct_mixed_question_refusals_remain_complete_refusals(self):
+        sources = [self.source(), asdict(approved_discount_chunk())]
+        for question in [
+            "Does a missing discount mean zero, and what is the safe crane load?",
+            "Is a deposit schedule defined, and what is the maximum crane capacity?",
+            "האם הנחה חסרה היא אפס, ומה העומס הבטוח של המנוף?",
+            "האם מוגדר לוח תשלומים, וכמה טונות יכול המנוף להרים?",
+        ]:
+            with self.subTest(question=question):
+                s = self.session(question, sources)
+                before = s.quote
+                reasons = ["not_in_sources", "engineering_judgment_required"]
+                result = s.checked_result({"status": "insufficient_information",
+                    "evidence": [], "missing_information": reasons})
+                self.assertEqual(result["status"], "insufficient_information")
+                self.assertEqual(result["evidence"], [])
+                self.assertEqual(result["missing_information"], reasons)
+                self.assertEqual(s.quote, before)
+
+    def test_compound_question_cannot_use_action_only_refusal_repair(self):
+        sources = [self.source(), asdict(approved_discount_chunk())]
+        s = self.session("Does a missing discount mean zero, and what is the safe crane load?", sources)
+        result = s.checked_result({"status": "insufficient_information", "evidence": [],
+                                  "missing_information": ["human_action_required"]})
+        self.assertEqual(result["status"], "insufficient_information")
+        self.assertEqual(result["answer_policy"]["rule"], "model_source_checked")
+
+    def test_complete_multi_source_answer_is_not_replaced_by_one_policy_excerpt(self):
+        discount = asdict(approved_discount_chunk())
+        sources = [self.source(), discount]
+        question = "Does a missing discount mean zero, and is a deposit schedule defined?"
+        evidence = [{"chunk_id": discount["chunk_id"], "excerpt": DISCOUNT_RULE},
+                    {"chunk_id": self.source()["chunk_id"], "excerpt": ABSENCE}]
+        s = self.session(question, sources)
+        result = s.checked_result({"status": "answered", "evidence": evidence,
+                                   "missing_information": []})
+        self.assertEqual(result["status"], "answered")
+        self.assertEqual([{k: e[k] for k in ("chunk_id", "excerpt")}
+                          for e in result["evidence"]], evidence)
+        self.assertEqual(result["answer_policy"]["rule"], "model_source_checked")
+
+    def test_answered_context_question_is_not_replaced_by_discount_keyword_match(self):
+        sources = [self.source(), asdict(approved_discount_chunk())]
+        question = "My discount is not missing. What is the default quotation validity in days?"
+        excerpt = "The fictional template has a default quotation validity of thirty days from its issue date."
+        s = self.session(question, sources)
+        result = s.checked_result({"status": "answered", "evidence": [{
+            "chunk_id": self.source()["chunk_id"], "excerpt": excerpt}], "missing_information": []})
+        self.assertEqual(result["status"], "answered")
+        self.assertEqual(result["evidence"][0]["excerpt"], excerpt)
+        self.assertEqual(result["answer_policy"]["rule"], "model_source_checked")

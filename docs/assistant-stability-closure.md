@@ -1,5 +1,7 @@
 # Assistant stability closure — 2026-12-24
 
+> Requirements-audit follow-up: policy `source-bound-v3` fixes mixed-question override safety. Earlier v2 release/results below remain historical evidence for their exact source; they are not proof of the changed application. See the follow-up section.
+
 ## Scope and evidence boundary
 
 This change addresses four agreed closures: source-bound answer consistency, repeated real-provider evaluation, visual review of the actual hosted PDF, and current documentation. Drive consent/lifetime changes are excluded. Existing v1/v2 evidence is never rewritten.
@@ -63,9 +65,20 @@ On the hosted administration session, **What deposit percentage is contractually
 | --- | --- |
 | Source-bound answer consistency and bounded provider recovery | Implemented, unit/CI verified and deployed |
 | Complete repeated real-provider development check | 24/24 expected checks; 12/12 repeated signatures consistent, with scope limits above |
-| Visual review of the actual hosted PDF | **Pending file access**; generation/link readiness passed, but no visual approval is claimed |
+| Visual review of the actual hosted PDF | **Passed after owner attachment**; both pages inspected; [exact-document evidence](verification-hosted-pdf-2026-12-24.md) |
 | README, architecture, requirements and review guide alignment | Updated; [flowchart scope mapping](workflow-diagram-alignment-he.md) added |
 
-The browser's linked-file downloader rejected the application's blob PDF, and a native download-event attempt timed out without yielding inspectable bytes. The generated document itself was not confirmed faulty. The owner must supply the actual approved PDF for page rendering/text/layout checks; do not replace this gate with a synthetic renderer fixture or a success claim.
+The browser's linked-file downloader rejected the application's blob PDF, and a native download-event attempt timed out without yielding inspectable bytes. The generated document itself was not confirmed faulty. The owner subsequently supplied the actual approved PDF, and both pages passed rendering/text/layout checks; see the exact-document evidence linked above. The earlier synthetic renderer fixture was not substituted.
 
 Drive consent/lifetime continuity remains explicitly deferred. Existing Drive evidence and credentials are unchanged.
+
+
+## Requirements-audit follow-up — source-bound-v3
+
+The full assignment re-audit found a correctness bug in the v2 deterministic answered override: a correct substantive refusal to a mixed supported/unsupported question could be replaced with a single policy excerpt. An already-answered validity question mentioning a discount could also lose its original evidence.
+
+Policy v3 permits an answered-rule repair only when the original model result is an insufficient-information refusal whose only reason is `human_action_required`. Substantive refusals and already-answered evidence are preserved. A conservative English/Hebrew compound-question detector prevents obvious multi-request questions from using single-policy overrides. Original schema, all-four-tool and exact-excerpt validation still apply. This is a targeted correction, not proof of universal semantic completeness.
+
+Six regression methods were added; the targeted policy/agent/provider suite passed **37 tests** offline. `requirements-audit-cases-v4.json` defines six development regressions, including the discovered mixed questions, Hebrew variation, negated-discount context and retained C01/C04 behavior. These are implementation-informed checks, not a held-out sample. New real-provider evidence, cloud CI and release identity will be recorded here when completed; the previous v3 files are frozen.
+
+The audit also corrected ambiguous instructor-test totals, stale current-status documentation and direct README setup instructions. [Full assignment mapping](full-assignment-audit.md) covers every original sub-requirement, deliverable and grading component. The actual owner-supplied hosted PDF now passed both-page visual review; owner-deferred Drive continuity remains unchanged.

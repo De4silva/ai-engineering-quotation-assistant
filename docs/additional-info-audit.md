@@ -1,6 +1,6 @@
 # Additional Info audit — 2026-12-22
 
-> Current checkpoint — 2026-12-23: database recovery, Gemini renewal and owner Hebrew PDF review passed. Renewed Drive consent, refresh-token deployment on 184d530, new approved PDF upload, same-file reuse and one export audit event passed. Remaining: grading-window confirmation, code-led recording/playback and private handoff. Earlier checkpoint pending lists are historical. [Post-renewal evidence](verification-renewed-drive-2026-12-23.md).
+> Current checkpoint — 2026-12-24: hosted business approval, PDF generation and visual review of the actual two-page PDF passed at 4463.35 ILS; [PDF evidence](verification-hosted-pdf-2026-12-24.md). The 139-test/24-attempt results belong to the previous source-bound-v2 checkpoint; policy-v3 refinements are undergoing new CI/provider verification. These development results are not universal accuracy. Drive continuity is explicitly deferred. [Assistant evidence and limits](assistant-stability-closure.md).
 
 ## Sources and interpretation
 
@@ -33,22 +33,25 @@ Google scopes have distinct verification categories. The chosen drive.file scope
 
 External OAuth applications in **Testing** receive refresh credentials that expire after **seven days**, except for identity-only scopes. drive.file is not an identity-only exception. Automatic access-token refresh does not extend an expired refresh credential.
 
-The first recorded owner consent was 2026-12-21. If that original Testing authorization is still in use, treat around 2026-12-28 as a risk boundary, not a promised valid-until date: revocation, rotation and policy can invalidate it earlier. The instructor's grading date is not yet confirmed.
+The first recorded consent was 2026-12-21. Renewed consent was recorded on 2026-12-23 at 16:27:39 UTC; its approximate seven-day Testing boundary is 2026-12-30 at 16:27 UTC (18:27 Israel time), subject to earlier revocation, rotation or failure. Historical new-upload/reuse evidence does not promise validity until that boundary. The grading date remains unknown, and the owner has explicitly deferred continuing Drive authorization while awaiting the review window.
 
-Before submission:
-1. Restore database connectivity after credential rotation.
-2. Replace exposed credentials using owner-operated provider flows; update Render and Codespaces/private setup configuration without publishing values.
-3. Renew owner Drive consent if needed and verify a **new** approved quotation upload. Reusing a previously completed artifact can return the database journal without contacting Google, so it does not prove current OAuth validity.
-4. Confirm the grading access window. Testing-mode renewal shortly before submission only covers a bounded window. A longer independent grading window needs an explicit OAuth lifecycle decision; changing publishing status or permissions is not silently performed.
-5. Verify new upload, repeat reuse and one completion event after renewal; preserve Drive file privacy and supply instructor application passwords through a private course channel.
+When Drive continuity is resumed:
+
+1. Confirm the grading access window and choose an explicit OAuth lifecycle plan. Testing-mode renewal only covers a bounded window; changing publishing status or permissions is not silently performed.
+2. Use owner-operated consent/credential flows if renewal is required, keep credentials private and restart only the affected cloud runtime. Database connectivity and Gemini renewal already passed their dated recovery checks; repeat them only if their configuration changes or a new failure requires it.
+3. Verify a **new** approved quotation upload. Reusing a completed artifact can return the database journal without contacting Google, so reuse alone does not prove current OAuth validity.
+4. Verify same-file reuse and one completion event after the new upload. Preserve file privacy; the instructor can review the ordinary approved PDF without Drive viewer access.
+5. Deliver the application passwords through a private course channel. No instructor Google Cloud, database or student Drive-account credentials are required.
 
 Changing the OAuth audience to Production, broadening scope or publishing files is not part of this documentation correction. Production status would still require policy compliance and fresh verification; it is not an assertion of permanent token validity.
 
-## Current release status — 2026-12-23
+## Current release status — 2026-12-24
 
-**Database recovery confirmed; final lifecycle and owner-review gates remain.** The owner synchronized the exact deployment password in Supabase. SELECT 1 and current real hosted role/workflow/grounded answer/refusal/PDF-generation/new Drive upload/reuse checks passed on 2026-12-23; [evidence](verification-recovery-2026-12-23.md). The earlier password failure and IPv6-unreachable diagnostic remain historical, not the current connection state. A new success with existing credentials does not mean key/token renewal is complete.
+Hosted administration submission, engineer approval and approved-PDF generation passed for revision 3 of **DEMO — Business review 2026-12-24**, total **4463.35 ILS**; [business evidence](verification-business-review-2026-12-24.md). The owner supplied that actual hosted PDF. Both pages were rendered and visually inspected: Hebrew RTL, table layout, quantities/units and unclipped content passed, with subtotal 3782.50 ILS, VAT 680.85 ILS and total 4463.35 ILS; [PDF evidence](verification-hosted-pdf-2026-12-24.md). Earlier owner confirmation and separate renderer fixtures remain distinct historical evidence.
 
-PR #15 documentation/evidence was merged after CI run 50990720337 passed. Render now runs tested commit cc98da071428ce6453b71625c9d035473aab91d4 with the renewed Gemini key. A successful deployment/health endpoint does not prove database readiness. Drive renewal/new-upload tests, code recording, private account handoff and exact grading/deadline dates remain open.
+The previous source-bound-v2 source commit `5cf10f7e9e1aaaf440ba6daae663a6f4d0b5b126` was deployed to Render. That checkpoint passed **139 tests without skips**, Compose workflow/PDF/vector/restart and browser/mobile acceptance, plus **24/24** defined development status/reason/source-subset/pricing checks and **12/12** repeated signatures. Policy-v3 refinements are undergoing new CI/provider checks; these earlier results do not verify the new policy version. These are tuned development results with explicit limits, not independent semantic accuracy or a guarantee of future provider availability; [exact release and evaluation evidence](assistant-stability-closure.md).
+
+Database recovery, Gemini renewal and a renewed real Drive upload/reuse passed on 2026-12-23; [recovery evidence](verification-recovery-2026-12-23.md) and [post-renewal evidence](verification-renewed-drive-2026-12-23.md). The earlier password/IPv6 failures are historical, and token presence or an old reused artifact is not proof of current authorization. Drive continuity is now explicitly deferred; no new OAuth action is requested or claimed. Student recording/playback, private handoff and confirmation of the grading window remain separate operational steps.
 
 ## Primary provider references checked 2026-12-22
 
