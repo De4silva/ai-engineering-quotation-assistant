@@ -110,7 +110,7 @@ Cloud CI for policy v4: [51659643602](https://github.com/De4silva/ai-engineering
 
 Render Free deployed the tested source as `dep-dcmns3ek1f9s73eb5p30`; dashboard status **Deploy succeeded|Live**, duration 1m 20s. Source identity was confirmed in the dashboard. No paid compute, secrets, scopes or OAuth continuity changes were made.
 
-The first post-deployment administration request encountered the existing session-expiry boundary and returned the sign-in form. No assistant result was obtained from that request, and no post-deployment UI success is claimed. The role email was prepared for owner re-login while repository finalization continued. This is separate from the completed real-provider run and historical hosted two-role business/PDF acceptance.
+The first post-deployment administration request encountered the existing session-expiry boundary and returned the sign-in form. No assistant result was obtained from that request. After owner re-login on 2026-12-24, fresh authenticated administration checks passed: the mixed site-engineering request was refused, the supported validity question returned the exact thirty-day policy excerpt, and Approved revision 3 / 4463.35 ILS stayed unchanged. All four tool checks were displayed for both responses, and an approved-PDF link was generated again. These hosted spot checks are separate from the repeated development sample and the earlier exact-PDF visual review. [Hosted post-deployment evidence](verification-hosted-assistant-2026-12-24.md).
 
 | Current closure | Result |
 | --- | --- |
@@ -119,4 +119,4 @@ The first post-deployment administration request encountered the existing sessio
 | Exact hosted customer PDF | Owner attachment, both-page visual/business review passed; 4463.35 ILS |
 | Requirements, README and code walkthrough | Complete mapping and corrected exact-source navigation; all original deliverables present |
 | Drive continuity | Owner-deferred; no fresh consent/upload claimed |
-| Fresh deployed UI assistant check | Awaiting owner re-login after session expiry; do not substitute deployment status for this check |
+| Fresh deployed UI assistant check | Passed after owner re-login: guarded refusal, supported sourced answer, all-four-tool checks and unchanged approved pricing |
