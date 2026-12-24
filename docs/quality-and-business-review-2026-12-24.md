@@ -50,4 +50,4 @@ Implementation-agent review of preserved completed responses found exact source 
 
 Cloud CI 51641775803 passed for commit 98ae80b519ba9a7b2be87281550d709649e3e6b9. The application code remains the same in the evidence/document-only commits that follow. Release keeps the improved policy handling and clearer PDF/refusal UI, with the above quality limits explicitly retained. Decimal pricing and role/workflow enforcement do not depend on model availability.
 
-Next: merge the checked PR, deploy the exact revision on the existing free service, and perform hosted two-role and new-PDF acceptance. These steps are not yet claimed complete in this report. Drive continuity/publishing remains deferred by the owner.
+PR #23 was merged and runtime commit 9fec38c21f025a91ffd76206a60a65322171e5aa was deployed successfully on the existing free service. Main CI 51643210820 passed. Hosted business acceptance and its remaining checks are recorded in [verification-business-review-2026-12-24.md](verification-business-review-2026-12-24.md). Drive continuity/publishing remains deferred by the owner.
