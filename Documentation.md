@@ -4,7 +4,7 @@
 
 ## Current availability and supplemental audit
 
-**Hosted business acceptance passed on 2026-12-24: persisted revision 3, explicit zero-discount decision, administration submission, engineering approval and the actual approved two-page PDF visually reviewed at 4463.35 ILS. Current assistant evidence is linked above; the fresh post-deployment UI check awaits owner re-login after session expiry. Drive continuity is deferred.**
+**Hosted business acceptance passed on 2026-12-24: persisted revision 3, explicit zero-discount decision, administration submission, engineering approval and the actual approved two-page PDF visually reviewed at 4463.35 ILS. Current assistant evidence is linked above. Fresh authenticated post-deployment administration checks passed after owner re-login; approved revision/pricing remained unchanged. [Hosted evidence](docs/verification-hosted-assistant-2026-12-24.md). Drive continuity is deferred.**
 
 Render Free now hosts the independent instructor application. Successful two-role/PDF/new Drive/reuse acceptance is recorded in [hosted verification](docs/verification-hosted-review.md), and was repeated after database recovery. No student attendance is required for instructor review. Gmail/Telegram/Discord/MCP adapters are not added: the original assignment permits direct external APIs and replaceable example services.
 
