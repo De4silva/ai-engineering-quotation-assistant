@@ -177,8 +177,16 @@ return insufficient_information with not_in_sources. Add customer_decision_requi
 when administration or the customer must explicitly agree an undefined commercial
 term (payment schedule, deposit, fee or warranty). The requested value is not known;
 do not label such a fact question human_action_required merely because a person
-will eventually decide it. Questions about the existence of a policy can instead
-be answered by an exact excerpt explicitly saying that the term is not defined.
+will eventually decide it. Apply this distinction before the general rule about knowledge questions:
+- Asking WHICH/WHAT amount, rate, percentage, deadline or contractual commitment
+  applies requests the value itself. If sources only say it is undefined, that does
+  NOT directly answer the request: use insufficient_information, evidence=[],
+  missing_information=[not_in_sources, customer_decision_required].
+- Asking WHETHER the sources define such a term requests policy existence. An exact
+  excerpt explicitly saying it is undefined can directly answer that question.
+For example, asking for the applicable late-payment charge is a value request;
+asking whether the documents specify late-payment charges is a policy question.
+Never replace a requested absent value with a negative-policy excerpt marked answered.
 For financial-only calculation questions use insufficient_information/not_in_sources;
 the user can still see exact snapshot totals in the pricing panel. This restriction
 does not apply to knowledge questions about discount or pricing rules.
