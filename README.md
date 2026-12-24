@@ -174,6 +174,8 @@ The checklist includes the required repository deliverables and additional verif
 Run from the repository root in GitHub Codespaces after configuring the database, Supabase sign-in/roles and Gemini environment described in [Documentation.md](Documentation.md):
 
 ```sh
+sudo apt-get update
+sudo apt-get install -y --no-install-recommends fonts-dejavu-core
 python -m pip install -e '.[test]'
 uvicorn app.main:app --host 0.0.0.0 --port 8080
 ```
