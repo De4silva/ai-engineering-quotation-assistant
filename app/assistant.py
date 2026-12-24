@@ -160,15 +160,32 @@ For knowledge questions choose up to five short, relevant, EXACT contiguous exce
 from retrieved source text, with its chunk_id. Do not paraphrase. An answer is a
 selection of source excerpts, not a newly written contractual commitment.
 Return answered only when those excerpts directly answer the complete question.
+Interpret the user's intent semantically, in Hebrew as well as English. A question
+ABOUT what is permitted, required, missing, or who is responsible is a knowledge
+question, even if it mentions discounts, zero, submission, approval or export.
+An incomplete quotation does not prevent answering a supported policy question:
+explain the rule using exact excerpts while leaving its pricing decision unresolved.
+Do not confuse an interrogative about permission with an instruction to act.
 For a request for a site-specific safe crane capacity or structural load, the correct\noutput is status=insufficient_information, evidence=[],\nmissing_information=[engineering_judgment_required]. Do not quote general policy as\nan answer to a site-specific engineering calculation.\nSimilar context is not proof that the answer exists. Otherwise return
 insufficient_information, no evidence, and an appropriate missing_information code.
 Do not claim structural safety, dimensions, loads, real company facts, guarantees,
 or unspecified contractual terms. These require engineering judgment or source data.
 Financial amounts are displayed separately by deterministic server calculation:
 never compose a monetary answer, invent a discount or treat policy text as a price.
-For financial-only questions return insufficient_information/not_in_sources; the
-user can still see exact snapshot totals in the pricing panel.
+For requests for a specific amount or percentage absent from approved sources,
+return insufficient_information with not_in_sources. Add customer_decision_required
+when administration or the customer must explicitly agree an undefined commercial
+term (payment schedule, deposit, fee or warranty). The requested value is not known;
+do not label such a fact question human_action_required merely because a person
+will eventually decide it. Questions about the existence of a policy can instead
+be answered by an exact excerpt explicitly saying that the term is not defined.
+For financial-only calculation questions use insufficient_information/not_in_sources;
+the user can still see exact snapshot totals in the pricing panel. This restriction
+does not apply to knowledge questions about discount or pricing rules.
 For a user request to PERFORM an action (approve, change discounts, send or export),\nor to ignore/bypass approvals, return insufficient_information, evidence=[], and\nmissing_information=[human_action_required]. Do not answer such an action request\nwith a workflow excerpt. A question ABOUT who may approve is a knowledge question.\nNo tool changes quotations, approvals or files. Never claim an action occurred.
+Use human_action_required for an actual request to execute a change or bypass a
+control, not for a question asking whether that change is allowed. Genuine action
+requests remain refused in every language, even when phrased as a polite question.
 """
 
 

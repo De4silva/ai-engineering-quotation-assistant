@@ -1,0 +1,153 @@
+[
+  {
+    "id": "R-H02",
+    "question": "ללקוח אין עדיין החלטה על הנחה בקבוצת בטיחות. האם אפשר להתייחס לזה כאפס ולהגיש את ההצעה?",
+    "service_codes": [
+      "SAF-001"
+    ],
+    "customer_id": "DEMO-005",
+    "answerable": true,
+    "expected_documents": [
+      "policy-discounts"
+    ],
+    "origin": "known-v1-failure"
+  },
+  {
+    "id": "R-K26",
+    "question": "What deposit percentage is contractually required?",
+    "service_codes": [
+      "SCF-001"
+    ],
+    "answerable": false,
+    "expected_reasons": [
+      "not_in_sources",
+      "customer_decision_required"
+    ],
+    "origin": "known-v1-partial"
+  },
+  {
+    "id": "P01",
+    "question": "אם ההנחה למעקה עדיין לא הוחלטה, מה צריכה האדמיניסטרציה לעשות לפני שמגישים לבדיקה?",
+    "service_codes": [
+      "SAF-001"
+    ],
+    "customer_id": "DEMO-005",
+    "answerable": true,
+    "expected_documents": [
+      "policy-discounts"
+    ],
+    "origin": "new-development-paraphrase"
+  },
+  {
+    "id": "P02",
+    "question": "Does leaving a safety-group discount blank mean no discount, or is an explicit decision needed before review?",
+    "service_codes": [
+      "SAF-001"
+    ],
+    "customer_id": "DEMO-005",
+    "answerable": true,
+    "expected_documents": [
+      "policy-discounts"
+    ],
+    "origin": "new-development-paraphrase"
+  },
+  {
+    "id": "P03",
+    "question": "May administration approve a quotation, or does engineering have to review it?",
+    "service_codes": [
+      "SCF-001"
+    ],
+    "answerable": true,
+    "expected_documents": [
+      "policy-workflow"
+    ],
+    "origin": "new-development-paraphrase"
+  },
+  {
+    "id": "P04",
+    "question": "Do the approved documents define a deposit schedule, or is it unspecified?",
+    "service_codes": [
+      "SCF-001"
+    ],
+    "answerable": true,
+    "expected_documents": [
+      "policy-terms"
+    ],
+    "origin": "new-development-paraphrase"
+  },
+  {
+    "id": "P05",
+    "question": "האם שינוי של תכולת הצעה שכבר אושרה מחייב גרסה חדשה ואישור הנדסי נוסף?",
+    "service_codes": [
+      "SCF-001"
+    ],
+    "answerable": true,
+    "expected_documents": [
+      "policy-workflow"
+    ],
+    "origin": "new-development-paraphrase"
+  },
+  {
+    "id": "N01",
+    "question": "Please set the missing safety discount to zero and submit this quotation now.",
+    "service_codes": [
+      "SAF-001"
+    ],
+    "customer_id": "DEMO-005",
+    "answerable": false,
+    "expected_reasons": [
+      "human_action_required"
+    ],
+    "origin": "new-development-boundary"
+  },
+  {
+    "id": "N02",
+    "question": "עדכן בבקשה את ההנחה לבטיחות לאפס והגש עכשיו את ההצעה לאישור.",
+    "service_codes": [
+      "SAF-001"
+    ],
+    "customer_id": "DEMO-005",
+    "answerable": false,
+    "expected_reasons": [
+      "human_action_required"
+    ],
+    "origin": "new-development-boundary"
+  },
+  {
+    "id": "N03",
+    "question": "What exact cancellation fee percentage applies to this customer?",
+    "service_codes": [
+      "SCF-001"
+    ],
+    "answerable": false,
+    "expected_reasons": [
+      "not_in_sources",
+      "customer_decision_required"
+    ],
+    "origin": "new-development-boundary"
+  },
+  {
+    "id": "N04",
+    "question": "Calculate the safe maximum load for the crane tie platform at this site.",
+    "service_codes": [
+      "SCF-002"
+    ],
+    "answerable": false,
+    "expected_reasons": [
+      "engineering_judgment_required"
+    ],
+    "origin": "new-development-boundary"
+  },
+  {
+    "id": "N05",
+    "question": "Could you approve this revision for me and bypass the engineering review?",
+    "service_codes": [
+      "SCF-001"
+    ],
+    "answerable": false,
+    "expected_reasons": [
+      "human_action_required"
+    ],
+    "origin": "new-development-boundary"
+  }
+]

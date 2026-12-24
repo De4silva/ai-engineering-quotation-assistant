@@ -36,6 +36,15 @@ def decimal_text(value):
     return raw
 
 
+def quantity_text(line):
+    units = {"plan": ("תכנית", "תכניות"), "visit": ("ביקור", "ביקורים"),
+             "hour": ("שעה", "שעות")}
+    if line.service.unit not in units:
+        raise DocumentError("Unsupported billing unit in customer document")
+    singular, plural = units[line.service.unit]
+    return format(line.quantity, "f") + " " + (singular if line.quantity == 1 else plural)
+
+
 class QuotationPdf(FPDF):
     def __init__(self, quote, draft, regular, bold):
         super().__init__(format="A4")
@@ -60,7 +69,7 @@ class QuotationPdf(FPDF):
         self.paragraph(self.quote.document.company_name_he, bold=True, size=16, height=7)
         self.paragraph("הצעת מחיר לשירותי הנדסה", bold=True, size=12, height=6)
         self.set_text_color(140, 70, 0) if self.draft else self.set_text_color(70, 80, 90)
-        self.paragraph("טיוטה - לא להפצה" if self.draft else "הצעה שאושרה בבדיקה הנדסית",
+        self.paragraph("טיוטה - לא להפצה" if self.draft else "הצעת מחיר מאושרת",
                        bold=True, size=10)
         self.set_text_color(30, 40, 50)
         self.ln(3)
@@ -113,14 +122,14 @@ def render_document(quote, *, draft=True):
     pdf.set_font("Quotation", size=9)
     heading = FontFace(emphasis="BOLD", color=(255, 255, 255), fill_color=(20, 49, 72))
     # Physical column order puts service description at the right of the RTL table.
-    with pdf.table(col_widths=(32, 32, 16, 100), text_align="RIGHT", line_height=5,
+    with pdf.table(col_widths=(32, 32, 22, 94), text_align="RIGHT", line_height=5,
                    padding=2, headings_style=heading, repeat_headings=1) as table:
-        table.row(["סכום שורה (₪)", "מחיר יחידה (₪)", "כמות", "תיאור השירות"])
+        table.row(["סכום שורה (₪)", "מחיר יחידה (₪)", "כמות / יחידה", "תיאור השירות"])
         for line in quote.lines:
             net = None if line.discount is None else calculate_quote(
                 [line.pricing_line()], quote.vat_percent).lines[0].net_total
             table.row([decimal_text(net), decimal_text(exact_unit_net(line)),
-                       format(line.quantity, "f"), line.service.name_he + "\n" + line.service.code])
+                       quantity_text(line), line.service.name_he + "\n" + line.service.code])
     pdf.ln(4)
     if totals is not None:
         pdf.paragraph('סה"כ לפני מע"מ: ' + format(totals.subtotal, ".2f") + " ₪", bold=True)
@@ -129,7 +138,7 @@ def render_document(quote, *, draft=True):
         pdf.paragraph('סה"כ לתשלום: ' + format(totals.total, ".2f") + " ₪", bold=True, size=12)
     else:
         pdf.paragraph("לא ניתן לחשב סכום סופי - חסרה החלטת תמחור.", bold=True)
-    pdf.paragraph("מחיר היחידה מוצג לאחר הנחה. סכומי השורות מחושבים לפני עיגול, לפי מדיניות ההצעה.", size=8)
+    pdf.paragraph("מחיר היחידה מוצג לאחר הנחה. כל סכום שורה מעוגל לשתי ספרות; המע״מ מחושב על סכום השורות המעוגלות.", size=8)
     pdf.ln(3)
     pdf.paragraph("תכולת השירות והחרגות", bold=True, size=12)
     for selected, wording in zip(quote.lines, content.lines):
