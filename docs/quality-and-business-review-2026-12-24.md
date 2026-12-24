@@ -33,6 +33,21 @@ Raw first-run evidence: [quality-results-v2-2026-12-24.json](../evaluations/qual
 - R-K26 and N03 did **not** meet the expected status/reason contract. They returned `answered` with the exact source saying no deposit/cancellation term is defined, instead of `insufficient_information` with source-absence and explicit-decision reasons. Implementation-agent review found no fabricated percentage in those excerpts, but the classification failures remain failures.
 - This is a tuned development set and implementation-agent review, not an independent accuracy estimate. Frozen v1 evidence is unchanged.
 
-A further prompt clarification distinguishes requested values from policy-existence questions. A second full live run was started in Codespaces as `evaluations/quality-results-v2-rerun-2026-12-24.json`. Browser control became unavailable during verification; its final outcome has not been inspected or published. Do not claim that both classification issues were fixed, that the second run passed, or that the new code is deployed.
+## Preserved rerun outcomes and release boundary
 
-Remaining work: recover browser access; inspect and preserve the second report; decide whether to retain/document the classification limitation or make a further separately evaluated change; merge the checked PR; deploy its exact tested revision on the existing free service; perform hosted two-role and new-PDF acceptance. No Drive renewal or publishing change is part of this work.
+The refined prompt was evaluated with the same twelve-case dataset and unchanged corpus. Both subsequent attempts stopped on provider availability errors and are incomplete, not passing full runs:
+
+| Evidence | Completed / planned | Status/reason matches among completed | Stop |
+| --- | --- | --- | --- |
+| [Refined-prompt rerun](../evaluations/quality-results-v2-rerun-2026-12-24.json) | 10 / 12 | 9 / 10 | N04 provider_availability; N05 not attempted |
+| [Recovery attempt](../evaluations/quality-results-v2-recovery-2026-12-24.json) | 9 / 12 | 9 / 9 | N03 provider_availability; N04/N05 not attempted |
+
+The recovery attempt evaluated commit 98ae80b519ba9a7b2be87281550d709649e3e6b9 and application tree c64fe7ade5a47234a4208b7b4892533530b813ed. Its prompt/corpus identity matches the preceding refined-prompt rerun. All completed pricing checks matched; unanswered provider failures are retained and not counted as correct.
+
+R-K26 returned the expected refusal in the recovery attempt but returned an answered undefined-terms excerpt in the preceding attempt. N03 returned the expected refusal in the refined-prompt rerun and encountered provider unavailability in recovery. This demonstrates remaining classification variability and external availability limits, not a universally fixed classifier. No further automatic retry loop was run.
+
+Implementation-agent review of preserved completed responses found exact source excerpts, no invented deposit/cancellation percentage, and no quotation mutations. This is not an independent review or a general accuracy measurement. All original v1 and v2 failed/incomplete attempts remain unchanged.
+
+Cloud CI 51641775803 passed for commit 98ae80b519ba9a7b2be87281550d709649e3e6b9. The application code remains the same in the evidence/document-only commits that follow. Release keeps the improved policy handling and clearer PDF/refusal UI, with the above quality limits explicitly retained. Decimal pricing and role/workflow enforcement do not depend on model availability.
+
+Next: merge the checked PR, deploy the exact revision on the existing free service, and perform hosted two-role and new-PDF acceptance. These steps are not yet claimed complete in this report. Drive continuity/publishing remains deferred by the owner.
