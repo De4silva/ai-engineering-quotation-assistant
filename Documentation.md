@@ -1,12 +1,20 @@
 # Implementation documentation
 
-> Current checkpoint — 2026-12-23: database recovery, Gemini renewal and owner Hebrew PDF review passed. Renewed Drive consent, refresh-token deployment on 184d530, new approved PDF upload, same-file reuse and one export audit event passed. Remaining: grading-window confirmation, code-led recording/playback and private handoff. Earlier checkpoint pending lists are historical. [Post-renewal evidence](docs/verification-renewed-drive-2026-12-23.md).
+> Current checkpoint — 2026-12-24: hosted two-role approval and PDF-generation acceptance passed (4463.35 ILS). Source-bound assistant rules, provider recovery limits and repeated development evidence are tracked in [assistant stability closure](docs/assistant-stability-closure.md). Drive continuity is deferred by the owner. Earlier dated deployment and pending lists are historical.
 
 ## Current availability and supplemental audit
 
-**Current status (2026-12-23): database recovery, fresh two-role/PDF/Drive workflow, renewed Gemini-key hosted answer/refusal checks and owner Hebrew PDF visual confirmation passed. Remaining: OAuth grading-window confirmation, code-led recording/playback and private instructor handoff.**
+**Hosted business acceptance passed on 2026-12-24: persisted revision 3, explicit zero-discount decision, administration submission, engineering approval and approved-PDF generation at 4463.35 ILS. Source-bound assistant closure/evaluation status is linked above. Drive continuity is deferred.**
 
 Render Free now hosts the independent instructor application. Successful two-role/PDF/new Drive/reuse acceptance is recorded in [hosted verification](docs/verification-hosted-review.md), and was repeated after database recovery. No student attendance is required for instructor review. Gmail/Telegram/Discord/MCP adapters are not added: the original assignment permits direct external APIs and replaceable example services.
+
+## Assistant policy and provider recovery
+
+`app/answer_policy.py` applies source-bound rules after four-tool, Pydantic and original citation validation. It distinguishes recognized missing-discount policy questions, undefined commercial values and policy-existence questions using the exact canonical retrieved chunk. Actual action requests, ambiguous phrasing and unsupported languages keep normal validation. This domain rule is not a general intent classifier.
+
+`app/provider_resilience.py` shares one transient retry across chat/embedding calls. Quota/auth/request/schema failures are not automatically retried. Chat SDK retries are disabled, per-call timeouts are explicit and a 75-second entry deadline prevents further steps; it does not forcibly cancel an in-flight call. API responses record rule/version and retry count, with sanitized error categories. Financial snapshots and approval enforcement are unchanged.
+
+[Repeated development evaluation and limitations](docs/assistant-stability-closure.md). Older evaluation numbers below remain dated historical evidence.
 
 ## Current implementation
 
@@ -104,7 +112,7 @@ Compose includes a local-to-the-cloud PostgreSQL service and named volume. Set D
 | Agent tools/output | CI orchestration, live development cases and authenticated assistant UI/refresh verified; frozen development 30/30 and held-out 11/12 status agreement recorded; independent semantic review pending |
 | Model compatibility | Model listing did not guarantee inference access; tested 404/503/504 failures before successful Flash-Lite inference |
 | Hebrew PDF / Drive | Reviewed content snapshots, role/stale guards and visually inspected RTL PDF implemented; real owner consent, managed-role review, approved PDF upload/reuse and private preview verified; owner confirmed current Hebrew PDF appearance/table/total |
-| Instructor hosting | Render Free runtime 184d530 deployed with renewed Gemini and Drive credentials; database authentication restored on 2026-12-23; current two-role/AI/PDF-generation/new Drive upload/reuse rechecked. Gemini and post-renewal Drive acceptance passed; grading-window confirmation remains |
+| Instructor hosting | Render Free hosted approval/PDF acceptance passed on 2026-12-24; exact release and assistant evidence are recorded in the stability closure. Drive grading-window continuity is deferred |
 
 ## Remaining deliverables
 
