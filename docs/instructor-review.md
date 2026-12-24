@@ -1,8 +1,8 @@
 # Independent instructor review
 
-> Current checkpoint — 2026-12-23: database recovery, Gemini renewal and owner Hebrew PDF review passed. Renewed Drive consent, refresh-token deployment on 184d530, new approved PDF upload, same-file reuse and one export audit event passed. Remaining: grading-window confirmation, code-led recording/playback and private handoff. Earlier checkpoint pending lists are historical. [Post-renewal evidence](verification-renewed-drive-2026-12-23.md).
+> Current checkpoint — 2026-12-24: hosted two-role approval and PDF-generation acceptance passed (4463.35 ILS). Source-bound assistant rules, provider recovery limits and repeated development evidence are tracked in [assistant stability closure](assistant-stability-closure.md). Drive continuity is deferred by the owner. Earlier dated deployment and pending lists are historical.
 
-**Current availability (2026-12-23): renewed Gemini and Drive two-role/PDF/new upload/reuse acceptance passed on 184d530. Confirm the grading access window and deliver application passwords privately before final handoff.**
+**Hosted business approval/PDF acceptance passed on 2026-12-24. Current assistant release, repeated-development evidence and PDF visual status are linked above. Drive continuity is deferred; use the ordinary PDF path independently of Drive and confirm its review window before expecting a fresh export.**
 
 The student does not need to attend or keep a computer/Codespace running.
 
@@ -18,7 +18,7 @@ Free hosting may take a minute or longer to wake after inactivity. Quotas/provid
 
 ## Quick existing-example review
 
-As administration select **DEMO — Final recovery 2026-12-23**, revision 3, Approved. Preserve this new example without editing it. Earlier **DEMO — Cloud acceptance 001**, revision 4, remains historical. Expected subtotal **3158.00 ILS**, VAT **568.44 ILS**, total **3726.44 ILS**. Review Hebrew document fields, select **Prepare approved PDF**, then **Open approved PDF** (may download).
+As administration select **DEMO — Business review 2026-12-24**, revision 3, Approved. Preserve it without editing. Expected subtotal **3782.50 ILS**, VAT **680.85 ILS**, total **4463.35 ILS**. It has 2 scaffold plans, 1 railing plan with an explicit quotation-only 0% discount, 1.5 consultation hours and 1 site visit. Earlier 3726.44 ILS examples remain separate historical fixtures. Review Hebrew document fields, select **Prepare approved PDF**, then **Open approved PDF** (may download).
 
 Ask **Is scaffold erection included in the selected scaffold plan?** Inspect source excerpts, source/version/section references, saved pricing and tool trace. A network/provider error is not a passed AI check.
 
@@ -32,7 +32,7 @@ Ask **Is scaffold erection included in the selected scaffold plan?** Inspect sou
 6. Administration: **Submit for engineering review**.
 7. Engineering: Refresh list, select the same quotation, inspect current revision and **Approve this revision**.
 8. Administration: Refresh list; verify Approved. Prepare/open approved PDF. Check readable Hebrew/RTL, quantities, unit prices, lines and VAT.
-9. **Export approved PDF to Drive** twice. Successful repeat reuses the artifact. Inspect **Activity history** for the export event.
+9. Drive is currently deferred by the owner. Once its review-window authorization is confirmed, **Export approved PDF to Drive** twice and inspect artifact reuse/history. Do not treat an old reused artifact as proof of a currently valid OAuth token. Ordinary PDF generation can be reviewed independently.
 10. Optional, on this new test quotation only: **Create new draft revision**, with reason. Old approval must not authorize the changed current revision.
 
 ## Drive permissions and expiry
@@ -58,4 +58,4 @@ Both-role sign-in, a fresh create/discount/document/submit/approve/PDF/export/re
 
 Current runtime cbd2dd0 passed a new real hosted workflow after database synchronization: 3726.44 ILS final total, correct source exclusion, engineering-review refusal, approved PDF generation and a new Drive file reused on subsequent requests with one export audit event. Owner PDF visual confirmation passed. Gemini renewal and hosted answer/refusal checks passed on cc98da0. Drive renewal and a new-upload/reuse check afterward passed; see the later post-renewal record. The selected student submission format is a [recorded code walkthrough](code-walkthrough-he.md); instructor testing remains independent.
 
-Newest accepted example: **DEMO — Drive renewal 2026-12-23**, Approved revision 3, total **3726.44 ILS**. Its new-upload and same-file reuse passed after credential renewal. Preserve it and use a separate quotation for new tests. [Evidence](verification-renewed-drive-2026-12-23.md).
+Historical Drive acceptance example: **DEMO — Drive renewal 2026-12-23**, Approved revision 3, total **3726.44 ILS**. Its new-upload and same-file reuse passed after credential renewal. Preserve it and use a separate quotation for new tests. [Evidence](verification-renewed-drive-2026-12-23.md).

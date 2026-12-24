@@ -1,14 +1,18 @@
 # AI Engineering Quotation Assistant
 
-> Current checkpoint — 2026-12-23: database recovery, Gemini renewal and owner Hebrew PDF review passed. Renewed Drive consent, refresh-token deployment on 184d530, new approved PDF upload, same-file reuse and one export audit event passed. Remaining: grading-window confirmation, code-led recording/playback and private handoff. Earlier checkpoint pending lists are historical. [Post-renewal evidence](docs/verification-renewed-drive-2026-12-23.md).
+> Current checkpoint — 2026-12-24: hosted two-role approval and PDF-generation acceptance passed (4463.35 ILS). Source-bound assistant rules, provider recovery limits and repeated development evidence are tracked in [assistant stability closure](docs/assistant-stability-closure.md). Drive continuity is deferred by the owner. Earlier dated deployment and pending lists are historical.
 
 Educational final project for a fictional engineering consultancy. The real-world workflow is inspiration only; no real company branding, customer data, or confidential price lists are included.
 
 ## Current availability
 
-**Current status (2026-12-23): database recovery, fresh two-role/PDF/Drive workflow, renewed Gemini-key hosted answer/refusal checks and owner Hebrew PDF visual confirmation passed. Remaining: OAuth grading-window confirmation, code-led recording/playback and private instructor handoff.**
+**The hosted quotation workflow, two-role approval and approved Hebrew PDF generation passed on 2026-12-24. The newest preserved example is DEMO — Business review 2026-12-24, Approved revision 3, total 4463.35 ILS. Exact assistant release/evaluation and hosted-PDF visual status are recorded in the stability closure linked above.**
 
 Cloud recovery preparation: database connection failures now return safe JSON 503 responses, and the client handles non-JSON proxy/PDF errors. The tested runtime was deployed and database synchronization subsequently restored connectivity; see the [recovery evidence](docs/verification-recovery-2026-12-23.md) and [remaining owner session](docs/recovery-session-he.md).
+
+## Assistant consistency and availability
+
+The agent still uses four read-only tools and Pydantic. After normal tool/citation validation, narrow English/Hebrew rules use exact canonical retrieved policies to stabilize missing-discount explanations and undefined commercial-value/existence questions. Unsupported phrasing falls back to normal source validation. One transient provider retry is shared across model/embedding calls; quota/auth/schema errors are not automatically retried. No universal accuracy or free-tier availability guarantee is made. [Implementation and preserved evidence](docs/assistant-stability-closure.md).
 
 ## Instructor access
 
@@ -16,7 +20,7 @@ Cloud recovery preparation: database connection failures now return safe JSON 50
 
 ## Status
 
-The quotation workflow, real Supabase sign-in, managed persistence, read-only LangChain/Gemini assistance and reviewed Hebrew PDF generation are implemented. Live RAG evidence covers 11 synthetic documents and 22 chunks. Frozen agent status agreement was 30/30 development and 11/12 held-out, with pricing attachments matching in all 42 cases; independent semantic review is pending. Full Compose workflow, vector storage, PDF and restart persistence have passed cloud CI.
+The quotation workflow, real Supabase sign-in, managed persistence, read-only LangChain/Gemini assistance and reviewed Hebrew PDF generation are implemented. Live RAG evidence covers 11 synthetic documents and 22 chunks. Frozen agent status agreement was 30/30 development and 11/12 held-out, with pricing attachments matching in all 42 cases; independent semantic review remains optional additional evidence. The later repeated development checks are separate, tuned evidence, not a replacement for the frozen v1 scores. Full Compose workflow, vector storage, PDF and restart persistence have passed cloud CI.
 
 Approval-bound Google Drive export passed real owner OAuth, managed-role approval, PDF upload, repeated-export reuse and private Drive preview on 2026-12-21. See [live integration evidence](docs/verification-live-drive.md). Hosted independent-instructor workflow acceptance passed on 2026-12-22 and was repeated after database recovery on 2026-12-23; Post-renewal Drive acceptance passed; grading-window confirmation and private course handoff remain. Per the owner, scenario fit is assessed in final grading and requires no separate advance approval. Codespaces is a private development preview, not permanent production hosting. See [requirements/evidence](docs/requirements-traceability.md), [progress](docs/progress.md), [Drive setup](docs/drive-export.md) and [final demo](docs/demo-and-handoff.md).
 
@@ -145,7 +149,7 @@ All deliverables belong in this repository, not in separate submission locations
 | RAG quality | 20% | Real ingestion/retrieval and development recall verified; frozen development/held-out runs recorded; independent semantic review pending |
 | Agent and tools | 20% | Four read-only tools and Pydantic output implemented; CI and live positive smoke verified; authenticated UI verified; frozen development 30/30 and held-out 11/12 status agreement recorded; independent semantic review pending |
 | External integration | 20% | Drive adapter/UI and retry journal tested; real OAuth, approved PDF upload, repeated-file reuse and private Drive preview verified |
-| FastAPI, architecture, Docker | 20% | API and managed browser workflow verified; Docker CI passed; full Compose/restart acceptance passed; final user acceptance pending |
+| FastAPI, architecture, Docker | 20% | API and managed browser workflow verified; Docker CI passed; full Compose/restart acceptance passed; hosted two-role business acceptance passed on 2026-12-24 |
 | Project size / unnecessary code | 10% | Scope constrained; assess during implementation |
 | Presentation and documentation | 10% | Requirements traceability, architecture, documentation, presentation and demo script present; final rehearsal pending |
 

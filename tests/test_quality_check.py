@@ -1,6 +1,8 @@
 import json
 import unittest
 from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 from app.assistant import AssistantError, calculation
 from evaluations.run_quality_check import evaluate_case
 
@@ -38,6 +40,42 @@ class QualityCheckTests(unittest.TestCase):
         self.assertFalse(row["completed"])
         self.assertEqual(row["failure_category"], "provider_rate_limit")
         self.assertNotIn("private", json.dumps(row))
+
+    def run_script(self, failure):
+        from evaluations.run_quality_check import main
+        with TemporaryDirectory() as folder:
+            dataset, output = Path(folder)/"cases.json", Path(folder)/"result.json"
+            dataset.write_text(json.dumps([self.cases()[0]]))
+            failed = {"id":"C1", "completed":False, "status_matches":False,
+                "expected_sources_cited":False, "reason_matches":False,
+                "pricing_matches":False, "failure_category":failure}
+            complete = {"id":"C1", "completed":True, "status_matches":True,
+                "expected_sources_cited":True, "reason_matches":True, "pricing_matches":True,
+                "result":{"status":"answered","missing_information":[],
+                          "evidence":[{"document_id":"policy-discounts"}]}}
+            with patch("sys.argv", ["quality", "--dataset", str(dataset), "--output", str(output),
+                "--repeats", "2", "--pause", "0", "--continue-provider-errors"]), \
+                patch("evaluations.run_quality_check.git", side_effect=lambda *a: "" if a[0]=="status" else "synthetic"), \
+                patch("evaluations.run_quality_check.PostgresRepository.from_environment", return_value=object()), \
+                patch("evaluations.run_quality_check.corpus_guard", return_value="synthetic-manifest"), \
+                patch("evaluations.run_quality_check.evaluate_case", side_effect=[failed,complete]):
+                main()
+            return json.loads(output.read_text())
+
+    def test_continuation_records_provider_failure_without_claiming_repeat_consistency(self):
+        report = self.run_script("provider_availability")
+        self.assertTrue(report["finished"])
+        self.assertEqual(report["summary"]["planned"], 2)
+        self.assertEqual(report["summary"]["completed"], 1)
+        self.assertEqual(report["summary"]["provider_failures"], 1)
+        self.assertEqual(report["summary"]["repeated_cases_assessed"], 0)
+        self.assertEqual([c["repeat"] for c in report["cases"]], [1,2])
+
+    def test_quota_failure_stops_even_when_continuation_requested(self):
+        report = self.run_script("provider_rate_limit")
+        self.assertFalse(report["finished"])
+        self.assertTrue(report["stopped_for_provider"])
+        self.assertEqual(report["summary"]["attempted"], 1)
 
 
 if __name__ == "__main__":

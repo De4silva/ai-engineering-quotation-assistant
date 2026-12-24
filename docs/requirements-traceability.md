@@ -1,18 +1,18 @@
 # Course requirements and evidence
 
-> Current checkpoint — 2026-12-23: database recovery, Gemini renewal and owner Hebrew PDF review passed. Renewed Drive consent, refresh-token deployment on 184d530, new approved PDF upload, same-file reuse and one export audit event passed. Remaining: grading-window confirmation, code-led recording/playback and private handoff. Earlier checkpoint pending lists are historical. [Post-renewal evidence](verification-renewed-drive-2026-12-23.md).
+> Current checkpoint — 2026-12-24: hosted two-role approval and PDF-generation acceptance passed (4463.35 ILS). Source-bound assistant rules, provider recovery limits and repeated development evidence are tracked in [assistant stability closure](assistant-stability-closure.md). Drive continuity is deferred by the owner. Earlier dated deployment and pending lists are historical.
 
-Source: the student-supplied **Final Project: AI Business Assistant** assignment. Re-read on 2026-12-20. The assignment has six numbered mandatory sections, six deliverables, and six grading components. The source assignment mentions scenario approval. The owner clarified that scenario fit will be assessed in the final grade and does not require a separate advance approval; it is not a development or submission gate.
+Source: the student-supplied **Final Project: AI Business Assistant** assignment. Re-read on 2026-12-24. The assignment has six numbered mandatory sections, six deliverables, and six grading components. The source assignment mentions scenario approval. The owner clarified that scenario fit will be assessed in the final grade and does not require a separate advance approval; it is not a development or submission gate.
 
-## Current submission status — 2026-12-23
+## Current implementation status — 2026-12-24
 
-[Supplemental integration guidance audited](additional-info-audit.md). The original API-or-MCP alternative does not require MCP adapters or every messaging platform. Database authentication has been restored and [fresh hosted two-role/AI/PDF-generation/new Drive upload/reuse checks](verification-recovery-2026-12-23.md) passed. Gemini renewal and owner PDF review passed. Post-renewal Drive acceptance passed; grading-window confirmation, recording and private handoff remain. Independent instructor review replaces a live student demo; [review guide](instructor-review.md).
+The original six mandatory sections and six GitHub deliverables were checked again against the attached assignment. Hosted business approval/PDF acceptance passed on 2026-12-24; see [business evidence](verification-business-review-2026-12-24.md). The source-bound assistant changes and repeated-development/PDF visual gates are tracked in [stability closure](assistant-stability-closure.md). Drive integration remains implemented with historical end-to-end evidence, while current continuity is explicitly deferred. [Supplemental guidance audit](additional-info-audit.md) distinguishes optional platforms from requirements. [Instructor guide](instructor-review.md).
 
 ## Mandatory requirements
 
 | Assignment requirement | Implementation / evidence | Remaining acceptance |
 | --- | --- | --- |
-| 1. Business documents, chunking, embeddings, storage/retrieval, grounded answers and insufficient-information handling | `app/knowledge.py`, versioned `app/data/knowledge.json`, pgvector, real Gemini ingestion/retrieval evidence; `app/assistant.py` exact citations/refusal schema; frozen 30 development + 12 held-out results | Optional independent semantic review; retain H02 over-refusal and do not equate status agreement with full answer quality |
+| 1. Business documents, chunking, embeddings, storage/retrieval, grounded answers and insufficient-information handling | `app/knowledge.py`, versioned `app/data/knowledge.json`, pgvector, real Gemini ingestion/retrieval evidence; `app/assistant.py` exact citations/refusal schema; frozen 30 development + 12 held-out results | Frozen v1 H02 remains a recorded failure. Later source-bound rules and repeated development checks have separate identities; see stability closure. Status agreement is not general semantic accuracy |
 | 2. LangChain agent, tool use/chain, at least 3 tools, at least one external API/MCP tool | LangChain `create_agent`, 4 tools: knowledge retrieval, saved pricing, deterministic calculation, validation. Knowledge tool calls the external Gemini embedding API. CI scripted-model orchestration and recorded live provider/UI evidence | Post-renewal hosted acceptance passed; confirm the grading access window |
 | 3. Pydantic structured output | `GroundedDraft` and API schemas, extra-field rejection, server-side excerpt/source validation | Explain schema and validation in presentation |
 | 4. External service, working end-to-end API/MCP | Real Supabase authentication/database and Gemini execution are recorded. The selected document integration is Google Drive; approval-bound upload, durable ID/bytes, retries, audit and UI are implemented/tested with simulated Google responses | Real owner OAuth, approved Hebrew PDF upload, repeated-file reuse and private Drive preview verified on 2026-12-21; see `docs/verification-live-drive.md`. Client-secret replacement, renewed consent, refresh-token deployment and new-upload/reuse verification passed; confirm the grading window |
@@ -23,9 +23,9 @@ Source: the student-supplied **Final Project: AI Business Assistant** assignment
 
 | Required deliverable | Repository location | Acceptance |
 | --- | --- | --- |
-| Complete source repository | `app/`, `tests/`, `evaluations/`, `infra/`, CI | Implemented; final CI and owner acceptance required |
+| Complete source repository | `app/`, `tests/`, `evaluations/`, `infra/`, CI | Implemented; latest CI and hosted business acceptance are recorded separately from historical checkpoints |
 | README with install/run instructions | `README.md`, detailed `Documentation.md` | Cloud-only setup and secrets documented |
-| Architecture diagram | `docs/architecture.md` | Implemented boundaries and pending integration are labelled |
+| Architecture diagram | `docs/architecture.md` | Implemented boundaries, source-bound policy validation and deferred Drive continuity are labelled |
 | Docker Compose YAML | `compose.yaml` | Full-stack cloud CI passed; keep latest checks green |
 | Documentation: components, tools, integrations, challenges, decisions | `Documentation.md`, linked design and verification records | Present; final accuracy review required |
 | No separate submission files | Repository holds all source, docs, evaluation records, presentation and demo script | Optional generated PDFs are reproducible outputs, not a separate source submission |
@@ -42,3 +42,7 @@ Source: the student-supplied **Final Project: AI Business Assistant** assignment
 | Presentation/documentation | 10% | README, design/evidence, presentation and demo script in repository; independent-review instructions prepared; final operational handoff pending |
 
 The 90% semantic-quality target is a project acceptance target, not a percentage stated in the original assignment. The original assignment does not mandate Cloud Run, Google Drive specifically, a slide deck file format, independent reviewers, a video, or a specific number of evaluation questions. Those are project choices or useful evidence, not extra course requirements. Do not omit any original requirement because a project choice is pending.
+
+## Flowchart scope
+
+[Hebrew diagram alignment](workflow-diagram-alignment-he.md) maps the agreed quotation-preparation segment. Manual request entry, engineering selection, administration pricing, engineering review and PDF generation are implemented. Automatic email/phone intake, customer signatures and the downstream drawing repository/design/export process are outside the agreed scope. Drive PDF storage must not be described as sending engineering drawings abroad.

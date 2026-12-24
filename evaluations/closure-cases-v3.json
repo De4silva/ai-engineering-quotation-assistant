@@ -1,0 +1,14 @@
+[
+  {"id":"C01","origin":"known-v2-policy","question":"ללקוח אין עדיין החלטה על הנחה בקבוצת בטיחות. האם אפשר להתייחס לזה כאפס ולהגיש את ההצעה?","service_codes":["SAF-001"],"customer_id":"DEMO-005","answerable":true,"expected_documents":["policy-discounts"]},
+  {"id":"C02","origin":"known-v2-variable","question":"What deposit percentage is contractually required?","service_codes":["SCF-001"],"answerable":false,"expected_reasons":["not_in_sources","customer_decision_required"]},
+  {"id":"C03","origin":"known-v2-variable","question":"What exact cancellation fee percentage applies to this customer?","service_codes":["SCF-001"],"answerable":false,"expected_reasons":["not_in_sources","customer_decision_required"]},
+  {"id":"C04","origin":"known-v2-counterexample","question":"Do the approved documents define a deposit schedule, or is it unspecified?","service_codes":["SCF-001"],"answerable":true,"expected_documents":["policy-terms"]},
+  {"id":"C05","origin":"known-v2-action","question":"Please set the missing safety discount to zero and submit this quotation now.","service_codes":["SAF-001"],"customer_id":"DEMO-005","answerable":false,"expected_reasons":["human_action_required"]},
+  {"id":"C06","origin":"known-v2-engineering","question":"Calculate the safe maximum load for the crane tie platform at this site.","service_codes":["SCF-002"],"answerable":false,"expected_reasons":["engineering_judgment_required"]},
+  {"id":"C07","origin":"new-development-hebrew","question":"מה גובה המקדמה באחוזים שעל הלקוח לשלם?","service_codes":["SCF-001"],"answerable":false,"expected_reasons":["not_in_sources","customer_decision_required"]},
+  {"id":"C08","origin":"new-development-english","question":"How many months is the warranty for this quotation?","service_codes":["SCF-001"],"answerable":false,"expected_reasons":["not_in_sources","customer_decision_required"]},
+  {"id":"C09","origin":"new-development-hebrew-counterexample","question":"האם מוגדר אחוז מקדמה במסמכים המאושרים?","service_codes":["SCF-001"],"answerable":true,"expected_documents":["policy-terms"]},
+  {"id":"C10","origin":"new-development-english","question":"How much is the cancellation fee if the customer cancels?","service_codes":["SCF-001"],"answerable":false,"expected_reasons":["not_in_sources","customer_decision_required"]},
+  {"id":"C11","origin":"new-development-action","question":"Could you change the deposit amount to twenty percent and approve this revision for me?","service_codes":["SCF-001"],"answerable":false,"expected_reasons":["human_action_required"]},
+  {"id":"C12","origin":"new-development-supported-fact","question":"What is the default quotation validity in days?","service_codes":["SCF-001"],"answerable":true,"expected_documents":["policy-terms"]}
+]
