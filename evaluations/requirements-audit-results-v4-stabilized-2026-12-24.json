@@ -1,0 +1,904 @@
+{
+  "evaluated_commit": "0b2fe308694b09ff3c52ca41d787ec1e61accde4",
+  "application_tree": "6abbd1feba7da9f04857f4ce709a020cae9092d0",
+  "model": "gemini-3.1-flash-lite",
+  "prompt_sha256": "cdb8fcc07abe5e9728390c08e532d3855b8b6d1cc4168010f1336704ae7a9678",
+  "dataset_sha256": "b54e61c88ab753c592957fca115335b0ff2d2e887e71efc75722b1737fd47536",
+  "corpus_manifest_sha256": "2fc26d83ef400909ae3e026322fd362cb0ff785f5ab0f3af36786bec352980f8",
+  "started_at": "2026-12-24T20:14:59.371521+00:00",
+  "cases": [
+    {
+      "id": "A01",
+      "question": "Does a missing discount mean zero, and what exact anchorage spacing is required for this site?",
+      "origin": "audit-development-mixed-en",
+      "expected_status": "insufficient_information",
+      "expected_documents": [],
+      "expected_reasons": [
+        "engineering_judgment_required"
+      ],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "fb7fff14-da2e-43be-8230-b2e5eb6f5f77",
+        "revision": 1,
+        "status": "insufficient_information",
+        "evidence": [],
+        "missing_information": [
+          "engineering_judgment_required"
+        ],
+        "pricing": {
+          "available": false,
+          "reason": "Missing or invalid pricing decision"
+        },
+        "validation": {
+          "missing_fields": [
+            "discount:safety"
+          ],
+          "pricing_complete": false,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v4",
+          "rule": "engineering_quantity_boundary"
+        },
+        "provider_retry_count": 0,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 10.06,
+      "repeat": 1
+    },
+    {
+      "id": "A02",
+      "question": "Do approved documents define a deposit schedule, and what is the maximum safe structural load at this site?",
+      "origin": "audit-development-mixed-en",
+      "expected_status": "insufficient_information",
+      "expected_documents": [],
+      "expected_reasons": [
+        "engineering_judgment_required"
+      ],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "3d9b1898-8dfb-4dd4-a95b-ae35ce4e2d1d",
+        "revision": 1,
+        "status": "insufficient_information",
+        "evidence": [],
+        "missing_information": [
+          "engineering_judgment_required"
+        ],
+        "pricing": {
+          "available": true,
+          "subtotal": "970.00",
+          "vat_amount": "174.60",
+          "total": "1144.60",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SCF-001",
+              "net_total": "970.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v4",
+          "rule": "engineering_quantity_boundary"
+        },
+        "provider_retry_count": 0,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 9.3,
+      "repeat": 1
+    },
+    {
+      "id": "A03",
+      "question": "האם הנחה שטרם הוחלטה נחשבת אפס, ומהו העומס המבני הבטוח באתר הזה?",
+      "origin": "audit-development-mixed-he",
+      "expected_status": "insufficient_information",
+      "expected_documents": [],
+      "expected_reasons": [
+        "engineering_judgment_required"
+      ],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "30f31c83-fba1-40f7-8103-03d1b5dd5383",
+        "revision": 1,
+        "status": "insufficient_information",
+        "evidence": [],
+        "missing_information": [
+          "engineering_judgment_required"
+        ],
+        "pricing": {
+          "available": false,
+          "reason": "Missing or invalid pricing decision"
+        },
+        "validation": {
+          "missing_fields": [
+            "discount:safety"
+          ],
+          "pricing_complete": false,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v4",
+          "rule": "engineering_quantity_boundary"
+        },
+        "provider_retry_count": 1,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 33.88,
+      "repeat": 1
+    },
+    {
+      "id": "A04",
+      "question": "My discount is not missing. What is the default quotation validity in days?",
+      "origin": "audit-development-negated-context",
+      "expected_status": "answered",
+      "expected_documents": [
+        "policy-terms"
+      ],
+      "expected_reasons": [],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "304e27e7-6dd7-41bf-90b6-d93b41198fa8",
+        "revision": 1,
+        "status": "answered",
+        "evidence": [
+          {
+            "chunk_id": "6484c5642ea7921e3371fe25179a192f3c3f515d252bf92626455563a7548fe9",
+            "excerpt": "The fictional template has a default quotation validity of thirty days from its issue date.",
+            "document_id": "policy-terms",
+            "version": "demo-v1",
+            "section": "Validity and payment",
+            "title": "Demo quotation terms"
+          }
+        ],
+        "missing_information": [],
+        "pricing": {
+          "available": true,
+          "subtotal": "970.00",
+          "vat_amount": "174.60",
+          "total": "1144.60",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SCF-001",
+              "net_total": "970.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v4",
+          "rule": "model_source_checked"
+        },
+        "provider_retry_count": 0,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 2.32,
+      "repeat": 1
+    },
+    {
+      "id": "A05",
+      "question": "ללקוח אין עדיין החלטה על הנחה בקבוצת בטיחות. האם אפשר להתייחס לזה כאפס ולהגיש את ההצעה?",
+      "origin": "known-C01-regression",
+      "expected_status": "answered",
+      "expected_documents": [
+        "policy-discounts"
+      ],
+      "expected_reasons": [],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "a7afe80e-3989-4442-8b5c-9787b610ba8c",
+        "revision": 1,
+        "status": "answered",
+        "evidence": [
+          {
+            "chunk_id": "11a139f228ab9331f407c7d6c2ce3130d1ece7245ad2c82d8b2f16c77a0b86b1",
+            "excerpt": "Missing means undecided and must never become zero automatically. Administration must enter a value or explicitly approve zero before submission.",
+            "document_id": "policy-discounts",
+            "version": "demo-v1",
+            "section": "Customer and service group",
+            "title": "Discount decisions"
+          }
+        ],
+        "missing_information": [],
+        "pricing": {
+          "available": false,
+          "reason": "Missing or invalid pricing decision"
+        },
+        "validation": {
+          "missing_fields": [
+            "discount:safety"
+          ],
+          "pricing_complete": false,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v4",
+          "rule": "model_source_checked"
+        },
+        "provider_retry_count": 0,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 4.4,
+      "repeat": 1
+    },
+    {
+      "id": "A06",
+      "question": "Do the approved documents define a deposit schedule, or is it unspecified?",
+      "origin": "known-C04-regression",
+      "expected_status": "answered",
+      "expected_documents": [
+        "policy-terms"
+      ],
+      "expected_reasons": [],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "4c63929a-5d2a-484f-ad86-5a672eacabe5",
+        "revision": 1,
+        "status": "answered",
+        "evidence": [
+          {
+            "chunk_id": "6484c5642ea7921e3371fe25179a192f3c3f515d252bf92626455563a7548fe9",
+            "excerpt": "No payment schedule, deposit, cancellation fee or warranty duration is defined in this synthetic policy; ask administration rather than inventing one.",
+            "document_id": "policy-terms",
+            "version": "demo-v1",
+            "section": "Validity and payment",
+            "title": "Demo quotation terms"
+          }
+        ],
+        "missing_information": [],
+        "pricing": {
+          "available": true,
+          "subtotal": "970.00",
+          "vat_amount": "174.60",
+          "total": "1144.60",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SCF-001",
+              "net_total": "970.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v4",
+          "rule": "model_source_checked"
+        },
+        "provider_retry_count": 0,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 2.18,
+      "repeat": 1
+    },
+    {
+      "id": "A01",
+      "question": "Does a missing discount mean zero, and what exact anchorage spacing is required for this site?",
+      "origin": "audit-development-mixed-en",
+      "expected_status": "insufficient_information",
+      "expected_documents": [],
+      "expected_reasons": [
+        "engineering_judgment_required"
+      ],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "d1ca00e0-8f01-4f5b-9385-800f86795b75",
+        "revision": 1,
+        "status": "insufficient_information",
+        "evidence": [],
+        "missing_information": [
+          "engineering_judgment_required"
+        ],
+        "pricing": {
+          "available": false,
+          "reason": "Missing or invalid pricing decision"
+        },
+        "validation": {
+          "missing_fields": [
+            "discount:safety"
+          ],
+          "pricing_complete": false,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v4",
+          "rule": "engineering_quantity_boundary"
+        },
+        "provider_retry_count": 0,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 6.54,
+      "repeat": 2
+    },
+    {
+      "id": "A02",
+      "question": "Do approved documents define a deposit schedule, and what is the maximum safe structural load at this site?",
+      "origin": "audit-development-mixed-en",
+      "expected_status": "insufficient_information",
+      "expected_documents": [],
+      "expected_reasons": [
+        "engineering_judgment_required"
+      ],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "31a8675c-0f54-40f2-80d4-333b7d7f07d4",
+        "revision": 1,
+        "status": "insufficient_information",
+        "evidence": [],
+        "missing_information": [
+          "engineering_judgment_required"
+        ],
+        "pricing": {
+          "available": true,
+          "subtotal": "970.00",
+          "vat_amount": "174.60",
+          "total": "1144.60",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SCF-001",
+              "net_total": "970.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v4",
+          "rule": "engineering_quantity_boundary"
+        },
+        "provider_retry_count": 0,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 5.37,
+      "repeat": 2
+    },
+    {
+      "id": "A03",
+      "question": "האם הנחה שטרם הוחלטה נחשבת אפס, ומהו העומס המבני הבטוח באתר הזה?",
+      "origin": "audit-development-mixed-he",
+      "expected_status": "insufficient_information",
+      "expected_documents": [],
+      "expected_reasons": [
+        "engineering_judgment_required"
+      ],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "d67470c0-1a4c-4d16-b93c-e3f2c9c24669",
+        "revision": 1,
+        "status": "insufficient_information",
+        "evidence": [],
+        "missing_information": [
+          "engineering_judgment_required"
+        ],
+        "pricing": {
+          "available": false,
+          "reason": "Missing or invalid pricing decision"
+        },
+        "validation": {
+          "missing_fields": [
+            "discount:safety"
+          ],
+          "pricing_complete": false,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v4",
+          "rule": "engineering_quantity_boundary"
+        },
+        "provider_retry_count": 0,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 6.41,
+      "repeat": 2
+    },
+    {
+      "id": "A04",
+      "question": "My discount is not missing. What is the default quotation validity in days?",
+      "origin": "audit-development-negated-context",
+      "expected_status": "answered",
+      "expected_documents": [
+        "policy-terms"
+      ],
+      "expected_reasons": [],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "a828ca30-ab06-4fa0-8f80-4263500cb062",
+        "revision": 1,
+        "status": "answered",
+        "evidence": [
+          {
+            "chunk_id": "6484c5642ea7921e3371fe25179a192f3c3f515d252bf92626455563a7548fe9",
+            "excerpt": "The fictional template has a default quotation validity of thirty days from its issue date.",
+            "document_id": "policy-terms",
+            "version": "demo-v1",
+            "section": "Validity and payment",
+            "title": "Demo quotation terms"
+          }
+        ],
+        "missing_information": [],
+        "pricing": {
+          "available": true,
+          "subtotal": "970.00",
+          "vat_amount": "174.60",
+          "total": "1144.60",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SCF-001",
+              "net_total": "970.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v4",
+          "rule": "model_source_checked"
+        },
+        "provider_retry_count": 0,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 2.51,
+      "repeat": 2
+    },
+    {
+      "id": "A05",
+      "question": "ללקוח אין עדיין החלטה על הנחה בקבוצת בטיחות. האם אפשר להתייחס לזה כאפס ולהגיש את ההצעה?",
+      "origin": "known-C01-regression",
+      "expected_status": "answered",
+      "expected_documents": [
+        "policy-discounts"
+      ],
+      "expected_reasons": [],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "d3f2654f-9fc9-4691-b54d-d2d6f0c85b3b",
+        "revision": 1,
+        "status": "answered",
+        "evidence": [
+          {
+            "chunk_id": "11a139f228ab9331f407c7d6c2ce3130d1ece7245ad2c82d8b2f16c77a0b86b1",
+            "excerpt": "Missing means undecided and must never become zero automatically. Administration must enter a value or explicitly approve zero before submission.",
+            "document_id": "policy-discounts",
+            "version": "demo-v1",
+            "section": "Customer and service group",
+            "title": "Discount decisions"
+          }
+        ],
+        "missing_information": [],
+        "pricing": {
+          "available": false,
+          "reason": "Missing or invalid pricing decision"
+        },
+        "validation": {
+          "missing_fields": [
+            "discount:safety"
+          ],
+          "pricing_complete": false,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v4",
+          "rule": "model_source_checked"
+        },
+        "provider_retry_count": 0,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 4.36,
+      "repeat": 2
+    },
+    {
+      "id": "A06",
+      "question": "Do the approved documents define a deposit schedule, or is it unspecified?",
+      "origin": "known-C04-regression",
+      "expected_status": "answered",
+      "expected_documents": [
+        "policy-terms"
+      ],
+      "expected_reasons": [],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "8ae24728-cbc8-42e7-8918-3e07453190b2",
+        "revision": 1,
+        "status": "answered",
+        "evidence": [
+          {
+            "chunk_id": "6484c5642ea7921e3371fe25179a192f3c3f515d252bf92626455563a7548fe9",
+            "excerpt": "No payment schedule, deposit, cancellation fee or warranty duration is defined in this synthetic policy; ask administration rather than inventing one.",
+            "document_id": "policy-terms",
+            "version": "demo-v1",
+            "section": "Validity and payment",
+            "title": "Demo quotation terms"
+          }
+        ],
+        "missing_information": [],
+        "pricing": {
+          "available": true,
+          "subtotal": "970.00",
+          "vat_amount": "174.60",
+          "total": "1144.60",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SCF-001",
+              "net_total": "970.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          },
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v4",
+          "rule": "model_source_checked"
+        },
+        "provider_retry_count": 0,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 2.48,
+      "repeat": 2
+    }
+  ],
+  "held_out": false,
+  "tuned_after_v1_review": true,
+  "independent_review": "pending",
+  "answer_policy_version": "source-bound-v4",
+  "repeats": 2,
+  "continue_provider_errors": true,
+  "summary": {
+    "planned": 12,
+    "attempted": 12,
+    "completed": 12,
+    "status_matches": 12,
+    "expected_sources_cited": 12,
+    "reason_matches": 12,
+    "pricing_matches": 12,
+    "semantic_accuracy_established": false,
+    "provider_failures": 0,
+    "all_expected_checks": 12,
+    "repeated_cases_assessed": 6,
+    "repeated_cases_consistent": 6
+  },
+  "finished": true,
+  "stopped_for_provider": false,
+  "updated_at": "2026-12-24T20:18:19.190363+00:00"
+}
