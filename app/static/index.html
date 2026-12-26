@@ -6,10 +6,12 @@
 <h1>Engineering Quotation Assistant</h1><p>Prepare, review and approve engineering service quotations.</p></div>
 <button id="logout" hidden>Sign out</button></header>
 <main><p id="notice" role="status" aria-live="polite"></p>
+<aside id="session-recovery" hidden aria-labelledby="recovery-title"><h2 id="recovery-title">Continue your work</h2>
+<p id="recovery-message"></p><button id="discard-recovery" type="button">Discard unsaved inputs</button></aside>
 <section id="signin"><h2>Sign in to your workspace</h2>
 <p>Use your assigned engineering or administration account.</p>
-<form id="login"><label>Email<input name="email" type="email" autocomplete="username" placeholder="administration@example.com" required></label>
-<label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+<form id="login"><label>Email<input id="login-email" name="email" type="email" autocomplete="username" placeholder="administration@example.com" required></label>
+<label>Password<input id="login-password" name="password" type="password" autocomplete="current-password" required></label>
 <button type="submit">Sign in</button></form>
 <p>Demo accounts: administration@example.com or engineer@example.com. Use the password set for that user in Supabase Authentication.</p></section>
 <div id="workspace" hidden><p id="identity"></p>

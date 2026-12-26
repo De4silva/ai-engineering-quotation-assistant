@@ -37,15 +37,19 @@ def main():
     repo.initialize(seed_demo=True)
     key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
     issuer = "https://browser-auth.synthetic.invalid"
-    roles = {"engineer@example.com": "engineer", "administration@example.com": "administration"}
+    # Extra identities exercise re-entry isolation only in this disposable fixture.
+    identities = {"engineer@example.com": ("browser-engineer", "engineer"),
+        "administration@example.com": ("browser-administration", "administration"),
+        "administration2@example.com": ("browser-other-administration", "administration"),
+        "changed-role@example.com": ("browser-administration", "engineer")}
     def login_provider(url, **kwargs):
         assert url == issuer + "/auth/v1/token?grant_type=password"
         data = kwargs["json"]
-        if data.get("password") != "synthetic-browser-only" or data.get("email") not in roles:
+        if data.get("password") != "synthetic-browser-only" or data.get("email") not in identities:
             return httpx.Response(400, json={"error_code": "invalid_credentials"})
-        role = roles[data["email"]]
+        user_id, role = identities[data["email"]]
         now = datetime.now(timezone.utc)
-        token = jwt.encode({"sub": "browser-" + role, "iat": now, "exp": now + timedelta(minutes=20),
+        token = jwt.encode({"sub": user_id, "iat": now, "exp": now + timedelta(minutes=20),
             "iss": issuer + "/auth/v1", "aud": "authenticated", "app_metadata": {"quotation_role": role}}, key, algorithm="RS256")
         return httpx.Response(200, json={"access_token": token, "expires_in": 1200})
     remote = {}
