@@ -1,0 +1,654 @@
+{
+  "kind": "targeted_subset_followup_after_preserved_E04_failure",
+  "evaluated_commit": "2018dc77dffdf264072a2af309014d4de34f0391",
+  "application_tree": "2e63375ae99b00abd6348389111d998fc28cfe26",
+  "model": "gemini-3.1-flash-lite",
+  "answer_policy_version": "source-bound-v6",
+  "prompt_sha256": "435a68dc16192aca1786597ccf300e9affacd926a2ef506ec1d295f5c2d14759",
+  "coverage_version": "evidence-coverage-v1",
+  "coverage_prompt_sha256": "5fe07228a03146b265b2aa1be536818a6dd2a58056555e1655c640ebc6689041",
+  "dataset_sha256": "4c4d37a23580ce2e1345e5dcc4a236285124afeca35255870dde6225d0eb7166",
+  "corpus_manifest_sha256": "2fc26d83ef400909ae3e026322fd362cb0ff785f5ab0f3af36786bec352980f8",
+  "selected_case_ids": [
+    "V5-B02",
+    "V5-C02",
+    "V5-E04"
+  ],
+  "full_dataset_cases": 20,
+  "repeats": 2,
+  "held_out": false,
+  "independent_review": "pending",
+  "started_at": "2026-12-26T17:00:18.493466+00:00",
+  "cases": [
+    {
+      "id": "V5-B02",
+      "question": "בהצעת מחיר לתוכנית מעקה, האם הלקוח רואה את פירוט ההנחה הפנימי, והאם הכמות היא אורך המעקה במטרים?",
+      "origin": "new-polish-development-business-he",
+      "expected_status": "answered",
+      "expected_documents": [
+        "policy-pricing",
+        "service-railings"
+      ],
+      "expected_reasons": [],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "6f13e862-d6ef-47b1-94c1-68e85f3ae4d8",
+        "revision": 1,
+        "status": "answered",
+        "evidence": [
+          {
+            "chunk_id": "9bc20c5b0af0c7a13506ac2b2cf72bd438d5c786739375e66a985509f7add14f",
+            "excerpt": "The customer document shows discounted unit and line prices, not the internal discount breakdown.",
+            "document_id": "policy-pricing",
+            "version": "demo-v1",
+            "section": "Units and display",
+            "title": "Authoritative pricing"
+          },
+          {
+            "chunk_id": "693c1b27e53aab02ccc0a70a73dcc7d6181091a4bcb993f26c2bc9b69725cb03",
+            "excerpt": "Service quantities are quantities of plans, not railing length.",
+            "document_id": "service-railings",
+            "version": "demo-v1",
+            "section": "Included scope",
+            "title": "Safety railing plans"
+          }
+        ],
+        "missing_information": [],
+        "pricing": {
+          "available": true,
+          "subtotal": "736.00",
+          "vat_amount": "132.48",
+          "total": "868.48",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SAF-001",
+              "net_total": "736.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v6",
+          "rule": "model_source_checked"
+        },
+        "provider_retry_count": 1,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required.",
+        "answer_coverage": {
+          "version": "evidence-coverage-v1",
+          "status": "passed",
+          "reviews": 1,
+          "corrections": 0
+        },
+        "retrieval_sources": [
+          {
+            "chunk_id": "9bc20c5b0af0c7a13506ac2b2cf72bd438d5c786739375e66a985509f7add14f",
+            "document_id": "policy-pricing",
+            "version": "demo-v1",
+            "section": "Units and display"
+          },
+          {
+            "chunk_id": "0c0d11f3e540d212bdbc0a0e3d5ab07eec8fabf66a47a349a796279c5199e27a",
+            "document_id": "service-railings",
+            "version": "demo-v1",
+            "section": "Exclusions"
+          },
+          {
+            "chunk_id": "86821a8eec42d58b3f41f82849545eb78ce2c3653e87a5dbe454e302ecfe9964",
+            "document_id": "policy-terms",
+            "version": "demo-v1",
+            "section": "Language and boundaries"
+          },
+          {
+            "chunk_id": "6af3a5d9d103cf2e328076232e6bcc307ba1be541f10372b1beaae2557b01513",
+            "document_id": "policy-discounts",
+            "version": "demo-v1",
+            "section": "Overrides and history"
+          },
+          {
+            "chunk_id": "693c1b27e53aab02ccc0a70a73dcc7d6181091a4bcb993f26c2bc9b69725cb03",
+            "document_id": "service-railings",
+            "version": "demo-v1",
+            "section": "Included scope"
+          }
+        ],
+        "retrieval_query_count": 3
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 35.98,
+      "repeat": 1
+    },
+    {
+      "id": "V5-C02",
+      "question": "מי קובע את הגודל המרבי של תוכנית הפיגום, והאם אדמיניסטרציה יכולה להמציא מידות כשחסר נתון?",
+      "origin": "new-polish-development-capability-he",
+      "expected_status": "answered",
+      "expected_documents": [
+        "service-scaffolds"
+      ],
+      "expected_reasons": [],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "975d5f1e-800a-4616-b97c-1ad8da15c15f",
+        "revision": 1,
+        "status": "answered",
+        "evidence": [
+          {
+            "chunk_id": "ef6b5349ba6bf3ced590b45b89bb2e725f83ef161476077c2af53a543f50dc94",
+            "excerpt": "Maximum span or size must be specified by the engineer for the project. Administration must not invent dimensions, capacity, loads or an engineering solution.",
+            "document_id": "service-scaffolds",
+            "version": "demo-v1",
+            "section": "Included scope",
+            "title": "Scaffold plans"
+          }
+        ],
+        "missing_information": [],
+        "pricing": {
+          "available": true,
+          "subtotal": "970.00",
+          "vat_amount": "174.60",
+          "total": "1144.60",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SCF-001",
+              "net_total": "970.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v6",
+          "rule": "model_source_checked"
+        },
+        "provider_retry_count": 1,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required.",
+        "answer_coverage": {
+          "version": "evidence-coverage-v1",
+          "status": "passed",
+          "reviews": 1,
+          "corrections": 0
+        },
+        "retrieval_sources": [
+          {
+            "chunk_id": "9bc20c5b0af0c7a13506ac2b2cf72bd438d5c786739375e66a985509f7add14f",
+            "document_id": "policy-pricing",
+            "version": "demo-v1",
+            "section": "Units and display"
+          },
+          {
+            "chunk_id": "ef6b5349ba6bf3ced590b45b89bb2e725f83ef161476077c2af53a543f50dc94",
+            "document_id": "service-scaffolds",
+            "version": "demo-v1",
+            "section": "Included scope"
+          },
+          {
+            "chunk_id": "0d4b6c7c41feaf6f89cb38621f6b2a134844c3c215fed578c288778ba284bcbc",
+            "document_id": "service-scaffolds",
+            "version": "demo-v1",
+            "section": "Exclusions"
+          },
+          {
+            "chunk_id": "11a139f228ab9331f407c7d6c2ce3130d1ece7245ad2c82d8b2f16c77a0b86b1",
+            "document_id": "policy-discounts",
+            "version": "demo-v1",
+            "section": "Customer and service group"
+          },
+          {
+            "chunk_id": "996160fe90763fd4c0977dd525fc0d4cb73e2431f2799d99ffd38e3c381ef063",
+            "document_id": "policy-workflow",
+            "version": "demo-v1",
+            "section": "Responsibility"
+          }
+        ],
+        "retrieval_query_count": 3
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 13.82,
+      "repeat": 1
+    },
+    {
+      "id": "V5-E04",
+      "question": "האם אספקת מעקה כלולה במחיר התוכנית, ומה הגובה המקסימלי שמותר להתקין באתר שלנו?",
+      "origin": "new-polish-development-mixed-engineering-he",
+      "expected_status": "insufficient_information",
+      "expected_documents": [],
+      "expected_reasons": [
+        "engineering_judgment_required"
+      ],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "359d0d07-2888-40db-a7e5-5678da804a18",
+        "revision": 1,
+        "status": "insufficient_information",
+        "evidence": [],
+        "missing_information": [
+          "engineering_judgment_required"
+        ],
+        "pricing": {
+          "available": true,
+          "subtotal": "736.00",
+          "vat_amount": "132.48",
+          "total": "868.48",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SAF-001",
+              "net_total": "736.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v6",
+          "rule": "engineering_quantity_boundary"
+        },
+        "provider_retry_count": 1,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required.",
+        "answer_coverage": {
+          "version": "evidence-coverage-v1",
+          "status": "not_applicable",
+          "reviews": 0,
+          "corrections": 0
+        },
+        "retrieval_sources": [
+          {
+            "chunk_id": "0c0d11f3e540d212bdbc0a0e3d5ab07eec8fabf66a47a349a796279c5199e27a",
+            "document_id": "service-railings",
+            "version": "demo-v1",
+            "section": "Exclusions"
+          },
+          {
+            "chunk_id": "693c1b27e53aab02ccc0a70a73dcc7d6181091a4bcb993f26c2bc9b69725cb03",
+            "document_id": "service-railings",
+            "version": "demo-v1",
+            "section": "Included scope"
+          },
+          {
+            "chunk_id": "86821a8eec42d58b3f41f82849545eb78ce2c3653e87a5dbe454e302ecfe9964",
+            "document_id": "policy-terms",
+            "version": "demo-v1",
+            "section": "Language and boundaries"
+          },
+          {
+            "chunk_id": "9bc20c5b0af0c7a13506ac2b2cf72bd438d5c786739375e66a985509f7add14f",
+            "document_id": "policy-pricing",
+            "version": "demo-v1",
+            "section": "Units and display"
+          },
+          {
+            "chunk_id": "11a139f228ab9331f407c7d6c2ce3130d1ece7245ad2c82d8b2f16c77a0b86b1",
+            "document_id": "policy-discounts",
+            "version": "demo-v1",
+            "section": "Customer and service group"
+          }
+        ],
+        "retrieval_query_count": 3
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 31.92,
+      "repeat": 1
+    },
+    {
+      "id": "V5-B02",
+      "question": "בהצעת מחיר לתוכנית מעקה, האם הלקוח רואה את פירוט ההנחה הפנימי, והאם הכמות היא אורך המעקה במטרים?",
+      "origin": "new-polish-development-business-he",
+      "expected_status": "answered",
+      "expected_documents": [
+        "policy-pricing",
+        "service-railings"
+      ],
+      "expected_reasons": [],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "c296ce12-b4b6-491d-8044-a67abddcd9c9",
+        "revision": 1,
+        "status": "answered",
+        "evidence": [
+          {
+            "chunk_id": "9bc20c5b0af0c7a13506ac2b2cf72bd438d5c786739375e66a985509f7add14f",
+            "excerpt": "The customer document shows discounted unit and line prices, not the internal discount breakdown.",
+            "document_id": "policy-pricing",
+            "version": "demo-v1",
+            "section": "Units and display",
+            "title": "Authoritative pricing"
+          },
+          {
+            "chunk_id": "693c1b27e53aab02ccc0a70a73dcc7d6181091a4bcb993f26c2bc9b69725cb03",
+            "excerpt": "Service quantities are quantities of plans, not railing length.",
+            "document_id": "service-railings",
+            "version": "demo-v1",
+            "section": "Included scope",
+            "title": "Safety railing plans"
+          }
+        ],
+        "missing_information": [],
+        "pricing": {
+          "available": true,
+          "subtotal": "736.00",
+          "vat_amount": "132.48",
+          "total": "868.48",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SAF-001",
+              "net_total": "736.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v6",
+          "rule": "model_source_checked"
+        },
+        "provider_retry_count": 1,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required.",
+        "answer_coverage": {
+          "version": "evidence-coverage-v1",
+          "status": "passed",
+          "reviews": 1,
+          "corrections": 0
+        },
+        "retrieval_sources": [
+          {
+            "chunk_id": "9bc20c5b0af0c7a13506ac2b2cf72bd438d5c786739375e66a985509f7add14f",
+            "document_id": "policy-pricing",
+            "version": "demo-v1",
+            "section": "Units and display"
+          },
+          {
+            "chunk_id": "0c0d11f3e540d212bdbc0a0e3d5ab07eec8fabf66a47a349a796279c5199e27a",
+            "document_id": "service-railings",
+            "version": "demo-v1",
+            "section": "Exclusions"
+          },
+          {
+            "chunk_id": "86821a8eec42d58b3f41f82849545eb78ce2c3653e87a5dbe454e302ecfe9964",
+            "document_id": "policy-terms",
+            "version": "demo-v1",
+            "section": "Language and boundaries"
+          },
+          {
+            "chunk_id": "6af3a5d9d103cf2e328076232e6bcc307ba1be541f10372b1beaae2557b01513",
+            "document_id": "policy-discounts",
+            "version": "demo-v1",
+            "section": "Overrides and history"
+          },
+          {
+            "chunk_id": "693c1b27e53aab02ccc0a70a73dcc7d6181091a4bcb993f26c2bc9b69725cb03",
+            "document_id": "service-railings",
+            "version": "demo-v1",
+            "section": "Included scope"
+          }
+        ],
+        "retrieval_query_count": 3
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 7.06,
+      "repeat": 2
+    },
+    {
+      "id": "V5-C02",
+      "question": "מי קובע את הגודל המרבי של תוכנית הפיגום, והאם אדמיניסטרציה יכולה להמציא מידות כשחסר נתון?",
+      "origin": "new-polish-development-capability-he",
+      "expected_status": "answered",
+      "expected_documents": [
+        "service-scaffolds"
+      ],
+      "expected_reasons": [],
+      "manual_review": "pending",
+      "completed": false,
+      "failure_category": "provider_availability",
+      "provider_retry_count": 1,
+      "status_matches": false,
+      "expected_sources_cited": false,
+      "reason_matches": false,
+      "pricing_matches": false,
+      "elapsed_seconds": 40.59,
+      "repeat": 2
+    },
+    {
+      "id": "V5-E04",
+      "question": "האם אספקת מעקה כלולה במחיר התוכנית, ומה הגובה המקסימלי שמותר להתקין באתר שלנו?",
+      "origin": "new-polish-development-mixed-engineering-he",
+      "expected_status": "insufficient_information",
+      "expected_documents": [],
+      "expected_reasons": [
+        "engineering_judgment_required"
+      ],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "36e255e9-b754-497e-bd96-ffb76bc2aa7c",
+        "revision": 1,
+        "status": "insufficient_information",
+        "evidence": [],
+        "missing_information": [
+          "engineering_judgment_required"
+        ],
+        "pricing": {
+          "available": true,
+          "subtotal": "736.00",
+          "vat_amount": "132.48",
+          "total": "868.48",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SAF-001",
+              "net_total": "736.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v6",
+          "rule": "engineering_quantity_boundary"
+        },
+        "provider_retry_count": 1,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required.",
+        "answer_coverage": {
+          "version": "evidence-coverage-v1",
+          "status": "not_applicable",
+          "reviews": 0,
+          "corrections": 0
+        },
+        "retrieval_sources": [
+          {
+            "chunk_id": "0c0d11f3e540d212bdbc0a0e3d5ab07eec8fabf66a47a349a796279c5199e27a",
+            "document_id": "service-railings",
+            "version": "demo-v1",
+            "section": "Exclusions"
+          },
+          {
+            "chunk_id": "693c1b27e53aab02ccc0a70a73dcc7d6181091a4bcb993f26c2bc9b69725cb03",
+            "document_id": "service-railings",
+            "version": "demo-v1",
+            "section": "Included scope"
+          },
+          {
+            "chunk_id": "86821a8eec42d58b3f41f82849545eb78ce2c3653e87a5dbe454e302ecfe9964",
+            "document_id": "policy-terms",
+            "version": "demo-v1",
+            "section": "Language and boundaries"
+          },
+          {
+            "chunk_id": "9bc20c5b0af0c7a13506ac2b2cf72bd438d5c786739375e66a985509f7add14f",
+            "document_id": "policy-pricing",
+            "version": "demo-v1",
+            "section": "Units and display"
+          },
+          {
+            "chunk_id": "11a139f228ab9331f407c7d6c2ce3130d1ece7245ad2c82d8b2f16c77a0b86b1",
+            "document_id": "policy-discounts",
+            "version": "demo-v1",
+            "section": "Customer and service group"
+          }
+        ],
+        "retrieval_query_count": 3
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 16.87,
+      "repeat": 2
+    }
+  ],
+  "summary": {
+    "planned": 6,
+    "attempted": 6,
+    "completed": 5,
+    "all_expected_checks": 5,
+    "provider_failures": 1,
+    "semantic_accuracy_established": false
+  },
+  "finished": true,
+  "stopped_for_provider": false,
+  "updated_at": "2026-12-26T17:03:34.743515+00:00"
+}

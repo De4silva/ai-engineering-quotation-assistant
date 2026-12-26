@@ -1,5 +1,7 @@
 # Fresh hosted polish checks — 2026-12-26
 
+> Follow-up: the owner subsequently attached the actual hosted PDF. Its [file-based visual review passed](verification-hosted-pdf-2026-12-26.md), closing the visual gate that was blocked during the browser session below. The initial B02 partial answer remains unchanged failure evidence; [the later code correction and new provider run](answer-coverage-fix-2026-12-26.md) use a separate source identity.
+
 ## Result and scope
 
 The owner completed sign-in in the existing engineer and administration example tabs. Fresh authenticated checks succeeded for both roles, a supported scope/unit answer, the undefined travel-supplement refusal and approved-PDF preparation. **Assistant quality acceptance remains open:** the unchanged V5-B02 compound question returned a partial answer marked complete.

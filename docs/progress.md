@@ -1,5 +1,7 @@
 # Project progress
 
+> Current correction checkpoint - 2026-12-26: source `2018dc7` passed **183 cloud tests without skips**, Compose/restart and Chromium acceptance. The [correction report](answer-coverage-fix-2026-12-26.md) records the original display/unit fix, the preserved full-run site-height counterexample, the recognized engineering-value safeguard and separately labelled follow-up checks. The actual attached hosted PDF passed [one-page file-based visual review](verification-hosted-pdf-2026-12-26.md), closing the earlier visual gate. Historical provider failures remain visible. The candidate is in PR #29 and has not been merged or deployed by this follow-up.
+
 > Current checkpoint — 2026-12-26: source `dbfb21d` is Live and both owner roles signed in. Approved v3 / 4463.35 ILS persisted; supported scope/unit and travel-refusal checks passed. Exact frozen V5-B02 returned a partial answer, so assistant quality acceptance remains open. The forty-attempt Gemini run returned 37 verified outputs, two verification failures and one provider failure. Fresh approved-PDF link generated; visual inspection was blocked and remains unverified. Drive continuity stays owner-deferred. [Current release evidence](polish-closure-2026-12-26.md), [fresh hosted observations](verification-hosted-polish-2026-12-26.md), [complete semantic review](../evaluations/polish-review-v5.md).
 
 ## Historical checkpoint — 2026-12-23

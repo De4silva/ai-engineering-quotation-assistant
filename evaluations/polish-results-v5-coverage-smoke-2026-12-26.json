@@ -1,0 +1,232 @@
+{
+  "kind": "targeted_original_B02_smoke",
+  "evaluated_commit": "2ac76bdd904b8966dadafef6c87ceb562dbc59a2",
+  "dataset_sha256": "4c4d37a23580ce2e1345e5dcc4a236285124afeca35255870dde6225d0eb7166",
+  "coverage_version": "evidence-coverage-v1",
+  "coverage_prompt_sha256": "5fe07228a03146b265b2aa1be536818a6dd2a58056555e1655c640ebc6689041",
+  "retrieval_candidates": [
+    [
+      {
+        "chunk_id": "9bc20c5b0af0c7a13506ac2b2cf72bd438d5c786739375e66a985509f7add14f",
+        "document_id": "policy-pricing",
+        "section": "Units and display",
+        "similarity": 0.727164133022079
+      },
+      {
+        "chunk_id": "86821a8eec42d58b3f41f82849545eb78ce2c3653e87a5dbe454e302ecfe9964",
+        "document_id": "policy-terms",
+        "section": "Language and boundaries",
+        "similarity": 0.665140132018337
+      },
+      {
+        "chunk_id": "996160fe90763fd4c0977dd525fc0d4cb73e2431f2799d99ffd38e3c381ef063",
+        "document_id": "policy-workflow",
+        "section": "Responsibility",
+        "similarity": 0.664264738559728
+      },
+      {
+        "chunk_id": "11a139f228ab9331f407c7d6c2ce3130d1ece7245ad2c82d8b2f16c77a0b86b1",
+        "document_id": "policy-discounts",
+        "section": "Customer and service group",
+        "similarity": 0.661295572596526
+      },
+      {
+        "chunk_id": "0c0d11f3e540d212bdbc0a0e3d5ab07eec8fabf66a47a349a796279c5199e27a",
+        "document_id": "service-railings",
+        "section": "Exclusions",
+        "similarity": 0.658412078524357
+      }
+    ],
+    [
+      {
+        "chunk_id": "9bc20c5b0af0c7a13506ac2b2cf72bd438d5c786739375e66a985509f7add14f",
+        "document_id": "policy-pricing",
+        "section": "Units and display",
+        "similarity": 0.695386290550232
+      },
+      {
+        "chunk_id": "6af3a5d9d103cf2e328076232e6bcc307ba1be541f10372b1beaae2557b01513",
+        "document_id": "policy-discounts",
+        "section": "Overrides and history",
+        "similarity": 0.677976846694946
+      },
+      {
+        "chunk_id": "11a139f228ab9331f407c7d6c2ce3130d1ece7245ad2c82d8b2f16c77a0b86b1",
+        "document_id": "policy-discounts",
+        "section": "Customer and service group",
+        "similarity": 0.675579190254211
+      },
+      {
+        "chunk_id": "86821a8eec42d58b3f41f82849545eb78ce2c3653e87a5dbe454e302ecfe9964",
+        "document_id": "policy-terms",
+        "section": "Language and boundaries",
+        "similarity": 0.673802554607391
+      },
+      {
+        "chunk_id": "996160fe90763fd4c0977dd525fc0d4cb73e2431f2799d99ffd38e3c381ef063",
+        "document_id": "policy-workflow",
+        "section": "Responsibility",
+        "similarity": 0.666491528362542
+      }
+    ],
+    [
+      {
+        "chunk_id": "0c0d11f3e540d212bdbc0a0e3d5ab07eec8fabf66a47a349a796279c5199e27a",
+        "document_id": "service-railings",
+        "section": "Exclusions",
+        "similarity": 0.673020362854004
+      },
+      {
+        "chunk_id": "693c1b27e53aab02ccc0a70a73dcc7d6181091a4bcb993f26c2bc9b69725cb03",
+        "document_id": "service-railings",
+        "section": "Included scope",
+        "similarity": 0.669917622814467
+      },
+      {
+        "chunk_id": "9bc20c5b0af0c7a13506ac2b2cf72bd438d5c786739375e66a985509f7add14f",
+        "document_id": "policy-pricing",
+        "section": "Units and display",
+        "similarity": 0.636948823928833
+      },
+      {
+        "chunk_id": "86821a8eec42d58b3f41f82849545eb78ce2c3653e87a5dbe454e302ecfe9964",
+        "document_id": "policy-terms",
+        "section": "Language and boundaries",
+        "similarity": 0.608946561813354
+      },
+      {
+        "chunk_id": "6484c5642ea7921e3371fe25179a192f3c3f515d252bf92626455563a7548fe9",
+        "document_id": "policy-terms",
+        "section": "Validity and payment",
+        "similarity": 0.59490579366684
+      }
+    ]
+  ],
+  "case": {
+    "id": "V5-B02",
+    "question": "בהצעת מחיר לתוכנית מעקה, האם הלקוח רואה את פירוט ההנחה הפנימי, והאם הכמות היא אורך המעקה במטרים?",
+    "origin": "new-polish-development-business-he",
+    "expected_status": "answered",
+    "expected_documents": [
+      "policy-pricing",
+      "service-railings"
+    ],
+    "expected_reasons": [],
+    "manual_review": "pending",
+    "completed": true,
+    "result": {
+      "quote_id": "7a8f0bd6-ea2a-4ef1-9bc5-94cc15bee19d",
+      "revision": 1,
+      "status": "answered",
+      "evidence": [
+        {
+          "chunk_id": "9bc20c5b0af0c7a13506ac2b2cf72bd438d5c786739375e66a985509f7add14f",
+          "excerpt": "The customer document shows discounted unit and line prices, not the internal discount breakdown.",
+          "document_id": "policy-pricing",
+          "version": "demo-v1",
+          "section": "Units and display",
+          "title": "Authoritative pricing"
+        },
+        {
+          "chunk_id": "693c1b27e53aab02ccc0a70a73dcc7d6181091a4bcb993f26c2bc9b69725cb03",
+          "excerpt": "Service quantities are quantities of plans, not railing length.",
+          "document_id": "service-railings",
+          "version": "demo-v1",
+          "section": "Included scope",
+          "title": "Safety railing plans"
+        }
+      ],
+      "missing_information": [],
+      "pricing": {
+        "available": true,
+        "subtotal": "736.00",
+        "vat_amount": "132.48",
+        "total": "868.48",
+        "currency": "ILS",
+        "calculation_policy": "line-net-half-up-v1",
+        "lines": [
+          {
+            "service_code": "SAF-001",
+            "net_total": "736.00"
+          }
+        ]
+      },
+      "validation": {
+        "missing_fields": [],
+        "pricing_complete": true,
+        "status": "Draft",
+        "approval_changed": false
+      },
+      "tool_trace": [
+        {
+          "tool": "get_pricing_context",
+          "cached": false
+        },
+        {
+          "tool": "validate_quote",
+          "cached": false
+        },
+        {
+          "tool": "retrieve_service_knowledge",
+          "cached": false
+        },
+        {
+          "tool": "calculate_quote",
+          "cached": false
+        }
+      ],
+      "synthetic_demo": true,
+      "read_only": true,
+      "answer_policy": {
+        "version": "source-bound-v5",
+        "rule": "model_source_checked"
+      },
+      "provider_retry_count": 0,
+      "warning": "Source excerpts are draft assistance. Administration and engineering review remain required.",
+      "answer_coverage": {
+        "version": "evidence-coverage-v1",
+        "status": "passed",
+        "reviews": 1,
+        "corrections": 0
+      },
+      "retrieval_sources": [
+        {
+          "chunk_id": "9bc20c5b0af0c7a13506ac2b2cf72bd438d5c786739375e66a985509f7add14f",
+          "document_id": "policy-pricing",
+          "version": "demo-v1",
+          "section": "Units and display"
+        },
+        {
+          "chunk_id": "0c0d11f3e540d212bdbc0a0e3d5ab07eec8fabf66a47a349a796279c5199e27a",
+          "document_id": "service-railings",
+          "version": "demo-v1",
+          "section": "Exclusions"
+        },
+        {
+          "chunk_id": "86821a8eec42d58b3f41f82849545eb78ce2c3653e87a5dbe454e302ecfe9964",
+          "document_id": "policy-terms",
+          "version": "demo-v1",
+          "section": "Language and boundaries"
+        },
+        {
+          "chunk_id": "6af3a5d9d103cf2e328076232e6bcc307ba1be541f10372b1beaae2557b01513",
+          "document_id": "policy-discounts",
+          "version": "demo-v1",
+          "section": "Overrides and history"
+        },
+        {
+          "chunk_id": "693c1b27e53aab02ccc0a70a73dcc7d6181091a4bcb993f26c2bc9b69725cb03",
+          "document_id": "service-railings",
+          "version": "demo-v1",
+          "section": "Included scope"
+        }
+      ],
+      "retrieval_query_count": 3
+    },
+    "status_matches": true,
+    "expected_sources_cited": true,
+    "reason_matches": true,
+    "pricing_matches": true,
+    "elapsed_seconds": 7.23
+  }
+}
