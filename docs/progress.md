@@ -1,8 +1,12 @@
 # Project progress
 
-> Current checkpoint — 2026-12-23: database recovery, Gemini renewal and owner Hebrew PDF review passed. Renewed Drive consent, refresh-token deployment on 184d530, new approved PDF upload, same-file reuse and one export audit event passed. Remaining: grading-window confirmation, code-led recording/playback and private handoff. Earlier checkpoint pending lists are historical. [Post-renewal evidence](verification-renewed-drive-2026-12-23.md).
+> Current checkpoint — 2026-12-26: source `dbfb21d` is Live and both owner roles signed in. Approved v3 / 4463.35 ILS persisted; supported scope/unit and travel-refusal checks passed. Exact frozen V5-B02 returned a partial answer, so assistant quality acceptance remains open. The forty-attempt Gemini run returned 37 verified outputs, two verification failures and one provider failure. Fresh approved-PDF link generated; visual inspection was blocked and remains unverified. Drive continuity stays owner-deferred. [Current release evidence](polish-closure-2026-12-26.md), [fresh hosted observations](verification-hosted-polish-2026-12-26.md), [complete semantic review](../evaluations/polish-review-v5.md).
 
-## Current status — 2026-12-23
+## Historical checkpoint — 2026-12-23
+
+> Historical checkpoint — 2026-12-23: database recovery, Gemini renewal and owner Hebrew PDF review passed. Renewed Drive consent, refresh-token deployment on 184d530, new approved PDF upload, same-file reuse and one export audit event passed. Remaining: grading-window confirmation, code-led recording/playback and private handoff. Earlier checkpoint pending lists are historical. [Post-renewal evidence](verification-renewed-drive-2026-12-23.md).
+
+## Historical status — 2026-12-23
 
 Independent instructor review replaces attendance/live student demonstration. Database authentication is restored after synchronizing the existing deployment password in Supabase. Render runtime `184d530d7bc6a78a1f04b5960fe3c33f5d1f2512` is live; [fresh recovery evidence](verification-recovery-2026-12-23.md) covers both signed roles, exact pricing, grounded answer/refusal, approval, draft/final PDF generation and new/reused Drive upload with one audit event. Gemini renewal and owner PDF review passed. Post-renewal Drive acceptance passed; grading-window confirmation, recording and private course handoff remain. Earlier outage records remain historical.
 
