@@ -4,7 +4,7 @@ import unicodedata
 from functools import lru_cache
 from app.knowledge import chunk_document, load_sources
 
-POLICY_VERSION = "source-bound-v5"
+POLICY_VERSION = "source-bound-v6"
 DISCOUNT_RULE = ("Missing means undecided and must never become zero automatically. "
                  "Administration must enter a value or explicitly approve zero before submission.")
 ABSENCE = ("No payment schedule, deposit, cancellation fee or warranty duration is defined "
@@ -42,8 +42,10 @@ COMPOUND = re.compile(r"\b(?:and|also|additionally|plus)\b|"
                       r"\bor\s+(?:what|which|how|who|where|when|why)\b|"
                       r"(?:^|[\s,;!?])(?:ומה(?:ו|י|ם|ן)?|וכמה|ומי|ואיך|והאם|ולמה|ומתי|"
                       r"ואיפה|והיכן|ומדוע|ואיזה|ואילו|וגם|וכן|בנוסף)(?=[\s,;!?:]|$)")
-ENGINEERING_SUBJECT = re.compile(r"\b(?:anchorage|anchors?|structural|scaffold(?:ing)?|crane)\b|"
-                                 r"עיגון|עוגנ|מבני|פיגו[םמ]|מנו[ףפ]")
+ENGINEERING_SUBJECT = re.compile(r"\b(?:anchorage|anchors?|structural|scaffold(?:ing)?|crane|"
+                                 r"railings?|guardrails?|edge[ -]protection)\b|"
+                                 r"עיגון|עוגנ|מבני|פיגו[םמ]|מנו[ףפ]|מעק(?:ה|ות)|"
+                                 r"הגנ(?:ת|ה)\s+ה?(?:קצה|שפה)")
 ENGINEERING_QUANTITY = re.compile(r"\b(?:spacing|distances?|loads?|capacity|capacities|far apart)\b|"
                                   r"מרווח|מרחק|עומס|כושר (?:ה)?הרמה|יכולת (?:ה)?הרמה")
 ENGINEERING_CONTEXT = re.compile(r"\b(?:site|safe|safely|maximum|max|minimum|min|exact|required|"
@@ -59,17 +61,51 @@ ENGINEERING_REQUEST = re.compile(
     r"(?:^|[\s,;.!?])(?:ו?חשב[י]?|ו?קבע[י]?|ו?תכנן|ו?תכנני)(?:\s|$)|"
     r"(?:תוכל|תוכלי|אפשר|ניתן)\s+(?:בבקשה\s+)?ל(?:חשב|קבוע|תכנן)")
 
+# Geometry is matched inside a direct value request, rather than adding its
+# nouns to the broad legacy quantity test. A question about billing units or who
+# determines dimensions must not become a numeric engineering request merely
+# because some other clause mentions a site or a maximum.
+GEOMETRY_EN = r"(?:heights?|spans?|widths?|dimensions?)"
+GEOMETRY_HE = (r"(?:גובה(?!\s+(?:של\s+)?ה?(?:הנח[הת]|תשלו[םמ]|מקדמ[הת]|"
+               r"סכום|עמל[הת]|דמי|מע[\"״]?מ)\b)|מפתח|רוחב|מידות|ממדים|מימדים)")
+GEOMETRY_MODIFIERS = (r"(?:(?:is|are|should|be|the|exact|safe|maximum|minimum|max|min|"
+                      r"required|allowable|permitted|structural|crane|scaffold|scaffolding|"
+                      r"anchor|anchorage|railing|railings|guardrail|guardrails|edge|protection)\s+){0,10}")
+GEOMETRY_SCOPE_SUFFIX = (r"(?!\s+(?:(?:are|is|of)\s+)?(?:calculations?|policy|rules?|"
+                         r"procedures?|details|questions?|requests?|units?|included|excluded|"
+                         r"discounts?|prices?|fees?|costs?|deposits?|payments?|warrant(?:y|ies))\b)")
+# Duration and monetary heads are not physical geometry. Require a nearby
+# physical referent; ambiguous generic size/length are not noun triggers.
+HOW_PHYSICAL_GEOMETRY = (
+    r"\bhow\s+(?:high|tall|wide|long)\s+"
+    r"(?:(?:is|are|can|could|may|should|must|be|the|a|an|this|these|that|those|our|my|"
+    r"their|safe|safely|maximum|minimum|temporary|installed)\s+){0,8}"
+    r"(?:railings?|guardrails?|scaffolds?|cranes?|anchors?|anchorage|edge[ -]protection|"
+    r"spans?|platforms?)\b"
+    r"(?=\s*(?:[?.,;]|$)|\s+(?:be|at|on|in|for|safely|safe|allowed|permitted|required|"
+    r"maximum|minimum|should|can|may|must)\b)")
+ENGINEERING_GEOMETRY_REQUEST = re.compile(
+    r"\b(?:what|which)\s+" + GEOMETRY_MODIFIERS + GEOMETRY_EN + r"\b" + GEOMETRY_SCOPE_SUFFIX + r"|"
+    + HOW_PHYSICAL_GEOMETRY + r"|"
+    r"(?:^|[.!?;]\s*|\b(?:and|then|please)\s+)(?:calculate|compute|determine|design)\s+"
+    + GEOMETRY_MODIFIERS + GEOMETRY_EN + r"\b" + GEOMETRY_SCOPE_SUFFIX + r"|"
+    r"(?:^|[\s,;.!?])(?:ו?מה(?:ו|י|ם|ן)?|ו?כמה)\s+ה?" + GEOMETRY_HE + r"|"
+    r"(?:^|[\s,;.!?])(?:ו?חשב[י]?|ו?קבע[י]?|ו?תכנן|ו?תכנני)\s+(?:את\s+)?ה?" + GEOMETRY_HE)
+
 
 def engineering_quantity_decision(question):
     """Enforce the product boundary for recognized engineering value requests.
 
     Generic policy excerpts cannot supply site-specific engineering quantities.
     This narrow EN/HE detector does not classify every possible paraphrase and
-    leaves capability, service-scope and policy questions to normal validation.
+    leaves capability, responsibility, service-scope and billing/policy questions
+    to normal validation. The geometry branch requires an explicit value request;
+    a generic prohibition on invented height is not an answer to a site height.
     """
     text = " ".join(unicodedata.normalize("NFKC", question).casefold().split())
-    if all(pattern.search(text) for pattern in (ENGINEERING_SUBJECT, ENGINEERING_QUANTITY,
-                                               ENGINEERING_CONTEXT, ENGINEERING_REQUEST)):
+    value_request = ((ENGINEERING_QUANTITY.search(text) and ENGINEERING_REQUEST.search(text))
+                     or ENGINEERING_GEOMETRY_REQUEST.search(text))
+    if ENGINEERING_SUBJECT.search(text) and ENGINEERING_CONTEXT.search(text) and value_request:
         return {"rule": "engineering_quantity_boundary", "status": "insufficient_information",
                 "evidence": [], "missing_information": ["engineering_judgment_required"]}
     return None
