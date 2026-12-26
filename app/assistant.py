@@ -186,6 +186,15 @@ For knowledge questions choose up to five short, relevant, EXACT contiguous exce
 from retrieved source text, with its chunk_id. Do not paraphrase. An answer is a
 selection of source excerpts, not a newly written contractual commitment.
 Return answered only when those excerpts directly answer the complete question.
+For a question with several requested facts, select evidence for every clause.
+An excerpt supporting one clause does not make the whole question answered.
+For billable-unit questions, cite the service's definition of what is counted
+(plans, visits or hours). A positive-whole-quantity rule alone does not establish
+that the service is billed by plans rather than length, area or another measure.
+When a question combines customer price display with a service's billing unit,
+both facts need direct evidence; do not substitute a general pricing constraint
+for the service-specific unit definition. If any clause lacks retrieved support,
+refuse the complete question with no evidence rather than mark a partial answer complete.
 Interpret the user's intent semantically, in Hebrew as well as English. A question
 ABOUT what is permitted, required, missing, or who is responsible is a knowledge
 question, even if it mentions discounts, zero, submission, approval or export.
