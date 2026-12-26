@@ -4,7 +4,7 @@ from app.answer_policy import (ABSENCE, DISCOUNT_RULE, TRAVEL_ABSENCE, approved_
     approved_discount_chunk, approved_travel_chunk, commercial_absence_decision,
     engineering_quantity_decision, source_bound_decision, travel_absence_decision)
 from app.assistant import AssistantError
-from tests.test_assistant import Embeddings, Store, quote
+from tests.test_assistant import Embeddings, Store, quote, simulated_coverage_pass
 
 
 class CommercialPolicyTests(unittest.TestCase):
@@ -101,7 +101,8 @@ class CommercialPolicyTests(unittest.TestCase):
                     "status":"insufficient_information","evidence":[],
                     "missing_information":["human_action_required"]}}])])
             q = quote("DEMO-005")
-            r = run_assistant(q, question, None, model=model, store=Discounts(), embedder=Embeddings())
+            r = run_assistant(q, question, None, model=model, store=Discounts(), embedder=Embeddings(),
+                              coverage_reviewer=simulated_coverage_pass)
             self.assertEqual(r["status"], "answered")
             self.assertEqual(r["evidence"][0]["excerpt"], DISCOUNT_RULE)
             self.assertFalse(r["pricing"]["available"])

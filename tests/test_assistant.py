@@ -67,6 +67,12 @@ def scripted_answer():
     ])
 
 
+def simulated_coverage_pass(question, sources, evidence, budget):
+    """Explicit reviewer fixture for tests of orchestration, pricing and provenance."""
+    return {"complete": True, "checks": [{"question_span": question,
+        "covered": True, "evidence_indices": list(range(len(evidence)))}]}
+
+
 class AssistantTests(unittest.TestCase):
     def session(self):
         return AssistantSession(quote(), "What is included?", Store(), Embeddings())
@@ -74,7 +80,8 @@ class AssistantTests(unittest.TestCase):
     def test_real_langchain_loop_executes_four_tools_and_structured_output(self):
         model, store, embedder = scripted_answer(), Store(), Embeddings()
         result = run_assistant(quote(), "What is included?", None, model=model,
-                               store=store, embedder=embedder)
+                               store=store, embedder=embedder,
+                               coverage_reviewer=simulated_coverage_pass)
         self.assertEqual(model.calls, 2)
         self.assertEqual({r["tool"] for r in result["tool_trace"]}, REQUIRED_TOOLS)
         self.assertEqual(result["evidence"][0]["version"], "v1")
@@ -123,7 +130,8 @@ class AssistantTests(unittest.TestCase):
         q = quote("DEMO-005")
         before = q
         result = run_assistant(q, "Does an undecided discount count as zero?", None,
-            model=model, store=PolicyStore(), embedder=Embeddings())
+            model=model, store=PolicyStore(), embedder=Embeddings(),
+            coverage_reviewer=simulated_coverage_pass)
         self.assertEqual(result["status"], "answered")
         self.assertFalse(result["pricing"]["available"])
         self.assertIn("discount:safety", result["validation"]["missing_fields"])

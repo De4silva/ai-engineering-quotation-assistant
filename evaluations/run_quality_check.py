@@ -14,6 +14,7 @@ from app.catalog import Selection, load_demo_catalog
 from app.database import PostgresRepository
 from app.workflow import Actor, Role, QuoteWorkflow
 from app.answer_policy import POLICY_VERSION
+from app.answer_coverage import COVERAGE_VERSION, COVERAGE_PROMPT
 from evaluations.run_benchmark import corpus_guard, failure_category, git
 
 
@@ -73,6 +74,8 @@ def main():
     report = {"evaluated_commit": git("rev-parse", "HEAD"),
         "application_tree": git("rev-parse", "HEAD:app"), "model": CHAT_MODEL,
         "prompt_sha256": hashlib.sha256(SYSTEM_PROMPT.encode()).hexdigest(),
+        "coverage_version": COVERAGE_VERSION,
+        "coverage_prompt_sha256": hashlib.sha256(COVERAGE_PROMPT.encode()).hexdigest(),
         "dataset_sha256": hashlib.sha256(raw).hexdigest(),
         "corpus_manifest_sha256": corpus_guard(repo),
         "started_at": datetime.now(timezone.utc).isoformat(), "cases": [],

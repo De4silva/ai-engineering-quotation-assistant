@@ -5,7 +5,7 @@ from google.genai.errors import ServerError, ClientError
 from app.provider_resilience import ProviderBudget, ProviderDeadline, provider_category
 from app.knowledge import DIMENSIONS, GeminiEmbedder
 from app.assistant import AssistantError, run_assistant
-from tests.test_assistant import ScriptedModel, Store, Embeddings, quote, scripted_answer
+from tests.test_assistant import ScriptedModel, Store, Embeddings, quote, scripted_answer, simulated_coverage_pass
 
 
 class ProviderResilienceTests(unittest.TestCase):
@@ -76,7 +76,8 @@ class ProviderResilienceTests(unittest.TestCase):
         q = quote()
         with patch("app.assistant.ProviderBudget", side_effect=self.budget):
             result = run_assistant(q, "What is included?", None, model=model,
-                                   store=Store(), embedder=Embeddings())
+                                   store=Store(), embedder=Embeddings(),
+                                   coverage_reviewer=simulated_coverage_pass)
         self.assertEqual(model.attempts, 3)
         self.assertEqual(result["provider_retry_count"], 1)
         self.assertEqual(result["revision"], 1)

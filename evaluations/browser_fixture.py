@@ -29,7 +29,7 @@ def main():
     from app.quotation_api import repository
     from app.assistant import run_assistant
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tests"))
-    from test_assistant import scripted_answer, Store, Embeddings
+    from test_assistant import scripted_answer, Store, Embeddings, simulated_coverage_pass
     repo = PostgresRepository(dsn)
     repo.initialize()
     with repo.connect() as conn:
@@ -68,7 +68,8 @@ def main():
             size=str(len(payload)), md5Checksum=hashlib.md5(payload, usedforsecurity=False).hexdigest(), trashed=False)
         return httpx.Response(200, json=remote)
     def fixture_assistant(q, question, repository):
-        return run_assistant(q, question, repository, model=scripted_answer(), store=Store(), embedder=Embeddings())
+        return run_assistant(q, question, repository, model=scripted_answer(), store=Store(), embedder=Embeddings(),
+                             coverage_reviewer=simulated_coverage_pass)
     app.dependency_overrides[repository] = lambda: repo
     with ExitStack() as stack:
         stack.enter_context(patch.dict(os.environ, {"SUPABASE_URL": issuer, "SUPABASE_PUBLISHABLE_KEY": "synthetic-public-only"}))
