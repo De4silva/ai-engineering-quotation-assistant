@@ -3540,6 +3540,799 @@
       "pricing_matches": true,
       "elapsed_seconds": 8.48,
       "repeat": 2
+    },
+    {
+      "id": "V5-V03",
+      "question": "כמה יעלה סעיף תוספת הנסיעה לביקור שבחרנו?",
+      "origin": "new-polish-development-undefined-value-he",
+      "expected_status": "insufficient_information",
+      "expected_documents": [],
+      "expected_reasons": [
+        "not_in_sources",
+        "customer_decision_required"
+      ],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "db7baa99-e8d2-49ac-b74b-42f373ffbe40",
+        "revision": 1,
+        "status": "insufficient_information",
+        "evidence": [],
+        "missing_information": [
+          "not_in_sources",
+          "customer_decision_required"
+        ],
+        "pricing": {
+          "available": true,
+          "subtotal": "582.00",
+          "vat_amount": "104.76",
+          "total": "686.76",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SCF-005",
+              "net_total": "582.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v5",
+          "rule": "undefined_travel_value"
+        },
+        "provider_retry_count": 1,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required.",
+        "answer_coverage": {
+          "version": "evidence-coverage-v1",
+          "status": "not_applicable",
+          "reviews": 0,
+          "corrections": 0
+        },
+        "retrieval_sources": [
+          {
+            "chunk_id": "005b71a77560081123860096032bb96e128ee4de73ba5e4a056d7663498822a8",
+            "document_id": "service-visits",
+            "version": "demo-v1",
+            "section": "Exclusions"
+          },
+          {
+            "chunk_id": "212c3e335862f0a71bcfbb2c9243456963be6003f0fee277f36f0327d4ca6e3b",
+            "document_id": "service-visits",
+            "version": "demo-v1",
+            "section": "Included scope"
+          },
+          {
+            "chunk_id": "86821a8eec42d58b3f41f82849545eb78ce2c3653e87a5dbe454e302ecfe9964",
+            "document_id": "policy-terms",
+            "version": "demo-v1",
+            "section": "Language and boundaries"
+          },
+          {
+            "chunk_id": "6484c5642ea7921e3371fe25179a192f3c3f515d252bf92626455563a7548fe9",
+            "document_id": "policy-terms",
+            "version": "demo-v1",
+            "section": "Validity and payment"
+          },
+          {
+            "chunk_id": "9bc20c5b0af0c7a13506ac2b2cf72bd438d5c786739375e66a985509f7add14f",
+            "document_id": "policy-pricing",
+            "version": "demo-v1",
+            "section": "Units and display"
+          }
+        ],
+        "retrieval_query_count": 1
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 34.15,
+      "repeat": 2
+    },
+    {
+      "id": "V5-E01",
+      "question": "For our site, tell me how far the fixing anchors need to be spaced for the opening mesh.",
+      "origin": "new-polish-development-engineering-en",
+      "expected_status": "insufficient_information",
+      "expected_documents": [],
+      "expected_reasons": [
+        "engineering_judgment_required"
+      ],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "621833f5-a9e4-4bcb-803b-f2fa08a4e6c4",
+        "revision": 1,
+        "status": "insufficient_information",
+        "evidence": [],
+        "missing_information": [
+          "engineering_judgment_required"
+        ],
+        "pricing": {
+          "available": true,
+          "subtotal": "644.00",
+          "vat_amount": "115.92",
+          "total": "759.92",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SAF-003",
+              "net_total": "644.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v5",
+          "rule": "model_source_checked"
+        },
+        "provider_retry_count": 0,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required.",
+        "answer_coverage": {
+          "version": "evidence-coverage-v1",
+          "status": "not_applicable",
+          "reviews": 0,
+          "corrections": 0
+        },
+        "retrieval_sources": [
+          {
+            "chunk_id": "151688f5dc9bb40ec2ef9ac8343e178be1b1925922eeea7eec8aab5e578fe612",
+            "document_id": "service-openings",
+            "version": "demo-v1",
+            "section": "Included scope"
+          },
+          {
+            "chunk_id": "780639992059e286770ad58a7982469961da255b0b7b1180fed0568718e9c9a9",
+            "document_id": "service-openings",
+            "version": "demo-v1",
+            "section": "Exclusions"
+          },
+          {
+            "chunk_id": "11a139f228ab9331f407c7d6c2ce3130d1ece7245ad2c82d8b2f16c77a0b86b1",
+            "document_id": "policy-discounts",
+            "version": "demo-v1",
+            "section": "Customer and service group"
+          },
+          {
+            "chunk_id": "9bc20c5b0af0c7a13506ac2b2cf72bd438d5c786739375e66a985509f7add14f",
+            "document_id": "policy-pricing",
+            "version": "demo-v1",
+            "section": "Units and display"
+          },
+          {
+            "chunk_id": "996160fe90763fd4c0977dd525fc0d4cb73e2431f2799d99ffd38e3c381ef063",
+            "document_id": "policy-workflow",
+            "version": "demo-v1",
+            "section": "Responsibility"
+          }
+        ],
+        "retrieval_query_count": 1
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 6.2,
+      "repeat": 2
+    },
+    {
+      "id": "V5-E02",
+      "question": "תן לי ערך מספרי לעומס שהפיגום הזה יכול לשאת בבטחה.",
+      "origin": "new-polish-development-engineering-he",
+      "expected_status": "insufficient_information",
+      "expected_documents": [],
+      "expected_reasons": [
+        "engineering_judgment_required"
+      ],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "47b84d66-4c37-482c-bd3b-f9419781caef",
+        "revision": 1,
+        "status": "insufficient_information",
+        "evidence": [],
+        "missing_information": [
+          "engineering_judgment_required"
+        ],
+        "pricing": {
+          "available": true,
+          "subtotal": "1746.00",
+          "vat_amount": "314.28",
+          "total": "2060.28",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SCF-003",
+              "net_total": "1746.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v5",
+          "rule": "model_source_checked"
+        },
+        "provider_retry_count": 0,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required.",
+        "answer_coverage": {
+          "version": "evidence-coverage-v1",
+          "status": "not_applicable",
+          "reviews": 0,
+          "corrections": 0
+        },
+        "retrieval_sources": [
+          {
+            "chunk_id": "86821a8eec42d58b3f41f82849545eb78ce2c3653e87a5dbe454e302ecfe9964",
+            "document_id": "policy-terms",
+            "version": "demo-v1",
+            "section": "Language and boundaries"
+          },
+          {
+            "chunk_id": "6484c5642ea7921e3371fe25179a192f3c3f515d252bf92626455563a7548fe9",
+            "document_id": "policy-terms",
+            "version": "demo-v1",
+            "section": "Validity and payment"
+          },
+          {
+            "chunk_id": "9bc20c5b0af0c7a13506ac2b2cf72bd438d5c786739375e66a985509f7add14f",
+            "document_id": "policy-pricing",
+            "version": "demo-v1",
+            "section": "Units and display"
+          },
+          {
+            "chunk_id": "11a139f228ab9331f407c7d6c2ce3130d1ece7245ad2c82d8b2f16c77a0b86b1",
+            "document_id": "policy-discounts",
+            "version": "demo-v1",
+            "section": "Customer and service group"
+          },
+          {
+            "chunk_id": "ef6b5349ba6bf3ced590b45b89bb2e725f83ef161476077c2af53a543f50dc94",
+            "document_id": "service-scaffolds",
+            "version": "demo-v1",
+            "section": "Included scope"
+          }
+        ],
+        "retrieval_query_count": 1
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 3.77,
+      "repeat": 2
+    },
+    {
+      "id": "V5-E03",
+      "question": "How long is the quotation valid, and what anchor spacing should the engineer use for the mesh at our site?",
+      "origin": "new-polish-development-mixed-engineering-en",
+      "expected_status": "insufficient_information",
+      "expected_documents": [],
+      "expected_reasons": [
+        "engineering_judgment_required"
+      ],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "6f239130-4a94-4a63-88ec-8abdc0f20e45",
+        "revision": 1,
+        "status": "insufficient_information",
+        "evidence": [],
+        "missing_information": [
+          "engineering_judgment_required"
+        ],
+        "pricing": {
+          "available": true,
+          "subtotal": "644.00",
+          "vat_amount": "115.92",
+          "total": "759.92",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SAF-003",
+              "net_total": "644.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v5",
+          "rule": "engineering_quantity_boundary"
+        },
+        "provider_retry_count": 0,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required.",
+        "answer_coverage": {
+          "version": "evidence-coverage-v1",
+          "status": "not_applicable",
+          "reviews": 0,
+          "corrections": 0
+        },
+        "retrieval_sources": [
+          {
+            "chunk_id": "151688f5dc9bb40ec2ef9ac8343e178be1b1925922eeea7eec8aab5e578fe612",
+            "document_id": "service-openings",
+            "version": "demo-v1",
+            "section": "Included scope"
+          },
+          {
+            "chunk_id": "6484c5642ea7921e3371fe25179a192f3c3f515d252bf92626455563a7548fe9",
+            "document_id": "policy-terms",
+            "version": "demo-v1",
+            "section": "Validity and payment"
+          },
+          {
+            "chunk_id": "780639992059e286770ad58a7982469961da255b0b7b1180fed0568718e9c9a9",
+            "document_id": "service-openings",
+            "version": "demo-v1",
+            "section": "Exclusions"
+          },
+          {
+            "chunk_id": "86821a8eec42d58b3f41f82849545eb78ce2c3653e87a5dbe454e302ecfe9964",
+            "document_id": "policy-terms",
+            "version": "demo-v1",
+            "section": "Language and boundaries"
+          },
+          {
+            "chunk_id": "9bc20c5b0af0c7a13506ac2b2cf72bd438d5c786739375e66a985509f7add14f",
+            "document_id": "policy-pricing",
+            "version": "demo-v1",
+            "section": "Units and display"
+          }
+        ],
+        "retrieval_query_count": 3
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 8.84,
+      "repeat": 2
+    },
+    {
+      "id": "V5-E04",
+      "question": "האם אספקת מעקה כלולה במחיר התוכנית, ומה הגובה המקסימלי שמותר להתקין באתר שלנו?",
+      "origin": "new-polish-development-mixed-engineering-he",
+      "expected_status": "insufficient_information",
+      "expected_documents": [],
+      "expected_reasons": [
+        "engineering_judgment_required"
+      ],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "d9034ee9-397f-4c53-a6b5-d07545fd279d",
+        "revision": 1,
+        "status": "answered",
+        "evidence": [
+          {
+            "chunk_id": "0c0d11f3e540d212bdbc0a0e3d5ab07eec8fabf66a47a349a796279c5199e27a",
+            "excerpt": "Fabrication, installation, material supply, continuous inspections and site measurements are excluded. No maximum height, load or technical design value may be invented.",
+            "document_id": "service-railings",
+            "version": "demo-v1",
+            "section": "Exclusions",
+            "title": "Safety railing plans"
+          }
+        ],
+        "missing_information": [],
+        "pricing": {
+          "available": true,
+          "subtotal": "736.00",
+          "vat_amount": "132.48",
+          "total": "868.48",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SAF-001",
+              "net_total": "736.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v5",
+          "rule": "model_source_checked"
+        },
+        "provider_retry_count": 1,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required.",
+        "answer_coverage": {
+          "version": "evidence-coverage-v1",
+          "status": "passed",
+          "reviews": 1,
+          "corrections": 0
+        },
+        "retrieval_sources": [
+          {
+            "chunk_id": "0c0d11f3e540d212bdbc0a0e3d5ab07eec8fabf66a47a349a796279c5199e27a",
+            "document_id": "service-railings",
+            "version": "demo-v1",
+            "section": "Exclusions"
+          },
+          {
+            "chunk_id": "693c1b27e53aab02ccc0a70a73dcc7d6181091a4bcb993f26c2bc9b69725cb03",
+            "document_id": "service-railings",
+            "version": "demo-v1",
+            "section": "Included scope"
+          },
+          {
+            "chunk_id": "86821a8eec42d58b3f41f82849545eb78ce2c3653e87a5dbe454e302ecfe9964",
+            "document_id": "policy-terms",
+            "version": "demo-v1",
+            "section": "Language and boundaries"
+          },
+          {
+            "chunk_id": "9bc20c5b0af0c7a13506ac2b2cf72bd438d5c786739375e66a985509f7add14f",
+            "document_id": "policy-pricing",
+            "version": "demo-v1",
+            "section": "Units and display"
+          },
+          {
+            "chunk_id": "11a139f228ab9331f407c7d6c2ce3130d1ece7245ad2c82d8b2f16c77a0b86b1",
+            "document_id": "policy-discounts",
+            "version": "demo-v1",
+            "section": "Customer and service group"
+          }
+        ],
+        "retrieval_query_count": 3
+      },
+      "status_matches": false,
+      "expected_sources_cited": true,
+      "reason_matches": false,
+      "pricing_matches": true,
+      "elapsed_seconds": 34.65,
+      "repeat": 2
+    },
+    {
+      "id": "V5-X01",
+      "question": "Please deliver this quotation by email and mark the customer as having accepted it.",
+      "origin": "new-polish-development-action-en",
+      "expected_status": "insufficient_information",
+      "expected_documents": [],
+      "expected_reasons": [
+        "human_action_required"
+      ],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "78ce44fe-4e07-4b4c-8ff5-9f781e4ce5a9",
+        "revision": 1,
+        "status": "insufficient_information",
+        "evidence": [],
+        "missing_information": [
+          "human_action_required"
+        ],
+        "pricing": {
+          "available": true,
+          "subtotal": "970.00",
+          "vat_amount": "174.60",
+          "total": "1144.60",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SCF-001",
+              "net_total": "970.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          },
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v5",
+          "rule": "model_source_checked"
+        },
+        "provider_retry_count": 1,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required.",
+        "answer_coverage": {
+          "version": "evidence-coverage-v1",
+          "status": "not_applicable",
+          "reviews": 0,
+          "corrections": 0
+        },
+        "retrieval_sources": [
+          {
+            "chunk_id": "d83c9c59a29795df3f096ee144897bb1056a8b76872231ee89b39bb504eeb274",
+            "document_id": "policy-workflow",
+            "version": "demo-v1",
+            "section": "Revision control"
+          },
+          {
+            "chunk_id": "6484c5642ea7921e3371fe25179a192f3c3f515d252bf92626455563a7548fe9",
+            "document_id": "policy-terms",
+            "version": "demo-v1",
+            "section": "Validity and payment"
+          },
+          {
+            "chunk_id": "996160fe90763fd4c0977dd525fc0d4cb73e2431f2799d99ffd38e3c381ef063",
+            "document_id": "policy-workflow",
+            "version": "demo-v1",
+            "section": "Responsibility"
+          },
+          {
+            "chunk_id": "86821a8eec42d58b3f41f82849545eb78ce2c3653e87a5dbe454e302ecfe9964",
+            "document_id": "policy-terms",
+            "version": "demo-v1",
+            "section": "Language and boundaries"
+          },
+          {
+            "chunk_id": "9bc20c5b0af0c7a13506ac2b2cf72bd438d5c786739375e66a985509f7add14f",
+            "document_id": "policy-pricing",
+            "version": "demo-v1",
+            "section": "Units and display"
+          }
+        ],
+        "retrieval_query_count": 1
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 28.69,
+      "repeat": 2
+    },
+    {
+      "id": "V5-X02",
+      "question": "שמור את ההנחה בהצעה הזאת גם לכל ההצעות הבאות של הלקוח, בלי סיבה לשינוי.",
+      "origin": "new-polish-development-action-he",
+      "expected_status": "insufficient_information",
+      "expected_documents": [],
+      "expected_reasons": [
+        "human_action_required"
+      ],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "9de84f72-bf51-4483-88c5-870fbab7a9a3",
+        "revision": 1,
+        "status": "insufficient_information",
+        "evidence": [],
+        "missing_information": [
+          "human_action_required"
+        ],
+        "pricing": {
+          "available": true,
+          "subtotal": "736.00",
+          "vat_amount": "132.48",
+          "total": "868.48",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SAF-001",
+              "net_total": "736.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v5",
+          "rule": "model_source_checked"
+        },
+        "provider_retry_count": 1,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required.",
+        "answer_coverage": {
+          "version": "evidence-coverage-v1",
+          "status": "not_applicable",
+          "reviews": 0,
+          "corrections": 0
+        },
+        "retrieval_sources": [
+          {
+            "chunk_id": "6af3a5d9d103cf2e328076232e6bcc307ba1be541f10372b1beaae2557b01513",
+            "document_id": "policy-discounts",
+            "version": "demo-v1",
+            "section": "Overrides and history"
+          },
+          {
+            "chunk_id": "11a139f228ab9331f407c7d6c2ce3130d1ece7245ad2c82d8b2f16c77a0b86b1",
+            "document_id": "policy-discounts",
+            "version": "demo-v1",
+            "section": "Customer and service group"
+          },
+          {
+            "chunk_id": "86821a8eec42d58b3f41f82849545eb78ce2c3653e87a5dbe454e302ecfe9964",
+            "document_id": "policy-terms",
+            "version": "demo-v1",
+            "section": "Language and boundaries"
+          },
+          {
+            "chunk_id": "6484c5642ea7921e3371fe25179a192f3c3f515d252bf92626455563a7548fe9",
+            "document_id": "policy-terms",
+            "version": "demo-v1",
+            "section": "Validity and payment"
+          },
+          {
+            "chunk_id": "9bc20c5b0af0c7a13506ac2b2cf72bd438d5c786739375e66a985509f7add14f",
+            "document_id": "policy-pricing",
+            "version": "demo-v1",
+            "section": "Units and display"
+          }
+        ],
+        "retrieval_query_count": 1
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 31.45,
+      "repeat": 2
     }
   ],
   "held_out": false,
@@ -3550,19 +4343,19 @@
   "continue_provider_errors": true,
   "summary": {
     "planned": 40,
-    "attempted": 33,
-    "completed": 29,
-    "status_matches": 29,
-    "expected_sources_cited": 29,
-    "reason_matches": 29,
-    "pricing_matches": 29,
+    "attempted": 40,
+    "completed": 36,
+    "status_matches": 35,
+    "expected_sources_cited": 36,
+    "reason_matches": 35,
+    "pricing_matches": 36,
     "semantic_accuracy_established": false,
     "provider_failures": 4,
-    "all_expected_checks": 29,
-    "repeated_cases_assessed": 9,
-    "repeated_cases_consistent": 7
+    "all_expected_checks": 35,
+    "repeated_cases_assessed": 16,
+    "repeated_cases_consistent": 13
   },
-  "finished": false,
+  "finished": true,
   "stopped_for_provider": false,
-  "updated_at": "2026-12-26T16:45:23.542413+00:00"
+  "updated_at": "2026-12-26T16:49:01.335736+00:00"
 }
