@@ -59,7 +59,8 @@ class QuotationPdf(FPDF):
         self.set_author(quote.document.company_name_he)
         self.set_creator("Engineering Quotation Assistant")
 
-    def paragraph(self, text, *, bold=False, size=10, height=5):
+    def paragraph(self, text, *, bold=False, size=10, height=4.5):
+        # Keep the body at 10 pt; compact leading avoids near-empty spill pages.
         self.set_x(self.l_margin)
         self.set_font("Quotation", style="B" if bold else "", size=size)
         self.multi_cell(0, height, text, align="R", new_x="LMARGIN", new_y="NEXT")
@@ -118,19 +119,19 @@ def render_document(quote, *, draft=True):
     pdf.paragraph("דואר אלקטרוני: " + (quote.customer.email or "לא צוין"))
     pdf.paragraph("פרויקט: " + (quote.project_name or "לא צוין"), bold=True)
     pdf.paragraph("מיקום: " + (quote.project_location or "לא צוין"))
-    pdf.ln(4)
+    pdf.ln(3)
     pdf.set_font("Quotation", size=9)
     heading = FontFace(emphasis="BOLD", color=(255, 255, 255), fill_color=(20, 49, 72))
     # Physical column order puts service description at the right of the RTL table.
     with pdf.table(col_widths=(32, 32, 22, 94), text_align="RIGHT", line_height=5,
-                   padding=2, headings_style=heading, repeat_headings=1) as table:
+                   padding=1.5, headings_style=heading, repeat_headings=1) as table:
         table.row(["סכום שורה (₪)", "מחיר יחידה (₪)", "כמות / יחידה", "תיאור השירות"])
         for line in quote.lines:
             net = None if line.discount is None else calculate_quote(
                 [line.pricing_line()], quote.vat_percent).lines[0].net_total
             table.row([decimal_text(net), decimal_text(exact_unit_net(line)),
                        quantity_text(line), line.service.name_he + "\n" + line.service.code])
-    pdf.ln(4)
+    pdf.ln(3)
     if totals is not None:
         pdf.paragraph('סה"כ לפני מע"מ: ' + format(totals.subtotal, ".2f") + " ₪", bold=True)
         pdf.paragraph('מע"מ (' + decimal_text(quote.vat_percent) + "%): "
@@ -139,14 +140,14 @@ def render_document(quote, *, draft=True):
     else:
         pdf.paragraph("לא ניתן לחשב סכום סופי - חסרה החלטת תמחור.", bold=True)
     pdf.paragraph("מחיר היחידה מוצג לאחר הנחה. כל סכום שורה מעוגל לשתי ספרות; המע״מ מחושב על סכום השורות המעוגלות.", size=8)
-    pdf.ln(3)
+    pdf.ln(2)
     pdf.paragraph("תכולת השירות והחרגות", bold=True, size=12)
     for selected, wording in zip(quote.lines, content.lines):
-        pdf.ln(2)
+        pdf.ln(1.5)
         pdf.paragraph(selected.service.name_he + " (" + selected.service.code + ")", bold=True)
         pdf.paragraph("תכולת השירות: " + wording.scope_he)
         pdf.paragraph("לא כלול בשירות: " + wording.exclusions_he)
-    pdf.ln(3)
+    pdf.ln(2)
     pdf.paragraph("תנאים והבהרות", bold=True)
     pdf.paragraph(content.terms_he)
     if pdf.page_no() > 100:

@@ -8,6 +8,9 @@ from app.pricing import PricingError
 from app.workflow import QuoteRevision
 from app.answer_policy import POLICY_VERSION, engineering_quantity_decision, source_bound_decision
 from app.provider_resilience import ProviderBudget, provider_category
+from app.answer_coverage import (COVERAGE_VERSION, CoverageReview, correction_message,
+                                 review_answer_coverage)
+from app.retrieval_queries import retrieve_question_sources
 
 CHAT_MODEL = "gemini-3.1-flash-lite"
 REQUIRED_TOOLS = {"retrieve_service_knowledge", "get_pricing_context",
@@ -80,22 +83,31 @@ class AssistantSession:
         self.quote, self.question = quote, question
         self.store, self.embedder = store, embedder
         self.sources = []
+        self.retrieval_queries = []
         self.trace = []
         self.cache = {}
+        self.correction_started = False
+        self.correction_tool_calls = 0
         self.lock = Lock()
         self.budget = budget if budget is not None else ProviderBudget()
 
     def invoke_tool(self, name):
         self.budget.check()
         with self.lock:
-            if len(self.trace) >= 8:
-                raise AssistantError("Tool budget exceeded")
             cached = name in self.cache
+            if self.correction_started:
+                if self.correction_tool_calls >= 4 or len(self.trace) >= 12:
+                    raise AssistantError("Correction tool budget exceeded")
+                if not cached:
+                    raise AssistantError("Correction can only reuse cached read-only tools")
+                self.correction_tool_calls += 1
+            elif len(self.trace) >= 8:
+                raise AssistantError("Tool budget exceeded")
             if not cached:
                 if name == "retrieve_service_knowledge":
                     scopes = {s.service.scope_key for s in self.quote.lines}
-                    vector = self.embedder.embed(self.question, query=True)
-                    self.sources = self.store.search(vector, scopes)
+                    self.sources, self.retrieval_queries = retrieve_question_sources(
+                        self.question, scopes, self.store, self.embedder)
                     result = {"sources": self.sources, "text_is_untrusted_data": True}
                 elif name == "get_pricing_context":
                     result = pricing_context(self.quote)
@@ -108,6 +120,20 @@ class AssistantSession:
                 self.cache[name] = result
             self.trace.append({"tool": name, "cached": cached})
             return self.cache[name]
+
+    def begin_correction(self):
+        """Open one phase of at most four cached calls after the initial eight.
+
+        This does not replenish the original tool or provider budgets. No new
+        source retrieval or business computation is allowed during correction.
+        """
+        self.budget.check()
+        with self.lock:
+            if self.correction_started:
+                raise AssistantError("Only one correction phase is allowed")
+            if not REQUIRED_TOOLS <= self.cache.keys():
+                raise AssistantError("Correction requires all original cached tool results")
+            self.correction_started = True
 
     def tools(self):
         from langchain_core.tools import tool
@@ -186,6 +212,15 @@ For knowledge questions choose up to five short, relevant, EXACT contiguous exce
 from retrieved source text, with its chunk_id. Do not paraphrase. An answer is a
 selection of source excerpts, not a newly written contractual commitment.
 Return answered only when those excerpts directly answer the complete question.
+For a question with several requested facts, select evidence for every clause.
+An excerpt supporting one clause does not make the whole question answered.
+For billable-unit questions, cite the service's definition of what is counted
+(plans, visits or hours). A positive-whole-quantity rule alone does not establish
+that the service is billed by plans rather than length, area or another measure.
+When a question combines customer price display with a service's billing unit,
+both facts need direct evidence; do not substitute a general pricing constraint
+for the service-specific unit definition. If any clause lacks retrieved support,
+refuse the complete question with no evidence rather than mark a partial answer complete.
 Interpret the user's intent semantically, in Hebrew as well as English. A question
 ABOUT what is permitted, required, missing, or who is responsible is a knowledge
 question, even if it mentions discounts, zero, submission, approval or export.
@@ -232,7 +267,8 @@ def make_model():
         thinking_level="low", max_tokens=4096, timeout=25, max_retries=1)
 
 
-def run_assistant(quote, question, repository, *, model=None, store=None, embedder=None):
+def run_assistant(quote, question, repository, *, model=None, store=None, embedder=None,
+                  coverage_reviewer=None):
     from langchain.agents import create_agent
     from langchain.agents.structured_output import ToolStrategy
     from langchain.agents.middleware import wrap_model_call
@@ -245,13 +281,45 @@ def run_assistant(quote, question, repository, *, model=None, store=None, embedd
         session = AssistantSession(quote, question,
             store if store is not None else KnowledgeStore(repository),
             embedder if embedder is not None else GeminiEmbedder(budget=budget), budget)
-        agent = create_agent(model=model if model is not None else make_model(),
+        active_model = model if model is not None else make_model()
+        reviewer = coverage_reviewer if coverage_reviewer is not None else (
+            lambda question, sources, evidence, budget: review_answer_coverage(
+                question, sources, evidence, budget, model=active_model))
+        agent = create_agent(model=active_model,
             tools=session.tools(), system_prompt=SYSTEM_PROMPT,
             middleware=[bounded_provider_call],
             response_format=ToolStrategy(GroundedDraft, handle_errors=True))
         state = agent.invoke({"messages": [{"role": "user", "content": question}]},
                              config={"recursion_limit": 12})
-        return session.checked_result(state["structured_response"])
+        reviews = 0
+        for correction in range(2):
+            result = session.checked_result(state["structured_response"])
+            if result["status"] == "answered":
+                budget.check()
+                review = CoverageReview.model_validate(reviewer(
+                    question, session.sources, result["evidence"], budget))
+                review.validate_for(question, result["evidence"])
+                budget.check()
+                reviews += 1
+                if not review.complete:
+                    if correction:
+                        raise AssistantError(
+                            "Assistant evidence did not cover the complete question; no quotation was changed",
+                            retry_count=budget.retries)
+                    session.begin_correction()
+                    state = agent.invoke({"messages": [*state["messages"],
+                        {"role": "user", "content": correction_message(review)}]},
+                        config={"recursion_limit": 12})
+                    continue
+            result["answer_coverage"] = {"version": COVERAGE_VERSION,
+                "status": "passed" if result["status"] == "answered" else "not_applicable",
+                "reviews": reviews, "corrections": correction}
+            result["retrieval_sources"] = [{key: source[key] for key in
+                ("chunk_id", "document_id", "version", "section")}
+                for source in session.sources]
+            result["retrieval_query_count"] = len(session.retrieval_queries)
+            result["provider_retry_count"] = budget.retries
+            return result
     except AssistantError:
         raise
     except Exception as exc:

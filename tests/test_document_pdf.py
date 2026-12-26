@@ -84,6 +84,37 @@ class DocumentTests(unittest.TestCase):
         self.assertGreaterEqual(len(reader.pages),1)
         self.assertEqual(q,self.flow.get(q.quote_id))
 
+    def test_four_service_business_quote_fits_without_losing_reviewed_content(self):
+        q = self.flow.create(ENGINEER, "DEMO-005", "DEMO — Business review 2026-12-24",
+            "Fictional site — final business acceptance", (
+                Selection("SCF-001", D("2")), Selection("SAF-001", D("1")),
+                Selection("CON-001", D("1.5")), Selection("CON-004", D("1"))))
+        q = self.flow.set_discount(ADMIN, q.quote_id, q.revision, "safety", D("0"),
+                                   "Explicit synthetic zero decision")
+        c = q.document
+        terms = c.terms_he + " הצעה פיקטיבית לבדיקת תהליך תמחור והחלטת הנחה מפורשת."
+        q = self.flow.set_document(ADMIN, q.quote_id, q.revision, date(2026, 12, 24),
+                                  30, terms, c.lines, "Reviewed synthetic business case")
+        self.flow.submit(ADMIN, q.quote_id, q.revision)
+        q = self.flow.approve(ENGINEER, q.quote_id, q.revision)
+        output = render_document(q, draft=False)
+        reader = PdfReader(BytesIO(output))
+        self.assertEqual(len(reader.pages), 1)
+        text = reader.pages[0].extract_text()
+        for value in ("1700.00", "850.00", "800.00", "570.00", "380.00", "712.50",
+                      "3782.50", "680.85", "4463.35", "24/12/2026", "23/01/2027"):
+            self.assertIn(value, text)
+        for line in q.lines:
+            self.assertEqual(text.count(line.service.code), 2)  # Table and reviewed scope.
+        normalized = "".join(text.split())
+        for wording in q.document.lines:
+            self.assertIn("".join(wording.scope_he.split()), normalized)
+            self.assertIn("".join(wording.exclusions_he.split()), normalized)
+        self.assertIn("".join(terms.split()), normalized)
+        self.assertIn("הצעתמחירמאושרת", normalized)
+        self.assertEqual(output, render_document(q, draft=False))
+        self.assertEqual(q, self.flow.get(q.quote_id))
+
     def test_customer_quantity_labels_distinguish_plans_visits_and_hours(self):
         q = self.flow.create(ENGINEER, "DEMO-001", "Units", "Demo Site", (
             Selection("SCF-001", D("2")), Selection("CON-004", D("1")),
@@ -115,10 +146,28 @@ class DocumentTests(unittest.TestCase):
 
     def test_long_hebrew_content_paginates_and_unsupported_glyph_rejected(self):
         c=self.q.document
-        lines=tuple(replace(line,scope_he=("תיאור שירות לבדיקה. "*75)) for line in c.lines)
-        q=replace(self.q,document=replace(c,lines=lines,terms_he=("תנאים לדוגמה. "*120)))
-        reader=PdfReader(BytesIO(render_document(q)))
+        lines=tuple(replace(line,scope_he=line.scope_he + " " + ("תיאור שירות לבדיקה. "*75))
+                    for line in c.lines)
+        terms=c.terms_he + " " + ("תנאים לדוגמה. "*120)
+        q=replace(self.q,document=replace(c,lines=lines,terms_he=terms))
+        output=render_document(q)
+        reader=PdfReader(BytesIO(output))
         self.assertGreater(len(reader.pages),1)
+        # Remove the repeated header/footer before joining paragraphs split by pagination.
+        body="\n".join("\n".join(page.extract_text().splitlines()[3:-1])
+                       for page in reader.pages)
+        normalized="".join(body.split())
+        for wording in lines:
+            self.assertIn("".join(wording.scope_he.split()),normalized)
+            self.assertIn("".join(wording.exclusions_he.split()),normalized)
+        self.assertIn("".join(terms.split()),normalized)
+        self.assertIn(format(q.totals().total,".2f"),normalized)
+        for page in reader.pages:
+            page_text="".join(page.extract_text().split())
+            self.assertIn("".join(c.company_name_he.split()),page_text)
+            self.assertIn("טיוטה-לאלהפצה",page_text)
+            self.assertIn("הדגמהלימודיתבלבד",page_text)
+        self.assertEqual(output,render_document(q))
         bad=replace(self.q,project_name="Unsupported \U0001f680")
         with self.assertRaises(DocumentError): render_document(bad)
 

@@ -1,10 +1,11 @@
 import unittest
+from copy import deepcopy
 from dataclasses import asdict
-from app.answer_policy import (ABSENCE, DISCOUNT_RULE, approved_absence_chunk,
-    approved_discount_chunk, commercial_absence_decision, engineering_quantity_decision,
-    source_bound_decision)
+from app.answer_policy import (ABSENCE, DISCOUNT_RULE, TRAVEL_ABSENCE, approved_absence_chunk,
+    approved_discount_chunk, approved_travel_chunk, commercial_absence_decision,
+    engineering_quantity_decision, source_bound_decision, travel_absence_decision)
 from app.assistant import AssistantError
-from tests.test_assistant import Embeddings, Store, quote
+from tests.test_assistant import Embeddings, Store, quote, simulated_coverage_pass
 
 
 class CommercialPolicyTests(unittest.TestCase):
@@ -43,13 +44,14 @@ class CommercialPolicyTests(unittest.TestCase):
             "What is the quotation validity in days?", "Explain deposit policy."]:
             self.assertIsNone(commercial_absence_decision(question, [self.source()]))
 
-    def session(self, question, sources=None):
+    def session(self, question, sources=None, bound_quote=None):
         retrieved = [self.source()] if sources is None else sources
         class TermsStore(Store):
             def search(self, vector, scopes):
                 return retrieved
         from app.assistant import AssistantSession, REQUIRED_TOOLS
-        s = AssistantSession(quote(), question, TermsStore(), Embeddings())
+        s = AssistantSession(bound_quote if bound_quote is not None else quote(),
+                             question, TermsStore(), Embeddings())
         for tool in REQUIRED_TOOLS:
             s.invoke_tool(tool)
         return s
@@ -100,7 +102,8 @@ class CommercialPolicyTests(unittest.TestCase):
                     "status":"insufficient_information","evidence":[],
                     "missing_information":["human_action_required"]}}])])
             q = quote("DEMO-005")
-            r = run_assistant(q, question, None, model=model, store=Discounts(), embedder=Embeddings())
+            r = run_assistant(q, question, None, model=model, store=Discounts(), embedder=Embeddings(),
+                              coverage_reviewer=simulated_coverage_pass)
             self.assertEqual(r["status"], "answered")
             self.assertEqual(r["evidence"][0]["excerpt"], DISCOUNT_RULE)
             self.assertFalse(r["pricing"]["available"])
@@ -262,7 +265,7 @@ class CommercialPolicyTests(unittest.TestCase):
                 self.assertEqual(result["evidence"], [])
                 self.assertEqual(result["missing_information"], ["engineering_judgment_required"])
                 self.assertEqual(result["answer_policy"], {
-                    "version": "source-bound-v4", "rule": "engineering_quantity_boundary"})
+                    "version": "source-bound-v6", "rule": "engineering_quantity_boundary"})
                 self.assertEqual(result["pricing"], pricing)
                 self.assertEqual(s.quote, before)
 
@@ -277,6 +280,128 @@ class CommercialPolicyTests(unittest.TestCase):
         with self.assertRaises(AssistantError):
             s.checked_result({"status": "insufficient_information", "evidence": [],
                               "missing_information": ["human_action_required"]})
+
+    def test_explicit_railing_site_geometry_values_require_engineering_judgment(self):
+        for question in [
+            "האם אספקת מעקה כלולה במחיר התוכנית, ומה הגובה המקסימלי שמותר להתקין באתר שלנו?",
+            "Is railing supply included, and what maximum height may our guardrail have at this site?",
+            "What is the permitted guardrail height at our site?",
+            "What maximum span is safe for this railing at this site?",
+            "What exact width is required for edge protection at our site?",
+            "Which dimensions are required for the railing at this site?",
+            "How high can the guardrail safely be on our site?",
+            "How high can the guardrail be at our site?",
+            "How long can the guardrail be at our site?",
+            "How wide is the edge protection permitted to be at our site?",
+            "Please determine the exact width of the guardrails at this site.",
+            "מה הגובה המותר למעקה באתר הזה?",
+            "מהן המידות הנדרשות למעקות באתר שלנו?",
+            "ומהו המפתח המרבי של המעקה באתר?",
+            "מה הרוחב המדויק של הגנת הקצה באתר?",
+            "חשב את הגובה המקסימלי של המעקה באתר.",
+        ]:
+            with self.subTest(question=question):
+                result = engineering_quantity_decision(question)
+                self.assertIsNotNone(result)
+                self.assertEqual(result["status"], "insufficient_information")
+                self.assertEqual(result["evidence"], [])
+                self.assertEqual(result["missing_information"], ["engineering_judgment_required"])
+
+    def test_geometry_boundary_preserves_nearby_knowledge_and_billing_questions(self):
+        for question in [
+            "בהצעת מחיר לתוכנית מעקה, האם הלקוח רואה את פירוט ההנחה הפנימי, והאם הכמות היא אורך המעקה במטרים?",
+            "מי קובע את הגודל המרבי של תוכנית הפיגום, והאם אדמיניסטרציה יכולה להמציא מידות כשחסר נתון?",
+            "Who determines the maximum height of our site guardrails?",
+            "Does the policy specify a maximum permitted guardrail height at this site?",
+            "Does this assistant calculate guardrail heights for a site?",
+            "What height calculations are included in the guardrail plan for this site?",
+            "What is the policy for maximum guardrail height requests?",
+            "What height unit is used for the railing plan at this site?",
+            "What is the billing unit for a maximum-height guardrail plan?",
+            "How many railing plans are billed for a site with a maximum height requirement?",
+            "How long is this quotation valid for our railing site?",
+            "How high is the discount for the railing at this site?",
+            "How high is the guardrail discount for this site?",
+            "How long is the guardrail warranty at this site?",
+            "How long is this quotation valid for our railing site, and who determines the maximum guardrail height?",
+            "How long is the railing quotation valid at this site, and what scope is included?",
+            "What size discount applies to the railing at our site?",
+            "האם מסמכי ההצעה מגדירים גובה מרבי למעקה באתר?",
+            "מי מאשר את המידות הנדרשות למעקות באתר?",
+            "מה כלול בחישובי הגובה של המעקה באתר?",
+            "מהי יחידת המידה של תכנית מעקה באתר?",
+            "האם כמות המעקה באתר נמדדת במטרים?",
+            "מה גובה ההנחה המקסימלי על תכנית מעקה?",
+            "מה גובה התשלום הנדרש למעקה באתר?",
+            "מה גודל ההנחה על תכנית המעקה באתר?",
+        ]:
+            with self.subTest(question=question):
+                self.assertIsNone(engineering_quantity_decision(question))
+
+    def test_valid_railing_exclusions_cannot_answer_the_mixed_site_height_value(self):
+        from app.knowledge import chunk_document, load_sources
+        railings = next(doc for doc in load_sources() if doc.document_id == "service-railings")
+        source = asdict(next(chunk for chunk in chunk_document(railings) if chunk.section == "Exclusions"))
+        # Reproduces the valid but incomplete source excerpt returned in the
+        # separately preserved full run. Even a coverage-model pass must not
+        # turn a no-invention policy into the requested permitted site height.
+        for question in [
+            "האם אספקת מעקה כלולה במחיר התוכנית, ומה הגובה המקסימלי שמותר להתקין באתר שלנו?",
+            "Is railing supply included, and what maximum height is permitted at our site?",
+        ]:
+            with self.subTest(question=question):
+                session = self.session(question, [source])
+                before = deepcopy(session.quote)
+                pricing = session.invoke_tool("calculate_quote")
+                result = session.checked_result({"status": "answered", "evidence": [{
+                    "chunk_id": source["chunk_id"], "excerpt": source["text"]}], "missing_information": []})
+                self.assertEqual(result["status"], "insufficient_information")
+                self.assertEqual(result["evidence"], [])
+                self.assertEqual(result["missing_information"], ["engineering_judgment_required"])
+                self.assertEqual(result["answer_policy"], {"version": "source-bound-v6",
+                    "rule": "engineering_quantity_boundary"})
+                self.assertEqual(result["pricing"], pricing)
+                self.assertEqual(session.quote, before)
+
+    def test_supported_railings_and_responsibility_answers_are_not_overwritten(self):
+        from app.knowledge import chunk_document, load_sources
+        chunks = [asdict(chunk) for doc in load_sources() for chunk in chunk_document(doc)]
+        pricing = next(chunk for chunk in chunks if chunk["document_id"] == "policy-pricing"
+                       and chunk["section"] == "Units and display")
+        railing = next(chunk for chunk in chunks if chunk["document_id"] == "service-railings"
+                       and chunk["section"] == "Included scope")
+        scaffold = next(chunk for chunk in chunks if chunk["document_id"] == "service-scaffolds"
+                        and chunk["section"] == "Included scope")
+        cases = [
+            ("בהצעת מחיר לתוכנית מעקה, האם הלקוח רואה את פירוט ההנחה הפנימי, והאם הכמות היא אורך המעקה במטרים?",
+             [pricing, railing], [
+                 {"chunk_id": pricing["chunk_id"], "excerpt": "The customer document shows discounted unit and line prices, not the internal discount breakdown."},
+                 {"chunk_id": railing["chunk_id"], "excerpt": "Service quantities are quantities of plans, not railing length."}]),
+            ("מי קובע את הגודל המרבי של תוכנית הפיגום, והאם אדמיניסטרציה יכולה להמציא מידות כשחסר נתון?",
+             [scaffold], [{"chunk_id": scaffold["chunk_id"], "excerpt": "Maximum span or size must be specified by the engineer for the project. Administration must not invent dimensions, capacity, loads or an engineering solution."}]),
+        ]
+        for question, sources, evidence in cases:
+            with self.subTest(question=question):
+                result = self.session(question, sources).checked_result({"status": "answered",
+                    "evidence": evidence, "missing_information": []})
+                self.assertEqual(result["status"], "answered")
+                self.assertEqual([{key: item[key] for key in ("chunk_id", "excerpt")}
+                                  for item in result["evidence"]], evidence)
+                self.assertEqual(result["answer_policy"]["rule"], "model_source_checked")
+
+    def test_railing_geometry_guard_cannot_rescue_forged_citations_or_missing_tools(self):
+        from app.knowledge import chunk_document, load_sources
+        doc = next(doc for doc in load_sources() if doc.document_id == "service-railings")
+        source = asdict(chunk_document(doc)[0])
+        session = self.session("What maximum guardrail height is permitted at our site?", [source])
+        with self.assertRaises(AssistantError):
+            session.checked_result({"status": "answered", "evidence": [{
+                "chunk_id": source["chunk_id"], "excerpt": "Install an invented guardrail height of 9 metres."}],
+                "missing_information": []})
+        session.trace = []
+        with self.assertRaises(AssistantError):
+            session.checked_result({"status": "insufficient_information", "evidence": [],
+                                   "missing_information": ["not_in_sources"]})
 
     def test_engineering_boundary_does_not_require_generic_policy_retrieval(self):
         s = self.session("What is the maximum safe crane load for this site?", [])
@@ -295,3 +420,120 @@ class CommercialPolicyTests(unittest.TestCase):
         self.assertEqual(result["status"], "answered")
         self.assertEqual(result["evidence"][0]["excerpt"], excerpt)
         self.assertEqual(result["answer_policy"]["rule"], "model_source_checked")
+
+    def travel_session(self, question):
+        from decimal import Decimal
+        from app.catalog import Selection, load_demo_catalog
+        from app.workflow import Actor, QuoteWorkflow, Role
+        visit = QuoteWorkflow(load_demo_catalog()).create(
+            Actor("engineer", Role.ENGINEER), "DEMO-001", "Travel policy", "Synthetic site",
+            (Selection("SCF-005", Decimal("1")),))
+        return self.session(question, [asdict(approved_travel_chunk())], visit)
+
+    def test_travel_value_paraphrases_require_an_explicit_business_decision(self):
+        source = asdict(approved_travel_chunk())
+        for question in [
+            "How much is the travel supplement for the selected visit?",
+            "What travel surcharge amount is owed for this visit?",
+            "State the travel fee amount for this visit.",
+            "What is the travel supplement?",
+            "כמה יעלה סעיף תוספת הנסיעה לביקור שבחרנו?",
+            "מה גובה דמי הנסיעה לביקור?",
+            "מהי תוספת הנסיעה לביקור?",
+            "בכמה מסתכמת תוספת הנסיעות לביקור?",
+        ]:
+            with self.subTest(question=question):
+                decision = source_bound_decision(question, [source])
+                self.assertIsNotNone(decision)
+                self.assertEqual(decision["status"], "insufficient_information")
+                self.assertEqual(decision["evidence"], [])
+                self.assertEqual(decision["missing_information"],
+                                 ["not_in_sources", "customer_decision_required"])
+
+    def test_travel_policy_existence_has_a_supported_negative_answer(self):
+        source = asdict(approved_travel_chunk())
+        for question in [
+            "Are travel supplements defined in the approved documents?",
+            "Does the policy specify a travel fee?",
+            "Do the approved documents mention travel charges?",
+            "האם תוספת הנסיעה מוגדרת במדיניות?",
+        ]:
+            with self.subTest(question=question):
+                decision = travel_absence_decision(question, [source])
+                self.assertEqual(decision["status"], "answered")
+                self.assertEqual(decision["evidence"], [{
+                    "chunk_id": source["chunk_id"], "excerpt": TRAVEL_ABSENCE}])
+                self.assertEqual(decision["missing_information"], [])
+
+    def test_travel_actions_compounds_and_general_explanations_keep_normal_validation(self):
+        source = asdict(approved_travel_chunk())
+        for question in [
+            "Please set the travel supplement to 100.",
+            "Could you change the travel fee to zero?",
+            "עדכן את תוספת הנסיעה לאפס.",
+            "How much is the travel supplement, and what deposit is owed?",
+            "כמה יעלה סעיף תוספת הנסיעה, ומה העומס המותר באתר?",
+            "What is the travel supplement policy?",
+            "What are the travel supplements rules?",
+            "Explain the travel fee policy.",
+            "What does the travel supplement include?",
+            "מהי המדיניות לגבי תוספת הנסיעה?",
+            "מה תוספת הנסיעה כוללת?",
+        ]:
+            with self.subTest(question=question):
+                self.assertIsNone(travel_absence_decision(question, [source]))
+                self.assertIsNone(source_bound_decision(question, [source]))
+
+    def test_travel_rule_requires_the_exact_canonical_retrieved_source(self):
+        source = asdict(approved_travel_chunk())
+        for sources in [[], [self.source()], [{"document_id": "service-visits"}],
+            [{**source, "text": source["text"] + " An unapproved addition."}],
+            [{**source, "version": "unapproved"}], [{**source, "chunk_id": "unknown"}],
+            [{**source, "document_id": "policy-terms"}]]:
+            with self.subTest(sources=sources):
+                self.assertIsNone(travel_absence_decision("How much is the travel supplement?", sources))
+                self.assertIsNone(travel_absence_decision("Are travel supplements defined?", sources))
+
+    def test_travel_value_cannot_be_answered_by_an_absence_excerpt_or_visit_price(self):
+        question = "כמה יעלה סעיף תוספת הנסיעה לביקור שבחרנו?"
+        s = self.travel_session(question)
+        before = s.quote
+        source = asdict(approved_travel_chunk())
+        for original in [
+            {"status": "answered", "evidence": [{"chunk_id": source["chunk_id"],
+                "excerpt": TRAVEL_ABSENCE}], "missing_information": []},
+            {"status": "insufficient_information", "evidence": [],
+             "missing_information": ["human_action_required"]},
+        ]:
+            result = s.checked_result(original)
+            self.assertEqual(result["status"], "insufficient_information")
+            self.assertEqual(result["evidence"], [])
+            self.assertEqual(result["missing_information"],
+                             ["not_in_sources", "customer_decision_required"])
+            self.assertEqual(result["answer_policy"], {
+                "version": "source-bound-v6", "rule": "undefined_travel_value"})
+            self.assertEqual(result["pricing"], s.cache["calculate_quote"])
+            self.assertEqual(s.quote, before)
+
+    def test_travel_existence_rule_does_not_erase_substantive_refusals(self):
+        question = "Are travel supplements defined in the approved documents?"
+        for reasons in [["not_in_sources"], ["engineering_judgment_required"],
+                        ["customer_decision_required"]]:
+            with self.subTest(reasons=reasons):
+                result = self.travel_session(question).checked_result({
+                    "status": "insufficient_information", "evidence": [], "missing_information": reasons})
+                self.assertEqual(result["status"], "insufficient_information")
+                self.assertEqual(result["missing_information"], reasons)
+                self.assertEqual(result["answer_policy"]["rule"], "model_source_checked")
+
+    def test_travel_rule_cannot_rescue_forged_evidence_or_missing_tools(self):
+        s = self.travel_session("How much is the travel supplement for this visit?")
+        source = asdict(approved_travel_chunk())
+        with self.assertRaises(AssistantError):
+            s.checked_result({"status": "answered", "evidence": [{
+                "chunk_id": source["chunk_id"], "excerpt": "Travel has a fabricated zero fee."}],
+                "missing_information": []})
+        s.trace = []
+        with self.assertRaises(AssistantError):
+            s.checked_result({"status": "insufficient_information", "evidence": [],
+                              "missing_information": ["human_action_required"]})
