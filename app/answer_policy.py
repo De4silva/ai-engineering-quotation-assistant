@@ -4,11 +4,22 @@ import unicodedata
 from functools import lru_cache
 from app.knowledge import chunk_document, load_sources
 
-POLICY_VERSION = "source-bound-v4"
+POLICY_VERSION = "source-bound-v5"
 DISCOUNT_RULE = ("Missing means undecided and must never become zero automatically. "
                  "Administration must enter a value or explicitly approve zero before submission.")
 ABSENCE = ("No payment schedule, deposit, cancellation fee or warranty duration is defined "
            "in this synthetic policy; ask administration rather than inventing one.")
+TRAVEL_ABSENCE = ("Travel supplements are not specified in this demo policy and require an "
+                  "explicit business decision rather than an invented fee.")
+TRAVEL_TERM = (r"(?:\btravel\s+(?:supplements?|surcharges?|fees?|charges?|costs?)|"
+               r"(?:תוספת|דמי|עלות|מחיר|תעריף)\s+ה?נסיע(?:ה|ות))(?!\w)")
+TRAVEL_TERMS = re.compile(TRAVEL_TERM)
+TRAVEL_VALUE = re.compile(r"\b(?:amount|price|cost|rate|pay|payable|owed|how much)\b|"
+                          r"כמה|סכום|מחיר|עלות|תעריף|גובה|יעלה|לשלם|לתשלום")
+DIRECT_TRAVEL_VALUE = re.compile(
+    r"\b(?:what|which)\s+(?:(?:is|are|the|exact|applicable|required|agreed|current)\s+){0,6}"
+    + TRAVEL_TERM + r"(?!\s+(?:policy|rules?|procedures?|questions?))|"
+    r"(?:^|\s)(?:מה|מהו|מהי)\s+ה?" + TRAVEL_TERM + r"(?!\s+(?:כולל|כוללת|מדיניות))")
 TERMS = re.compile(r"\b(?:deposit|down[ -]payment|cancellation fee|warranty|payment "
                    r"(?:schedule|terms|deadline|date))\b|מקדמ[הת]|דמי ביטול|קנס ביטול|אחריות|"
                    r"תנאי תשלום|מועדי תשלום|לוח תשלומים")
@@ -85,6 +96,12 @@ def approved_discount_chunk():
     return next(c for c in chunk_document(doc) if DISCOUNT_RULE in c.text)
 
 
+@lru_cache(maxsize=1)
+def approved_travel_chunk():
+    doc = next(d for d in load_sources() if d.document_id == "service-visits")
+    return next(c for c in chunk_document(doc) if TRAVEL_ABSENCE in c.text)
+
+
 def canonical_retrieved(chunk, sources):
     return any(all(s.get(k) == getattr(chunk, k) for k in
                    ("chunk_id", "document_id", "version", "text")) for s in sources)
@@ -101,7 +118,31 @@ def source_bound_decision(question, sources):
             return {"rule": "undecided_discount_policy", "status": "answered",
                     "evidence": [{"chunk_id": chunk.chunk_id, "excerpt": DISCOUNT_RULE}],
                     "missing_information": []}
-    return commercial_absence_decision(question, sources)
+    return travel_absence_decision(question, sources) or commercial_absence_decision(question, sources)
+
+
+def travel_absence_decision(question, sources):
+    """Normalize recognized travel values/existence only with the approved source.
+
+    A travel charge is not the selected visit price. General explanations,
+    action requests and compound questions keep normal model/source validation.
+    """
+    text = " ".join(unicodedata.normalize("NFKC", question).casefold().split())
+    if not TRAVEL_TERMS.search(text) or ACTION.search(text) or compound_question(text):
+        return None
+    chunk = approved_travel_chunk()
+    if not canonical_retrieved(chunk, sources):
+        return None
+    if EXISTENCE.search(text) and not re.search(r"\d", text):
+        return {"rule": "travel_policy_existence", "status": "answered",
+                "evidence": [{"chunk_id": chunk.chunk_id, "excerpt": TRAVEL_ABSENCE}],
+                "missing_information": []}
+    value_request = (VALUE_REQUEST.search(text) or
+                     re.search(r"(?:^|\s)(?:מהו|מהי|לכמה|בכמה)(?:\s|$)", text))
+    if (value_request and TRAVEL_VALUE.search(text)) or DIRECT_TRAVEL_VALUE.search(text):
+        return {"rule": "undefined_travel_value", "status": "insufficient_information",
+                "evidence": [], "missing_information": ["not_in_sources", "customer_decision_required"]}
+    return None
 
 
 def commercial_absence_decision(question, sources):

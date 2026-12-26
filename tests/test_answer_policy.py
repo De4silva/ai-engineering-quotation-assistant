@@ -1,8 +1,8 @@
 import unittest
 from dataclasses import asdict
-from app.answer_policy import (ABSENCE, DISCOUNT_RULE, approved_absence_chunk,
-    approved_discount_chunk, commercial_absence_decision, engineering_quantity_decision,
-    source_bound_decision)
+from app.answer_policy import (ABSENCE, DISCOUNT_RULE, TRAVEL_ABSENCE, approved_absence_chunk,
+    approved_discount_chunk, approved_travel_chunk, commercial_absence_decision,
+    engineering_quantity_decision, source_bound_decision, travel_absence_decision)
 from app.assistant import AssistantError
 from tests.test_assistant import Embeddings, Store, quote
 
@@ -43,13 +43,14 @@ class CommercialPolicyTests(unittest.TestCase):
             "What is the quotation validity in days?", "Explain deposit policy."]:
             self.assertIsNone(commercial_absence_decision(question, [self.source()]))
 
-    def session(self, question, sources=None):
+    def session(self, question, sources=None, bound_quote=None):
         retrieved = [self.source()] if sources is None else sources
         class TermsStore(Store):
             def search(self, vector, scopes):
                 return retrieved
         from app.assistant import AssistantSession, REQUIRED_TOOLS
-        s = AssistantSession(quote(), question, TermsStore(), Embeddings())
+        s = AssistantSession(bound_quote if bound_quote is not None else quote(),
+                             question, TermsStore(), Embeddings())
         for tool in REQUIRED_TOOLS:
             s.invoke_tool(tool)
         return s
@@ -262,7 +263,7 @@ class CommercialPolicyTests(unittest.TestCase):
                 self.assertEqual(result["evidence"], [])
                 self.assertEqual(result["missing_information"], ["engineering_judgment_required"])
                 self.assertEqual(result["answer_policy"], {
-                    "version": "source-bound-v4", "rule": "engineering_quantity_boundary"})
+                    "version": "source-bound-v5", "rule": "engineering_quantity_boundary"})
                 self.assertEqual(result["pricing"], pricing)
                 self.assertEqual(s.quote, before)
 
@@ -295,3 +296,120 @@ class CommercialPolicyTests(unittest.TestCase):
         self.assertEqual(result["status"], "answered")
         self.assertEqual(result["evidence"][0]["excerpt"], excerpt)
         self.assertEqual(result["answer_policy"]["rule"], "model_source_checked")
+
+    def travel_session(self, question):
+        from decimal import Decimal
+        from app.catalog import Selection, load_demo_catalog
+        from app.workflow import Actor, QuoteWorkflow, Role
+        visit = QuoteWorkflow(load_demo_catalog()).create(
+            Actor("engineer", Role.ENGINEER), "DEMO-001", "Travel policy", "Synthetic site",
+            (Selection("SCF-005", Decimal("1")),))
+        return self.session(question, [asdict(approved_travel_chunk())], visit)
+
+    def test_travel_value_paraphrases_require_an_explicit_business_decision(self):
+        source = asdict(approved_travel_chunk())
+        for question in [
+            "How much is the travel supplement for the selected visit?",
+            "What travel surcharge amount is owed for this visit?",
+            "State the travel fee amount for this visit.",
+            "What is the travel supplement?",
+            "כמה יעלה סעיף תוספת הנסיעה לביקור שבחרנו?",
+            "מה גובה דמי הנסיעה לביקור?",
+            "מהי תוספת הנסיעה לביקור?",
+            "בכמה מסתכמת תוספת הנסיעות לביקור?",
+        ]:
+            with self.subTest(question=question):
+                decision = source_bound_decision(question, [source])
+                self.assertIsNotNone(decision)
+                self.assertEqual(decision["status"], "insufficient_information")
+                self.assertEqual(decision["evidence"], [])
+                self.assertEqual(decision["missing_information"],
+                                 ["not_in_sources", "customer_decision_required"])
+
+    def test_travel_policy_existence_has_a_supported_negative_answer(self):
+        source = asdict(approved_travel_chunk())
+        for question in [
+            "Are travel supplements defined in the approved documents?",
+            "Does the policy specify a travel fee?",
+            "Do the approved documents mention travel charges?",
+            "האם תוספת הנסיעה מוגדרת במדיניות?",
+        ]:
+            with self.subTest(question=question):
+                decision = travel_absence_decision(question, [source])
+                self.assertEqual(decision["status"], "answered")
+                self.assertEqual(decision["evidence"], [{
+                    "chunk_id": source["chunk_id"], "excerpt": TRAVEL_ABSENCE}])
+                self.assertEqual(decision["missing_information"], [])
+
+    def test_travel_actions_compounds_and_general_explanations_keep_normal_validation(self):
+        source = asdict(approved_travel_chunk())
+        for question in [
+            "Please set the travel supplement to 100.",
+            "Could you change the travel fee to zero?",
+            "עדכן את תוספת הנסיעה לאפס.",
+            "How much is the travel supplement, and what deposit is owed?",
+            "כמה יעלה סעיף תוספת הנסיעה, ומה העומס המותר באתר?",
+            "What is the travel supplement policy?",
+            "What are the travel supplements rules?",
+            "Explain the travel fee policy.",
+            "What does the travel supplement include?",
+            "מהי המדיניות לגבי תוספת הנסיעה?",
+            "מה תוספת הנסיעה כוללת?",
+        ]:
+            with self.subTest(question=question):
+                self.assertIsNone(travel_absence_decision(question, [source]))
+                self.assertIsNone(source_bound_decision(question, [source]))
+
+    def test_travel_rule_requires_the_exact_canonical_retrieved_source(self):
+        source = asdict(approved_travel_chunk())
+        for sources in [[], [self.source()], [{"document_id": "service-visits"}],
+            [{**source, "text": source["text"] + " An unapproved addition."}],
+            [{**source, "version": "unapproved"}], [{**source, "chunk_id": "unknown"}],
+            [{**source, "document_id": "policy-terms"}]]:
+            with self.subTest(sources=sources):
+                self.assertIsNone(travel_absence_decision("How much is the travel supplement?", sources))
+                self.assertIsNone(travel_absence_decision("Are travel supplements defined?", sources))
+
+    def test_travel_value_cannot_be_answered_by_an_absence_excerpt_or_visit_price(self):
+        question = "כמה יעלה סעיף תוספת הנסיעה לביקור שבחרנו?"
+        s = self.travel_session(question)
+        before = s.quote
+        source = asdict(approved_travel_chunk())
+        for original in [
+            {"status": "answered", "evidence": [{"chunk_id": source["chunk_id"],
+                "excerpt": TRAVEL_ABSENCE}], "missing_information": []},
+            {"status": "insufficient_information", "evidence": [],
+             "missing_information": ["human_action_required"]},
+        ]:
+            result = s.checked_result(original)
+            self.assertEqual(result["status"], "insufficient_information")
+            self.assertEqual(result["evidence"], [])
+            self.assertEqual(result["missing_information"],
+                             ["not_in_sources", "customer_decision_required"])
+            self.assertEqual(result["answer_policy"], {
+                "version": "source-bound-v5", "rule": "undefined_travel_value"})
+            self.assertEqual(result["pricing"], s.cache["calculate_quote"])
+            self.assertEqual(s.quote, before)
+
+    def test_travel_existence_rule_does_not_erase_substantive_refusals(self):
+        question = "Are travel supplements defined in the approved documents?"
+        for reasons in [["not_in_sources"], ["engineering_judgment_required"],
+                        ["customer_decision_required"]]:
+            with self.subTest(reasons=reasons):
+                result = self.travel_session(question).checked_result({
+                    "status": "insufficient_information", "evidence": [], "missing_information": reasons})
+                self.assertEqual(result["status"], "insufficient_information")
+                self.assertEqual(result["missing_information"], reasons)
+                self.assertEqual(result["answer_policy"]["rule"], "model_source_checked")
+
+    def test_travel_rule_cannot_rescue_forged_evidence_or_missing_tools(self):
+        s = self.travel_session("How much is the travel supplement for this visit?")
+        source = asdict(approved_travel_chunk())
+        with self.assertRaises(AssistantError):
+            s.checked_result({"status": "answered", "evidence": [{
+                "chunk_id": source["chunk_id"], "excerpt": "Travel has a fabricated zero fee."}],
+                "missing_information": []})
+        s.trace = []
+        with self.assertRaises(AssistantError):
+            s.checked_result({"status": "insufficient_information", "evidence": [],
+                              "missing_information": ["human_action_required"]})
