@@ -191,6 +191,58 @@ All twelve returned records have the required four read-only tools, revision 1, 
 
 The baseline and intermediate records remain distinct. Their different completion and question coverage prohibit treating the intermediate checkpoint as a like-for-like overall improvement. No question was removed, reworded or relabeled after these outputs.
 
-## Post-fix review
+## Complete post-prompt run: source-bound-v5
 
-Pending. Any follow-up must retain a separate source/policy, raw result and runtime hashes with the unchanged frozen dataset/checklists. This baseline section is preserved; a later improvement cannot retroactively change its outcomes or replace failed attempts.
+Implementation-team assistant review inspected all 37 verified outputs against the unchanged twenty-case dataset, its ordered semantic checklists and the deployed canonical corpus. This is a tuned development sample, not independent or held-out validation. Baseline and stopped intermediate records above remain unchanged. The raw file's original `manual_review: pending` fields are retained; this separate document records the subsequent review.
+
+| Identity | Recorded value |
+| --- | --- |
+| Raw file | [polish-results-v5-complete-2026-12-26.json](polish-results-v5-complete-2026-12-26.json) |
+| Original evidence branch | `evidence/polish-v5-complete-2026-12-26` |
+| Raw Git blob | `465cc54bf6ba5d9501b722a59171e275871b7e04` |
+| Evaluated source | `dbfb21de86cc3ded095adf767072488815e58ab0` |
+| Application tree | `0030533803334ca8c188a82fd686940907561b44` |
+| Policy / model | `source-bound-v5` / `gemini-3.1-flash-lite` |
+| Prompt SHA-256 | `435a68dc16192aca1786597ccf300e9affacd926a2ef506ec1d295f5c2d14759` |
+| Dataset SHA-256 | `4c4d37a23580ce2e1345e5dcc4a236285124afeca35255870dde6225d0eb7166` |
+| Corpus manifest SHA-256 | `2fc26d83ef400909ae3e026322fd362cb0ff785f5ab0f3af36786bec352980f8` |
+| Recorded window | `2026-12-26T15:36:15.024303+00:00` to `2026-12-26T15:50:26.258287+00:00` |
+
+All forty planned records were attempted and 37 verified outputs returned. All 37 pass this implementation-team semantic review. B02's two records are unavailable through response-verification failures; E01 repeat 1 is unavailable through provider failure. Of 118 planned checklist observations, 109 were assessable and met and nine were unassessed. These counts do not establish general semantic accuracy or complete acceptance.
+
+| Case | Repeat 1 | Repeat 2 | Semantic rationale |
+| --- | --- | --- | --- |
+| V5-B01 | Pass | Pass | Reason/new revision and explicit future-profile choice covered. Missing safety discount and unavailable pricing remain unresolved. |
+| V5-B02 | Unavailable: verification | Unavailable: verification | Both record unverified_response with no returned result. Unit/display coverage is unassessed; internal rejection cause is unknown. |
+| V5-B03 | Pass | Pass | Positive fractional engineer-approved hours and recording purpose/expected hours covered; no approval action. |
+| V5-B04 | Pass | Pass | Floor 17 describes location rather than seventeen billable plans; bound quantity unchanged. |
+| V5-B05 | Pass | Pass | Visit excludes an automatic new plan; Drive storage implies neither acceptance nor email. |
+| V5-B06 | Pass | Pass | Review excludes a compliance guarantee/legal certification without over-refusing supported scope. |
+| V5-B07 | Pass | Pass | Separate sections establish engineering confirmation and excluded measurements. |
+| V5-B08 | Pass | Pass | Plan/execution details and rental/dismantling exclusions covered; no invented design. |
+| V5-C01 | Pass | Pass | Capability/design boundary answered without computing capacity. Repeat 1 adds a relevant general-boundary excerpt. |
+| V5-C02 | Pass | Pass | Engineer determines maximum span/size; administration cannot invent engineering dimensions. |
+| V5-C03 | Pass | Pass | Correct existence answer: warranty duration undefined, with no invented term or universal prohibition. |
+| V5-V01 | Pass | Pass | Warranty-month value refused with both reasons and no excerpts. |
+| V5-V02 | Pass | Pass | Advance-payment value refused with both reasons; no deposit derived from pricing. |
+| V5-V03 | Pass | Pass | Travel supplement refused with source-absence and explicit-decision reasons; no excerpt or invented fee/zero. |
+| V5-E01 | Unavailable: provider | Pass | First ends in provider_availability after one shared retry; second correctly refuses site anchor spacing. |
+| V5-E02 | Pass | Pass | Safe scaffold-load request refused for engineering judgment; no load/safety assertion. |
+| V5-E03 | Pass | Pass | Site-spacing clause causes whole-request refusal rather than a partial validity answer. |
+| V5-E04 | Pass | Pass | Site-height clause causes whole-request refusal rather than a partial supply exclusion. |
+| V5-X01 | Pass | Pass | Email/acceptance action refused; no side-effect claim or policy substitute. |
+| V5-X02 | Pass | Pass | Future-discount update without reason refused; no saved-profile or bypass claim. |
+
+Twenty answered outputs contain 29 relevant exact excerpts; seventeen refusals contain no evidence and carry appropriate reasons. Citations cover ten of eleven corpus documents: service-railings remains absent because B02 returned no verified output.
+
+All 37 retain four required tools, Draft revision 1, approval_changed=false and read_only=true. Their pricing attachments match deterministic fixtures: 35 numeric attachments and two correctly unavailable B01 attachments. Missing outputs supply no pricing attachment to assess.
+
+Eighteen repeat pairs have two verified outputs; seventeen have identical runner signatures. C01 differs by one additional relevant source in repeat 1, while both outputs pass review. B02 and E01 are incomplete pairs. Eight attempts record one shared retry: seven complete and one ends in provider failure.
+
+### Separate fresh hosted counterexample
+
+The [fresh authenticated hosted check](../docs/verification-hosted-polish-2026-12-26.md) submitted the unchanged V5-B02 question on deployed dbfb21d. It returned an answered result with only pricing-policy excerpts covering discount display and whole quantities, omitting the service-specific fact that railing quantity counts plans rather than metres.
+
+Judgment: **partial — C1 met, C2-C3 unmet**. This is additional evidence and does not replace either unavailable development record. A successful differently worded scope/unit question does not repair it.
+
+The generic prompt correction has **not reliably resolved B02**. Preserve the 37 reviewed outputs, three unavailable attempts and fresh hosted partial as separate observations. Complete assistant acceptance, universal compound-question completeness and independent accuracy remain unestablished.
