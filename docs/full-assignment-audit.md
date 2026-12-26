@@ -1,5 +1,7 @@
 # Complete assignment audit — 2026-12-24
 
+> 2026-12-26 polish follow-up: memory-only session re-entry, compact Hebrew PDF layout and a broader bilingual development evaluation are tracked in [polish closure](polish-closure-2026-12-26.md). The course coverage below remains the original requirement mapping; the new record distinguishes tested source, provider findings and actual deployment acceptance. Drive continuity remains owner-deferred.
+
 The student-attached **Final Project: AI Business Assistant** and **Additional Info** PDFs were re-read in full against source, tests, repository artifacts and recorded live evidence. The primary assignment has **six mandatory sections, six deliverables and six grading components**. This is implementation coverage, not a prediction of a 100% grade or universal model accuracy.
 
 ## Project overview

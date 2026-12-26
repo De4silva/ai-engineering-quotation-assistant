@@ -1,5 +1,7 @@
 # Assistant stability closure — 2026-12-24
 
+> 2026-12-26 follow-up: session/PDF usability and the broader twenty-question development evaluation are recorded in [polish closure](polish-closure-2026-12-26.md). Results below remain historical evidence for their exact source and dataset; they do not validate later application changes automatically. Drive continuity remains deferred.
+
 > Current audit follow-up: policy `source-bound-v4` adds a recognized engineering-quantity boundary after the v3 override fix and a separately preserved live model partial-answer failure. Earlier v2/v3 release/results below are historical evidence for their exact source. Latest verification/release follows at the end. Actual hosted-PDF visual review passed; Drive continuity remains deferred.
 
 ## Scope and evidence boundary

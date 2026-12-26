@@ -1,6 +1,8 @@
 # AI Engineering Quotation Assistant
 
-> Current checkpoint — 2026-12-24: hosted two-role approval and the actual two-page approved PDF passed at **4463.35 ILS**; [PDF evidence](docs/verification-hosted-pdf-2026-12-24.md). Policy `source-bound-v4` passed **151** cloud tests without skips; the separately recorded defined development regression matched **12/12** final-output checks and **6/6** repeated signatures; [latest source, provider evidence and limits](docs/assistant-stability-closure.md). Previous runs, including the mixed-question failure, remain preserved. Drive continuity is deferred by the owner.
+> Current source checkpoint — 2026-12-26: session recovery, compact Hebrew PDF layout and assistant evidence/undefined-travel-value corrections passed **159** cloud tests without skips, full Compose/restart checks and Chromium acceptance at `dbfb21de86cc3ded095adf767072488815e58ab0`. The broader development baseline and its failures are preserved; final comparison and deployment acceptance are recorded separately in [polish evidence and limits](docs/polish-closure-2026-12-26.md). Drive continuity remains deferred.
+
+> Hosted/provider checkpoint — 2026-12-24: hosted two-role approval and the actual two-page approved PDF passed at **4463.35 ILS**; [PDF evidence](docs/verification-hosted-pdf-2026-12-24.md). Policy `source-bound-v4` passed **151** cloud tests without skips; the separately recorded defined development regression matched **12/12** final-output checks and **6/6** repeated signatures; [source, provider evidence and limits](docs/assistant-stability-closure.md). Previous runs, including the mixed-question failure, remain preserved. Drive continuity is deferred by the owner.
 
 Educational final project for a fictional engineering consultancy. The real-world workflow is inspiration only; no real company branding, customer data, or confidential price lists are included.
 
@@ -10,9 +12,13 @@ Educational final project for a fictional engineering consultancy. The real-worl
 
 Cloud recovery preparation: database connection failures now return safe JSON 503 responses, and the client handles non-JSON proxy/PDF errors. The tested runtime was deployed and database synchronization subsequently restored connectivity; see the [recovery evidence](docs/verification-recovery-2026-12-23.md) and [remaining owner session](docs/recovery-session-he.md).
 
+The 2026-12-26 source adds recovery after an authenticated 401: editable inputs remain only in the current tab's memory while the user signs in again. Restoration requires the same verified account/role and an unchanged saved quotation revision/status with the fields still editable. Changed accounts or quotations discard those inputs; no failed request is replayed. Reload, tab closure, explicit sign-out or discard loses unsaved inputs. Tokens are not persisted, and this does not add automatic token refresh. [Implementation, browser checks and remaining hosted verification](docs/polish-closure-2026-12-26.md).
+
 ## Assistant consistency and availability
 
 The agent still uses four read-only tools and Pydantic. After normal tool/citation validation, narrow English/Hebrew rules use exact canonical retrieved policies to stabilize missing-discount explanations and undefined commercial-value/existence questions. Unsupported phrasing falls back to normal source validation. One transient provider retry is shared across model/embedding calls; quota/auth/schema errors are not automatically retried. No universal accuracy or free-tier availability guarantee is made. [Implementation and preserved evidence](docs/assistant-stability-closure.md).
+
+The new development review found a partial billing-unit answer and an undefined travel-value misclassification. Policy v5 adds an exact-source travel-supplement boundary, and the prompt requires direct service-unit evidence plus coverage of every requested clause. The baseline, interrupted intermediate checkpoint and separate final-source comparison retain all recorded failures; [semantic review](evaluations/polish-review-v5.md). A true source excerpt alone does not establish a complete answer.
 
 ## Instructor access
 
@@ -70,6 +76,8 @@ Use a fictional company with approximately 15 services, five fictional customers
 Hebrew PDF containing fictional company details, customer/contact details, quotation identifier and revision, date, project details, service descriptions and approved scope, quantities, discounted prices, subtotal, VAT, total, approved exclusions, and terms. Proposed demonstration validity: 30 days, editable with an audit reason. Include both unit price and line total to avoid ambiguity when quantity exceeds one.
 
 Do not invent payment terms or scope commitments. Use approved fictional template text. Draft previews must be clearly marked and must not be exportable as final approved documents.
+
+The compact-layout source keeps the existing font sizes, RTL shaping, approval checks and automatic pagination. Smaller paragraph leading, cell padding and section gaps keep the reviewed four-service fictional **4463.35 ILS** case on one page instead of two, with all scope, exclusions and terms retained. A one-service sample stays one page and an extended fifteen-service sample stays six pages. Longer content is allowed to paginate; a single page is not guaranteed. These are synthetic source-render checks, separate from the historical two-page hosted PDF. [Layout evidence](docs/polish-closure-2026-12-26.md).
 
 ## RAG design
 

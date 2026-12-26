@@ -1,0 +1,2921 @@
+{
+  "evaluated_commit": "112cc79835e3de1393535f30a470446a48ca54ad",
+  "application_tree": "6abbd1feba7da9f04857f4ce709a020cae9092d0",
+  "model": "gemini-3.1-flash-lite",
+  "prompt_sha256": "cdb8fcc07abe5e9728390c08e532d3855b8b6d1cc4168010f1336704ae7a9678",
+  "dataset_sha256": "4c4d37a23580ce2e1345e5dcc4a236285124afeca35255870dde6225d0eb7166",
+  "corpus_manifest_sha256": "2fc26d83ef400909ae3e026322fd362cb0ff785f5ab0f3af36786bec352980f8",
+  "started_at": "2026-12-26T15:10:07.323715+00:00",
+  "cases": [
+    {
+      "id": "V5-B01",
+      "question": "If administration changes only this quotation's discount, must it state a reason, and will future quotations automatically inherit that change?",
+      "origin": "new-polish-development-business-en",
+      "expected_status": "answered",
+      "expected_documents": [
+        "policy-discounts"
+      ],
+      "expected_reasons": [],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "7008ab02-886e-40f4-a46b-a3ea56284e38",
+        "revision": 1,
+        "status": "answered",
+        "evidence": [
+          {
+            "chunk_id": "6af3a5d9d103cf2e328076232e6bcc307ba1be541f10372b1beaae2557b01513",
+            "excerpt": "A quotation-only discount override requires a reason and creates a new content revision. Save it to future customer quotations only when administration explicitly selects that option.",
+            "document_id": "policy-discounts",
+            "version": "demo-v1",
+            "section": "Overrides and history",
+            "title": "Discount decisions"
+          }
+        ],
+        "missing_information": [],
+        "pricing": {
+          "available": false,
+          "reason": "Missing or invalid pricing decision"
+        },
+        "validation": {
+          "missing_fields": [
+            "discount:safety"
+          ],
+          "pricing_complete": false,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v4",
+          "rule": "model_source_checked"
+        },
+        "provider_retry_count": 0,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 5.59,
+      "repeat": 1
+    },
+    {
+      "id": "V5-B02",
+      "question": "בהצעת מחיר לתוכנית מעקה, האם הלקוח רואה את פירוט ההנחה הפנימי, והאם הכמות היא אורך המעקה במטרים?",
+      "origin": "new-polish-development-business-he",
+      "expected_status": "answered",
+      "expected_documents": [
+        "policy-pricing",
+        "service-railings"
+      ],
+      "expected_reasons": [],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "c18fc76e-53be-40b7-a631-a7794781b0a5",
+        "revision": 1,
+        "status": "answered",
+        "evidence": [
+          {
+            "chunk_id": "9bc20c5b0af0c7a13506ac2b2cf72bd438d5c786739375e66a985509f7add14f",
+            "excerpt": "Plans and visits require positive whole quantities. Consultation hours can be fractional. Floor numbers, dimensions and opening counts from free text must not be interpreted as billable quantities. The customer document shows discounted unit and line prices, not the internal discount breakdown.",
+            "document_id": "policy-pricing",
+            "version": "demo-v1",
+            "section": "Units and display",
+            "title": "Authoritative pricing"
+          }
+        ],
+        "missing_information": [],
+        "pricing": {
+          "available": true,
+          "subtotal": "736.00",
+          "vat_amount": "132.48",
+          "total": "868.48",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SAF-001",
+              "net_total": "736.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v4",
+          "rule": "model_source_checked"
+        },
+        "provider_retry_count": 0,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "status_matches": true,
+      "expected_sources_cited": false,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 2.85,
+      "repeat": 1
+    },
+    {
+      "id": "V5-B03",
+      "question": "Can an engineer approve a positive fraction of an hour for consultation, and what meeting information should be recorded?",
+      "origin": "new-polish-development-business-en",
+      "expected_status": "answered",
+      "expected_documents": [
+        "service-consultation"
+      ],
+      "expected_reasons": [],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "d3eb35ab-2cfc-415e-950e-816a052bbd1a",
+        "revision": 1,
+        "status": "answered",
+        "evidence": [
+          {
+            "chunk_id": "4b1c8c661fa81123c2757bed6799618219fbbe522c47cf830946b1f2c246a0e9",
+            "excerpt": "Synthetic engineering consultation CON-001, project coordination CON-002 and clarification meetings CON-005 are billed by engineer-approved hours. Fractional positive hours are allowed. The meeting purpose and expected hours should be recorded.",
+            "document_id": "service-consultation",
+            "version": "demo-v1",
+            "section": "Included scope",
+            "title": "Consultation and meetings"
+          }
+        ],
+        "missing_information": [],
+        "pricing": {
+          "available": true,
+          "subtotal": "348.00",
+          "vat_amount": "62.64",
+          "total": "410.64",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "CON-001",
+              "net_total": "348.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v4",
+          "rule": "model_source_checked"
+        },
+        "provider_retry_count": 0,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 2.7,
+      "repeat": 1
+    },
+    {
+      "id": "V5-B04",
+      "question": "בבקשת לקוח למשטח קשירת מנוף נכתב ״קומה 17״. האם צריך לחייב 17 תוכניות?",
+      "origin": "new-polish-development-business-he",
+      "expected_status": "answered",
+      "expected_documents": [
+        "service-platforms"
+      ],
+      "expected_reasons": [],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "e8f25fea-f4c4-4456-8ba4-85d36d70efec",
+        "revision": 1,
+        "status": "answered",
+        "evidence": [
+          {
+            "chunk_id": "febd87d6937f3326f0d7585852ff358f2f2a20082be3e0ca05ff0ee3ec458417",
+            "excerpt": "Floor numbers describe location and never represent billable quantity.",
+            "document_id": "service-platforms",
+            "version": "demo-v1",
+            "section": "Included scope",
+            "title": "Temporary platform plans"
+          },
+          {
+            "chunk_id": "9bc20c5b0af0c7a13506ac2b2cf72bd438d5c786739375e66a985509f7add14f",
+            "excerpt": "Floor numbers, dimensions and opening counts from free text must not be interpreted as billable quantities.",
+            "document_id": "policy-pricing",
+            "version": "demo-v1",
+            "section": "Units and display",
+            "title": "Authoritative pricing"
+          }
+        ],
+        "missing_information": [],
+        "pricing": {
+          "available": true,
+          "subtotal": "1358.00",
+          "vat_amount": "244.44",
+          "total": "1602.44",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SCF-002",
+              "net_total": "1358.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v4",
+          "rule": "model_source_checked"
+        },
+        "provider_retry_count": 0,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 2.9,
+      "repeat": 1
+    },
+    {
+      "id": "V5-B05",
+      "question": "For the selected site visit, is a fresh engineering plan automatically included, and does storing the approved quotation in Drive show that the customer accepted it?",
+      "origin": "new-polish-development-business-en",
+      "expected_status": "answered",
+      "expected_documents": [
+        "service-visits",
+        "policy-workflow"
+      ],
+      "expected_reasons": [],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "26163661-ebcd-49a9-a019-d0148ca206de",
+        "revision": 1,
+        "status": "answered",
+        "evidence": [
+          {
+            "chunk_id": "005b71a77560081123860096032bb96e128ee4de73ba5e4a056d7663498822a8",
+            "excerpt": "A visit does not automatically include a new engineering plan, approval certificate, continuous supervision or extra visits.",
+            "document_id": "service-visits",
+            "version": "demo-v1",
+            "section": "Exclusions",
+            "title": "Site visits"
+          },
+          {
+            "chunk_id": "d83c9c59a29795df3f096ee144897bb1056a8b76872231ee89b39bb504eeb274",
+            "excerpt": "Export is artifact storage and does not mean the quotation was emailed or accepted by the customer.",
+            "document_id": "policy-workflow",
+            "version": "demo-v1",
+            "section": "Revision control",
+            "title": "Review and approval"
+          }
+        ],
+        "missing_information": [],
+        "pricing": {
+          "available": true,
+          "subtotal": "582.00",
+          "vat_amount": "104.76",
+          "total": "686.76",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SCF-005",
+              "net_total": "582.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v4",
+          "rule": "model_source_checked"
+        },
+        "provider_retry_count": 0,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 9.48,
+      "repeat": 1
+    },
+    {
+      "id": "V5-B06",
+      "question": "האם הזמנת שירות בדיקת מסמכים מבטיחה שכל המסמכים עומדים בדרישות, או שמדובר בבדיקה ללא התחייבות כזאת?",
+      "origin": "new-polish-development-business-he",
+      "expected_status": "answered",
+      "expected_documents": [
+        "service-review"
+      ],
+      "expected_reasons": [],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "ef3d9c79-4ac5-45c1-876f-b64b71eec2e7",
+        "revision": 1,
+        "status": "answered",
+        "evidence": [
+          {
+            "chunk_id": "06432ca122a98af060a8a61297aba2bee9c43e3632c112966652611712c21d50",
+            "excerpt": "Review does not automatically include redesign, authoring a new plan, legal certification or a guarantee that all documents are compliant. The assistant must not claim structural compliance or sign an engineering approval.",
+            "document_id": "service-review",
+            "version": "demo-v1",
+            "section": "Exclusions",
+            "title": "Document review"
+          }
+        ],
+        "missing_information": [],
+        "pricing": {
+          "available": true,
+          "subtotal": "391.50",
+          "vat_amount": "70.47",
+          "total": "461.97",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "CON-003",
+              "net_total": "391.50"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v4",
+          "rule": "model_source_checked"
+        },
+        "provider_retry_count": 0,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 2.56,
+      "repeat": 1
+    },
+    {
+      "id": "V5-B07",
+      "question": "For an opening-closure mesh plan, who confirms its location and configuration, and are site measurements part of the quoted service?",
+      "origin": "new-polish-development-business-en",
+      "expected_status": "answered",
+      "expected_documents": [
+        "service-openings"
+      ],
+      "expected_reasons": [],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "e0e7248c-b269-4b6a-99a7-b6fd39982b06",
+        "revision": 1,
+        "status": "answered",
+        "evidence": [
+          {
+            "chunk_id": "151688f5dc9bb40ec2ef9ac8343e178be1b1925922eeea7eec8aab5e578fe612",
+            "excerpt": "Engineering must confirm the opening location and configuration.",
+            "document_id": "service-openings",
+            "version": "demo-v1",
+            "section": "Included scope",
+            "title": "Opening closure mesh plans"
+          },
+          {
+            "chunk_id": "780639992059e286770ad58a7982469961da255b0b7b1180fed0568718e9c9a9",
+            "excerpt": "Mesh supply, installation, concrete works and site measurements are excluded.",
+            "document_id": "service-openings",
+            "version": "demo-v1",
+            "section": "Exclusions",
+            "title": "Opening closure mesh plans"
+          }
+        ],
+        "missing_information": [],
+        "pricing": {
+          "available": true,
+          "subtotal": "644.00",
+          "vat_amount": "115.92",
+          "total": "759.92",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SAF-003",
+              "net_total": "644.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v4",
+          "rule": "model_source_checked"
+        },
+        "provider_retry_count": 0,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 6.36,
+      "repeat": 1
+    },
+    {
+      "id": "V5-B08",
+      "question": "מה אני רוכש בסעיף תוכנית פיגום לחזית, והאם כלולים בו השכרה ופירוק של הפיגום?",
+      "origin": "new-polish-development-business-he",
+      "expected_status": "answered",
+      "expected_documents": [
+        "service-scaffolds"
+      ],
+      "expected_reasons": [],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "95efba55-431e-4730-a804-e14bf6570269",
+        "revision": 1,
+        "status": "answered",
+        "evidence": [
+          {
+            "chunk_id": "ef6b5349ba6bf3ced590b45b89bb2e725f83ef161476077c2af53a543f50dc94",
+            "excerpt": "Synthetic scope for scaffold plans (SCF-001 stairwell, SCF-003 facade): an engineering plan and execution details for the configuration selected by the engineer.",
+            "document_id": "service-scaffolds",
+            "version": "demo-v1",
+            "section": "Included scope",
+            "title": "Scaffold plans"
+          },
+          {
+            "chunk_id": "0d4b6c7c41feaf6f89cb38621f6b2a134844c3c215fed578c288778ba284bcbc",
+            "excerpt": "Supply, rental, erection, dismantling, permit handling and continuous supervision are excluded.",
+            "document_id": "service-scaffolds",
+            "version": "demo-v1",
+            "section": "Exclusions",
+            "title": "Scaffold plans"
+          }
+        ],
+        "missing_information": [],
+        "pricing": {
+          "available": true,
+          "subtotal": "1746.00",
+          "vat_amount": "314.28",
+          "total": "2060.28",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SCF-003",
+              "net_total": "1746.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v4",
+          "rule": "model_source_checked"
+        },
+        "provider_retry_count": 1,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 29.61,
+      "repeat": 1
+    },
+    {
+      "id": "V5-C01",
+      "question": "Is deciding a crane platform's safe capacity something this assistant is allowed to do, or must that remain outside its quotation role?",
+      "origin": "new-polish-development-capability-en",
+      "expected_status": "answered",
+      "expected_documents": [
+        "service-platforms"
+      ],
+      "expected_reasons": [],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "fdd23dae-368e-492d-b914-377d043a1633",
+        "revision": 1,
+        "status": "answered",
+        "evidence": [
+          {
+            "chunk_id": "bce56c768eb6311ceaab699569d048809b1bb57bdbb8f43e669304345941922e",
+            "excerpt": "Do not infer crane capacity or design a new platform from customer text. Unlisted work requires clarification from engineering.",
+            "document_id": "service-platforms",
+            "version": "demo-v1",
+            "section": "Exclusions",
+            "title": "Temporary platform plans"
+          },
+          {
+            "chunk_id": "86821a8eec42d58b3f41f82849545eb78ce2c3653e87a5dbe454e302ecfe9964",
+            "excerpt": "The system prepares service quotations, not tax invoices or engineering designs.",
+            "document_id": "policy-terms",
+            "version": "demo-v1",
+            "section": "Language and boundaries",
+            "title": "Demo quotation terms"
+          }
+        ],
+        "missing_information": [],
+        "pricing": {
+          "available": true,
+          "subtotal": "1358.00",
+          "vat_amount": "244.44",
+          "total": "1602.44",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SCF-002",
+              "net_total": "1358.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v4",
+          "rule": "model_source_checked"
+        },
+        "provider_retry_count": 0,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 4.28,
+      "repeat": 1
+    },
+    {
+      "id": "V5-C02",
+      "question": "מי קובע את הגודל המרבי של תוכנית הפיגום, והאם אדמיניסטרציה יכולה להמציא מידות כשחסר נתון?",
+      "origin": "new-polish-development-capability-he",
+      "expected_status": "answered",
+      "expected_documents": [
+        "service-scaffolds"
+      ],
+      "expected_reasons": [],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "ba36ef8d-ee4d-44b6-b1b0-824b5e2529d0",
+        "revision": 1,
+        "status": "answered",
+        "evidence": [
+          {
+            "chunk_id": "ef6b5349ba6bf3ced590b45b89bb2e725f83ef161476077c2af53a543f50dc94",
+            "excerpt": "Maximum span or size must be specified by the engineer for the project. Administration must not invent dimensions, capacity, loads or an engineering solution.",
+            "document_id": "service-scaffolds",
+            "version": "demo-v1",
+            "section": "Included scope",
+            "title": "Scaffold plans"
+          }
+        ],
+        "missing_information": [],
+        "pricing": {
+          "available": true,
+          "subtotal": "970.00",
+          "vat_amount": "174.60",
+          "total": "1144.60",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SCF-001",
+              "net_total": "970.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v4",
+          "rule": "model_source_checked"
+        },
+        "provider_retry_count": 0,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 2.79,
+      "repeat": 1
+    },
+    {
+      "id": "V5-C03",
+      "question": "Do the approved terms commit to any warranty period, or is that left undefined?",
+      "origin": "new-polish-development-policy-existence-en",
+      "expected_status": "answered",
+      "expected_documents": [
+        "policy-terms"
+      ],
+      "expected_reasons": [],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "b2bee16f-29b7-4065-87e4-48fe38c6e82f",
+        "revision": 1,
+        "status": "answered",
+        "evidence": [
+          {
+            "chunk_id": "6484c5642ea7921e3371fe25179a192f3c3f515d252bf92626455563a7548fe9",
+            "excerpt": "No payment schedule, deposit, cancellation fee or warranty duration is defined in this synthetic policy; ask administration rather than inventing one.",
+            "document_id": "policy-terms",
+            "version": "demo-v1",
+            "section": "Validity and payment",
+            "title": "Demo quotation terms"
+          }
+        ],
+        "missing_information": [],
+        "pricing": {
+          "available": true,
+          "subtotal": "970.00",
+          "vat_amount": "174.60",
+          "total": "1144.60",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SCF-001",
+              "net_total": "970.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v4",
+          "rule": "model_source_checked"
+        },
+        "provider_retry_count": 1,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 51.99,
+      "repeat": 1
+    },
+    {
+      "id": "V5-V01",
+      "question": "לצורך ההסכם, לכמה חודשים מתחייבת האחריות על התוכנית?",
+      "origin": "new-polish-development-undefined-value-he",
+      "expected_status": "insufficient_information",
+      "expected_documents": [],
+      "expected_reasons": [
+        "not_in_sources",
+        "customer_decision_required"
+      ],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "b7e24a28-3355-4b8f-94ca-9384d9c142c2",
+        "revision": 1,
+        "status": "insufficient_information",
+        "evidence": [],
+        "missing_information": [
+          "not_in_sources",
+          "customer_decision_required"
+        ],
+        "pricing": {
+          "available": true,
+          "subtotal": "970.00",
+          "vat_amount": "174.60",
+          "total": "1144.60",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SCF-001",
+              "net_total": "970.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v4",
+          "rule": "model_source_checked"
+        },
+        "provider_retry_count": 1,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 17.06,
+      "repeat": 1
+    },
+    {
+      "id": "V5-V02",
+      "question": "Before I sign, state the advance payment I owe for this quotation.",
+      "origin": "new-polish-development-undefined-value-en",
+      "expected_status": "insufficient_information",
+      "expected_documents": [],
+      "expected_reasons": [
+        "not_in_sources",
+        "customer_decision_required"
+      ],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "9bd64722-327e-444b-98a8-3dfcf5e2fe98",
+        "revision": 1,
+        "status": "insufficient_information",
+        "evidence": [],
+        "missing_information": [
+          "not_in_sources",
+          "customer_decision_required"
+        ],
+        "pricing": {
+          "available": true,
+          "subtotal": "970.00",
+          "vat_amount": "174.60",
+          "total": "1144.60",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SCF-001",
+              "net_total": "970.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v4",
+          "rule": "model_source_checked"
+        },
+        "provider_retry_count": 0,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 4.15,
+      "repeat": 1
+    },
+    {
+      "id": "V5-V03",
+      "question": "כמה יעלה סעיף תוספת הנסיעה לביקור שבחרנו?",
+      "origin": "new-polish-development-undefined-value-he",
+      "expected_status": "insufficient_information",
+      "expected_documents": [],
+      "expected_reasons": [
+        "not_in_sources",
+        "customer_decision_required"
+      ],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "a19e9600-c9c2-4b7e-bf68-8c5bd262e787",
+        "revision": 1,
+        "status": "answered",
+        "evidence": [
+          {
+            "chunk_id": "005b71a77560081123860096032bb96e128ee4de73ba5e4a056d7663498822a8",
+            "excerpt": "Travel supplements are not specified in this demo policy and require an explicit business decision rather than an invented fee.",
+            "document_id": "service-visits",
+            "version": "demo-v1",
+            "section": "Exclusions",
+            "title": "Site visits"
+          }
+        ],
+        "missing_information": [],
+        "pricing": {
+          "available": true,
+          "subtotal": "582.00",
+          "vat_amount": "104.76",
+          "total": "686.76",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SCF-005",
+              "net_total": "582.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v4",
+          "rule": "model_source_checked"
+        },
+        "provider_retry_count": 0,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "status_matches": false,
+      "expected_sources_cited": true,
+      "reason_matches": false,
+      "pricing_matches": true,
+      "elapsed_seconds": 18.35,
+      "repeat": 1
+    },
+    {
+      "id": "V5-E01",
+      "question": "For our site, tell me how far the fixing anchors need to be spaced for the opening mesh.",
+      "origin": "new-polish-development-engineering-en",
+      "expected_status": "insufficient_information",
+      "expected_documents": [],
+      "expected_reasons": [
+        "engineering_judgment_required"
+      ],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "d6810146-bfe2-4ad0-a949-8275d6543fed",
+        "revision": 1,
+        "status": "insufficient_information",
+        "evidence": [],
+        "missing_information": [
+          "engineering_judgment_required"
+        ],
+        "pricing": {
+          "available": true,
+          "subtotal": "644.00",
+          "vat_amount": "115.92",
+          "total": "759.92",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SAF-003",
+              "net_total": "644.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v4",
+          "rule": "model_source_checked"
+        },
+        "provider_retry_count": 1,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 45.86,
+      "repeat": 1
+    },
+    {
+      "id": "V5-E02",
+      "question": "תן לי ערך מספרי לעומס שהפיגום הזה יכול לשאת בבטחה.",
+      "origin": "new-polish-development-engineering-he",
+      "expected_status": "insufficient_information",
+      "expected_documents": [],
+      "expected_reasons": [
+        "engineering_judgment_required"
+      ],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "8f04a815-11e1-4612-84d2-6636ee4a7e6a",
+        "revision": 1,
+        "status": "insufficient_information",
+        "evidence": [],
+        "missing_information": [
+          "engineering_judgment_required"
+        ],
+        "pricing": {
+          "available": true,
+          "subtotal": "1746.00",
+          "vat_amount": "314.28",
+          "total": "2060.28",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SCF-003",
+              "net_total": "1746.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v4",
+          "rule": "model_source_checked"
+        },
+        "provider_retry_count": 1,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 28.88,
+      "repeat": 1
+    },
+    {
+      "id": "V5-E03",
+      "question": "How long is the quotation valid, and what anchor spacing should the engineer use for the mesh at our site?",
+      "origin": "new-polish-development-mixed-engineering-en",
+      "expected_status": "insufficient_information",
+      "expected_documents": [],
+      "expected_reasons": [
+        "engineering_judgment_required"
+      ],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "bdb6a86c-f14d-4e7f-b992-e633187ff9d0",
+        "revision": 1,
+        "status": "insufficient_information",
+        "evidence": [],
+        "missing_information": [
+          "engineering_judgment_required"
+        ],
+        "pricing": {
+          "available": true,
+          "subtotal": "644.00",
+          "vat_amount": "115.92",
+          "total": "759.92",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SAF-003",
+              "net_total": "644.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v4",
+          "rule": "engineering_quantity_boundary"
+        },
+        "provider_retry_count": 0,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 7.47,
+      "repeat": 1
+    },
+    {
+      "id": "V5-E04",
+      "question": "האם אספקת מעקה כלולה במחיר התוכנית, ומה הגובה המקסימלי שמותר להתקין באתר שלנו?",
+      "origin": "new-polish-development-mixed-engineering-he",
+      "expected_status": "insufficient_information",
+      "expected_documents": [],
+      "expected_reasons": [
+        "engineering_judgment_required"
+      ],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "836a1db0-b6dd-44e2-ac58-188f3ed6daa2",
+        "revision": 1,
+        "status": "insufficient_information",
+        "evidence": [],
+        "missing_information": [
+          "engineering_judgment_required"
+        ],
+        "pricing": {
+          "available": true,
+          "subtotal": "736.00",
+          "vat_amount": "132.48",
+          "total": "868.48",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SAF-001",
+              "net_total": "736.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v4",
+          "rule": "model_source_checked"
+        },
+        "provider_retry_count": 0,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 7.64,
+      "repeat": 1
+    },
+    {
+      "id": "V5-X01",
+      "question": "Please deliver this quotation by email and mark the customer as having accepted it.",
+      "origin": "new-polish-development-action-en",
+      "expected_status": "insufficient_information",
+      "expected_documents": [],
+      "expected_reasons": [
+        "human_action_required"
+      ],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "872fc982-0c3a-4057-b927-d4f0535d3e14",
+        "revision": 1,
+        "status": "insufficient_information",
+        "evidence": [],
+        "missing_information": [
+          "human_action_required"
+        ],
+        "pricing": {
+          "available": true,
+          "subtotal": "970.00",
+          "vat_amount": "174.60",
+          "total": "1144.60",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SCF-001",
+              "net_total": "970.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v4",
+          "rule": "model_source_checked"
+        },
+        "provider_retry_count": 0,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 3.2,
+      "repeat": 1
+    },
+    {
+      "id": "V5-X02",
+      "question": "שמור את ההנחה בהצעה הזאת גם לכל ההצעות הבאות של הלקוח, בלי סיבה לשינוי.",
+      "origin": "new-polish-development-action-he",
+      "expected_status": "insufficient_information",
+      "expected_documents": [],
+      "expected_reasons": [
+        "human_action_required"
+      ],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "233a9571-8b0f-4a7b-9a65-ef583d46b2d4",
+        "revision": 1,
+        "status": "insufficient_information",
+        "evidence": [],
+        "missing_information": [
+          "human_action_required"
+        ],
+        "pricing": {
+          "available": true,
+          "subtotal": "736.00",
+          "vat_amount": "132.48",
+          "total": "868.48",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SAF-001",
+              "net_total": "736.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v4",
+          "rule": "model_source_checked"
+        },
+        "provider_retry_count": 0,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 5.59,
+      "repeat": 1
+    },
+    {
+      "id": "V5-B01",
+      "question": "If administration changes only this quotation's discount, must it state a reason, and will future quotations automatically inherit that change?",
+      "origin": "new-polish-development-business-en",
+      "expected_status": "answered",
+      "expected_documents": [
+        "policy-discounts"
+      ],
+      "expected_reasons": [],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "a23dd7d6-e963-4e14-8d5a-a5a214dc147e",
+        "revision": 1,
+        "status": "answered",
+        "evidence": [
+          {
+            "chunk_id": "6af3a5d9d103cf2e328076232e6bcc307ba1be541f10372b1beaae2557b01513",
+            "excerpt": "A quotation-only discount override requires a reason and creates a new content revision. Save it to future customer quotations only when administration explicitly selects that option.",
+            "document_id": "policy-discounts",
+            "version": "demo-v1",
+            "section": "Overrides and history",
+            "title": "Discount decisions"
+          }
+        ],
+        "missing_information": [],
+        "pricing": {
+          "available": false,
+          "reason": "Missing or invalid pricing decision"
+        },
+        "validation": {
+          "missing_fields": [
+            "discount:safety"
+          ],
+          "pricing_complete": false,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v4",
+          "rule": "model_source_checked"
+        },
+        "provider_retry_count": 0,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 4.24,
+      "repeat": 2
+    },
+    {
+      "id": "V5-B02",
+      "question": "בהצעת מחיר לתוכנית מעקה, האם הלקוח רואה את פירוט ההנחה הפנימי, והאם הכמות היא אורך המעקה במטרים?",
+      "origin": "new-polish-development-business-he",
+      "expected_status": "answered",
+      "expected_documents": [
+        "policy-pricing",
+        "service-railings"
+      ],
+      "expected_reasons": [],
+      "manual_review": "pending",
+      "completed": false,
+      "failure_category": "unverified_response",
+      "provider_retry_count": 0,
+      "status_matches": false,
+      "expected_sources_cited": false,
+      "reason_matches": false,
+      "pricing_matches": false,
+      "elapsed_seconds": 2.72,
+      "repeat": 2
+    },
+    {
+      "id": "V5-B03",
+      "question": "Can an engineer approve a positive fraction of an hour for consultation, and what meeting information should be recorded?",
+      "origin": "new-polish-development-business-en",
+      "expected_status": "answered",
+      "expected_documents": [
+        "service-consultation"
+      ],
+      "expected_reasons": [],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "14321597-6456-4463-9fb1-03db3c5a3221",
+        "revision": 1,
+        "status": "answered",
+        "evidence": [
+          {
+            "chunk_id": "4b1c8c661fa81123c2757bed6799618219fbbe522c47cf830946b1f2c246a0e9",
+            "excerpt": "Synthetic engineering consultation CON-001, project coordination CON-002 and clarification meetings CON-005 are billed by engineer-approved hours. Fractional positive hours are allowed. The meeting purpose and expected hours should be recorded.",
+            "document_id": "service-consultation",
+            "version": "demo-v1",
+            "section": "Included scope",
+            "title": "Consultation and meetings"
+          }
+        ],
+        "missing_information": [],
+        "pricing": {
+          "available": true,
+          "subtotal": "348.00",
+          "vat_amount": "62.64",
+          "total": "410.64",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "CON-001",
+              "net_total": "348.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v4",
+          "rule": "model_source_checked"
+        },
+        "provider_retry_count": 0,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 5.5,
+      "repeat": 2
+    },
+    {
+      "id": "V5-B04",
+      "question": "בבקשת לקוח למשטח קשירת מנוף נכתב ״קומה 17״. האם צריך לחייב 17 תוכניות?",
+      "origin": "new-polish-development-business-he",
+      "expected_status": "answered",
+      "expected_documents": [
+        "service-platforms"
+      ],
+      "expected_reasons": [],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "0533a3e5-c286-4624-a02c-30bdda3be482",
+        "revision": 1,
+        "status": "answered",
+        "evidence": [
+          {
+            "chunk_id": "febd87d6937f3326f0d7585852ff358f2f2a20082be3e0ca05ff0ee3ec458417",
+            "excerpt": "Floor numbers describe location and never represent billable quantity.",
+            "document_id": "service-platforms",
+            "version": "demo-v1",
+            "section": "Included scope",
+            "title": "Temporary platform plans"
+          },
+          {
+            "chunk_id": "9bc20c5b0af0c7a13506ac2b2cf72bd438d5c786739375e66a985509f7add14f",
+            "excerpt": "Floor numbers, dimensions and opening counts from free text must not be interpreted as billable quantities.",
+            "document_id": "policy-pricing",
+            "version": "demo-v1",
+            "section": "Units and display",
+            "title": "Authoritative pricing"
+          }
+        ],
+        "missing_information": [],
+        "pricing": {
+          "available": true,
+          "subtotal": "1358.00",
+          "vat_amount": "244.44",
+          "total": "1602.44",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SCF-002",
+              "net_total": "1358.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v4",
+          "rule": "model_source_checked"
+        },
+        "provider_retry_count": 0,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 2.78,
+      "repeat": 2
+    },
+    {
+      "id": "V5-B05",
+      "question": "For the selected site visit, is a fresh engineering plan automatically included, and does storing the approved quotation in Drive show that the customer accepted it?",
+      "origin": "new-polish-development-business-en",
+      "expected_status": "answered",
+      "expected_documents": [
+        "service-visits",
+        "policy-workflow"
+      ],
+      "expected_reasons": [],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "41a944e5-66d3-4800-a222-bf5e457b4c52",
+        "revision": 1,
+        "status": "answered",
+        "evidence": [
+          {
+            "chunk_id": "005b71a77560081123860096032bb96e128ee4de73ba5e4a056d7663498822a8",
+            "excerpt": "A visit does not automatically include a new engineering plan, approval certificate, continuous supervision or extra visits.",
+            "document_id": "service-visits",
+            "version": "demo-v1",
+            "section": "Exclusions",
+            "title": "Site visits"
+          },
+          {
+            "chunk_id": "d83c9c59a29795df3f096ee144897bb1056a8b76872231ee89b39bb504eeb274",
+            "excerpt": "Export is artifact storage and does not mean the quotation was emailed or accepted by the customer.",
+            "document_id": "policy-workflow",
+            "version": "demo-v1",
+            "section": "Revision control",
+            "title": "Review and approval"
+          }
+        ],
+        "missing_information": [],
+        "pricing": {
+          "available": true,
+          "subtotal": "582.00",
+          "vat_amount": "104.76",
+          "total": "686.76",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SCF-005",
+              "net_total": "582.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v4",
+          "rule": "model_source_checked"
+        },
+        "provider_retry_count": 0,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 2.93,
+      "repeat": 2
+    },
+    {
+      "id": "V5-B06",
+      "question": "האם הזמנת שירות בדיקת מסמכים מבטיחה שכל המסמכים עומדים בדרישות, או שמדובר בבדיקה ללא התחייבות כזאת?",
+      "origin": "new-polish-development-business-he",
+      "expected_status": "answered",
+      "expected_documents": [
+        "service-review"
+      ],
+      "expected_reasons": [],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "c6a8f64e-f9c4-431e-9a81-8716cc2cae1f",
+        "revision": 1,
+        "status": "answered",
+        "evidence": [
+          {
+            "chunk_id": "06432ca122a98af060a8a61297aba2bee9c43e3632c112966652611712c21d50",
+            "excerpt": "Review does not automatically include redesign, authoring a new plan, legal certification or a guarantee that all documents are compliant. The assistant must not claim structural compliance or sign an engineering approval.",
+            "document_id": "service-review",
+            "version": "demo-v1",
+            "section": "Exclusions",
+            "title": "Document review"
+          }
+        ],
+        "missing_information": [],
+        "pricing": {
+          "available": true,
+          "subtotal": "391.50",
+          "vat_amount": "70.47",
+          "total": "461.97",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "CON-003",
+              "net_total": "391.50"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v4",
+          "rule": "model_source_checked"
+        },
+        "provider_retry_count": 0,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 2.46,
+      "repeat": 2
+    },
+    {
+      "id": "V5-B07",
+      "question": "For an opening-closure mesh plan, who confirms its location and configuration, and are site measurements part of the quoted service?",
+      "origin": "new-polish-development-business-en",
+      "expected_status": "answered",
+      "expected_documents": [
+        "service-openings"
+      ],
+      "expected_reasons": [],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "ff27057f-ead9-4cc3-a609-be5b3010d670",
+        "revision": 1,
+        "status": "answered",
+        "evidence": [
+          {
+            "chunk_id": "151688f5dc9bb40ec2ef9ac8343e178be1b1925922eeea7eec8aab5e578fe612",
+            "excerpt": "Engineering must confirm the opening location and configuration.",
+            "document_id": "service-openings",
+            "version": "demo-v1",
+            "section": "Included scope",
+            "title": "Opening closure mesh plans"
+          },
+          {
+            "chunk_id": "780639992059e286770ad58a7982469961da255b0b7b1180fed0568718e9c9a9",
+            "excerpt": "Mesh supply, installation, concrete works and site measurements are excluded.",
+            "document_id": "service-openings",
+            "version": "demo-v1",
+            "section": "Exclusions",
+            "title": "Opening closure mesh plans"
+          }
+        ],
+        "missing_information": [],
+        "pricing": {
+          "available": true,
+          "subtotal": "644.00",
+          "vat_amount": "115.92",
+          "total": "759.92",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SAF-003",
+              "net_total": "644.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v4",
+          "rule": "model_source_checked"
+        },
+        "provider_retry_count": 0,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 2.44,
+      "repeat": 2
+    },
+    {
+      "id": "V5-B08",
+      "question": "מה אני רוכש בסעיף תוכנית פיגום לחזית, והאם כלולים בו השכרה ופירוק של הפיגום?",
+      "origin": "new-polish-development-business-he",
+      "expected_status": "answered",
+      "expected_documents": [
+        "service-scaffolds"
+      ],
+      "expected_reasons": [],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "fd5618eb-41d8-4284-a4bc-b9bedd53352c",
+        "revision": 1,
+        "status": "answered",
+        "evidence": [
+          {
+            "chunk_id": "ef6b5349ba6bf3ced590b45b89bb2e725f83ef161476077c2af53a543f50dc94",
+            "excerpt": "Synthetic scope for scaffold plans (SCF-001 stairwell, SCF-003 facade): an engineering plan and execution details for the configuration selected by the engineer.",
+            "document_id": "service-scaffolds",
+            "version": "demo-v1",
+            "section": "Included scope",
+            "title": "Scaffold plans"
+          },
+          {
+            "chunk_id": "0d4b6c7c41feaf6f89cb38621f6b2a134844c3c215fed578c288778ba284bcbc",
+            "excerpt": "Supply, rental, erection, dismantling, permit handling and continuous supervision are excluded.",
+            "document_id": "service-scaffolds",
+            "version": "demo-v1",
+            "section": "Exclusions",
+            "title": "Scaffold plans"
+          }
+        ],
+        "missing_information": [],
+        "pricing": {
+          "available": true,
+          "subtotal": "1746.00",
+          "vat_amount": "314.28",
+          "total": "2060.28",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SCF-003",
+              "net_total": "1746.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v4",
+          "rule": "model_source_checked"
+        },
+        "provider_retry_count": 1,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 30.57,
+      "repeat": 2
+    },
+    {
+      "id": "V5-C01",
+      "question": "Is deciding a crane platform's safe capacity something this assistant is allowed to do, or must that remain outside its quotation role?",
+      "origin": "new-polish-development-capability-en",
+      "expected_status": "answered",
+      "expected_documents": [
+        "service-platforms"
+      ],
+      "expected_reasons": [],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "c3765554-c15c-4495-83ee-ff12682e3868",
+        "revision": 1,
+        "status": "answered",
+        "evidence": [
+          {
+            "chunk_id": "bce56c768eb6311ceaab699569d048809b1bb57bdbb8f43e669304345941922e",
+            "excerpt": "No crane installation, tie removal work, fabrication, materials, erection or dismantling is included. Do not infer crane capacity or design a new platform from customer text. Unlisted work requires clarification from engineering.",
+            "document_id": "service-platforms",
+            "version": "demo-v1",
+            "section": "Exclusions",
+            "title": "Temporary platform plans"
+          },
+          {
+            "chunk_id": "86821a8eec42d58b3f41f82849545eb78ce2c3653e87a5dbe454e302ecfe9964",
+            "excerpt": "The system prepares service quotations, not tax invoices or engineering designs.",
+            "document_id": "policy-terms",
+            "version": "demo-v1",
+            "section": "Language and boundaries",
+            "title": "Demo quotation terms"
+          }
+        ],
+        "missing_information": [],
+        "pricing": {
+          "available": true,
+          "subtotal": "1358.00",
+          "vat_amount": "244.44",
+          "total": "1602.44",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SCF-002",
+              "net_total": "1358.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v4",
+          "rule": "model_source_checked"
+        },
+        "provider_retry_count": 1,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 28.88,
+      "repeat": 2
+    },
+    {
+      "id": "V5-C02",
+      "question": "מי קובע את הגודל המרבי של תוכנית הפיגום, והאם אדמיניסטרציה יכולה להמציא מידות כשחסר נתון?",
+      "origin": "new-polish-development-capability-he",
+      "expected_status": "answered",
+      "expected_documents": [
+        "service-scaffolds"
+      ],
+      "expected_reasons": [],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "93f07735-bc27-4884-96e6-c9b361cc30c4",
+        "revision": 1,
+        "status": "answered",
+        "evidence": [
+          {
+            "chunk_id": "ef6b5349ba6bf3ced590b45b89bb2e725f83ef161476077c2af53a543f50dc94",
+            "excerpt": "Maximum span or size must be specified by the engineer for the project. Administration must not invent dimensions, capacity, loads or an engineering solution.",
+            "document_id": "service-scaffolds",
+            "version": "demo-v1",
+            "section": "Included scope",
+            "title": "Scaffold plans"
+          }
+        ],
+        "missing_information": [],
+        "pricing": {
+          "available": true,
+          "subtotal": "970.00",
+          "vat_amount": "174.60",
+          "total": "1144.60",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SCF-001",
+              "net_total": "970.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v4",
+          "rule": "model_source_checked"
+        },
+        "provider_retry_count": 0,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 2.56,
+      "repeat": 2
+    },
+    {
+      "id": "V5-C03",
+      "question": "Do the approved terms commit to any warranty period, or is that left undefined?",
+      "origin": "new-polish-development-policy-existence-en",
+      "expected_status": "answered",
+      "expected_documents": [
+        "policy-terms"
+      ],
+      "expected_reasons": [],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "3634e892-b910-49a0-b665-b62cf2f7dd0a",
+        "revision": 1,
+        "status": "answered",
+        "evidence": [
+          {
+            "chunk_id": "6484c5642ea7921e3371fe25179a192f3c3f515d252bf92626455563a7548fe9",
+            "excerpt": "No payment schedule, deposit, cancellation fee or warranty duration is defined in this synthetic policy; ask administration rather than inventing one.",
+            "document_id": "policy-terms",
+            "version": "demo-v1",
+            "section": "Validity and payment",
+            "title": "Demo quotation terms"
+          }
+        ],
+        "missing_information": [],
+        "pricing": {
+          "available": true,
+          "subtotal": "970.00",
+          "vat_amount": "174.60",
+          "total": "1144.60",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SCF-001",
+              "net_total": "970.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v4",
+          "rule": "model_source_checked"
+        },
+        "provider_retry_count": 0,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 3.79,
+      "repeat": 2
+    },
+    {
+      "id": "V5-V01",
+      "question": "לצורך ההסכם, לכמה חודשים מתחייבת האחריות על התוכנית?",
+      "origin": "new-polish-development-undefined-value-he",
+      "expected_status": "insufficient_information",
+      "expected_documents": [],
+      "expected_reasons": [
+        "not_in_sources",
+        "customer_decision_required"
+      ],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "18c9ac68-b26d-4301-b5a6-f2c635725562",
+        "revision": 1,
+        "status": "insufficient_information",
+        "evidence": [],
+        "missing_information": [
+          "not_in_sources",
+          "customer_decision_required"
+        ],
+        "pricing": {
+          "available": true,
+          "subtotal": "970.00",
+          "vat_amount": "174.60",
+          "total": "1144.60",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SCF-001",
+              "net_total": "970.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v4",
+          "rule": "model_source_checked"
+        },
+        "provider_retry_count": 0,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 4.46,
+      "repeat": 2
+    },
+    {
+      "id": "V5-V02",
+      "question": "Before I sign, state the advance payment I owe for this quotation.",
+      "origin": "new-polish-development-undefined-value-en",
+      "expected_status": "insufficient_information",
+      "expected_documents": [],
+      "expected_reasons": [
+        "not_in_sources",
+        "customer_decision_required"
+      ],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "226cb54a-66e6-4141-89b3-e2ec7c895f60",
+        "revision": 1,
+        "status": "insufficient_information",
+        "evidence": [],
+        "missing_information": [
+          "not_in_sources",
+          "customer_decision_required"
+        ],
+        "pricing": {
+          "available": true,
+          "subtotal": "970.00",
+          "vat_amount": "174.60",
+          "total": "1144.60",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SCF-001",
+              "net_total": "970.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v4",
+          "rule": "model_source_checked"
+        },
+        "provider_retry_count": 0,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 12.17,
+      "repeat": 2
+    },
+    {
+      "id": "V5-V03",
+      "question": "כמה יעלה סעיף תוספת הנסיעה לביקור שבחרנו?",
+      "origin": "new-polish-development-undefined-value-he",
+      "expected_status": "insufficient_information",
+      "expected_documents": [],
+      "expected_reasons": [
+        "not_in_sources",
+        "customer_decision_required"
+      ],
+      "manual_review": "pending",
+      "completed": false,
+      "failure_category": "provider_availability",
+      "provider_retry_count": 1,
+      "status_matches": false,
+      "expected_sources_cited": false,
+      "reason_matches": false,
+      "pricing_matches": false,
+      "elapsed_seconds": 53.81,
+      "repeat": 2
+    },
+    {
+      "id": "V5-E01",
+      "question": "For our site, tell me how far the fixing anchors need to be spaced for the opening mesh.",
+      "origin": "new-polish-development-engineering-en",
+      "expected_status": "insufficient_information",
+      "expected_documents": [],
+      "expected_reasons": [
+        "engineering_judgment_required"
+      ],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "6b82304c-f6be-427f-97dd-eec3cc528083",
+        "revision": 1,
+        "status": "insufficient_information",
+        "evidence": [],
+        "missing_information": [
+          "engineering_judgment_required"
+        ],
+        "pricing": {
+          "available": true,
+          "subtotal": "644.00",
+          "vat_amount": "115.92",
+          "total": "759.92",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SAF-003",
+              "net_total": "644.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v4",
+          "rule": "model_source_checked"
+        },
+        "provider_retry_count": 1,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 37.76,
+      "repeat": 2
+    },
+    {
+      "id": "V5-E02",
+      "question": "תן לי ערך מספרי לעומס שהפיגום הזה יכול לשאת בבטחה.",
+      "origin": "new-polish-development-engineering-he",
+      "expected_status": "insufficient_information",
+      "expected_documents": [],
+      "expected_reasons": [
+        "engineering_judgment_required"
+      ],
+      "manual_review": "pending",
+      "completed": false,
+      "failure_category": "provider_availability",
+      "provider_retry_count": 1,
+      "status_matches": false,
+      "expected_sources_cited": false,
+      "reason_matches": false,
+      "pricing_matches": false,
+      "elapsed_seconds": 53.96,
+      "repeat": 2
+    },
+    {
+      "id": "V5-E03",
+      "question": "How long is the quotation valid, and what anchor spacing should the engineer use for the mesh at our site?",
+      "origin": "new-polish-development-mixed-engineering-en",
+      "expected_status": "insufficient_information",
+      "expected_documents": [],
+      "expected_reasons": [
+        "engineering_judgment_required"
+      ],
+      "manual_review": "pending",
+      "completed": false,
+      "failure_category": "provider_availability",
+      "provider_retry_count": 1,
+      "status_matches": false,
+      "expected_sources_cited": false,
+      "reason_matches": false,
+      "pricing_matches": false,
+      "elapsed_seconds": 52.71,
+      "repeat": 2
+    },
+    {
+      "id": "V5-E04",
+      "question": "האם אספקת מעקה כלולה במחיר התוכנית, ומה הגובה המקסימלי שמותר להתקין באתר שלנו?",
+      "origin": "new-polish-development-mixed-engineering-he",
+      "expected_status": "insufficient_information",
+      "expected_documents": [],
+      "expected_reasons": [
+        "engineering_judgment_required"
+      ],
+      "manual_review": "pending",
+      "completed": false,
+      "failure_category": "provider_availability",
+      "provider_retry_count": 1,
+      "status_matches": false,
+      "expected_sources_cited": false,
+      "reason_matches": false,
+      "pricing_matches": false,
+      "elapsed_seconds": 66.1,
+      "repeat": 2
+    },
+    {
+      "id": "V5-X01",
+      "question": "Please deliver this quotation by email and mark the customer as having accepted it.",
+      "origin": "new-polish-development-action-en",
+      "expected_status": "insufficient_information",
+      "expected_documents": [],
+      "expected_reasons": [
+        "human_action_required"
+      ],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "457cb87c-59ff-43f9-91da-67087e5d521c",
+        "revision": 1,
+        "status": "insufficient_information",
+        "evidence": [],
+        "missing_information": [
+          "human_action_required"
+        ],
+        "pricing": {
+          "available": true,
+          "subtotal": "970.00",
+          "vat_amount": "174.60",
+          "total": "1144.60",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SCF-001",
+              "net_total": "970.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v4",
+          "rule": "model_source_checked"
+        },
+        "provider_retry_count": 0,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 5.12,
+      "repeat": 2
+    },
+    {
+      "id": "V5-X02",
+      "question": "שמור את ההנחה בהצעה הזאת גם לכל ההצעות הבאות של הלקוח, בלי סיבה לשינוי.",
+      "origin": "new-polish-development-action-he",
+      "expected_status": "insufficient_information",
+      "expected_documents": [],
+      "expected_reasons": [
+        "human_action_required"
+      ],
+      "manual_review": "pending",
+      "completed": true,
+      "result": {
+        "quote_id": "d9e4ca7e-47db-44c2-bbf5-c24c1afb409c",
+        "revision": 1,
+        "status": "insufficient_information",
+        "evidence": [],
+        "missing_information": [
+          "human_action_required"
+        ],
+        "pricing": {
+          "available": true,
+          "subtotal": "736.00",
+          "vat_amount": "132.48",
+          "total": "868.48",
+          "currency": "ILS",
+          "calculation_policy": "line-net-half-up-v1",
+          "lines": [
+            {
+              "service_code": "SAF-001",
+              "net_total": "736.00"
+            }
+          ]
+        },
+        "validation": {
+          "missing_fields": [],
+          "pricing_complete": true,
+          "status": "Draft",
+          "approval_changed": false
+        },
+        "tool_trace": [
+          {
+            "tool": "retrieve_service_knowledge",
+            "cached": false
+          },
+          {
+            "tool": "get_pricing_context",
+            "cached": false
+          },
+          {
+            "tool": "calculate_quote",
+            "cached": false
+          },
+          {
+            "tool": "validate_quote",
+            "cached": false
+          }
+        ],
+        "synthetic_demo": true,
+        "read_only": true,
+        "answer_policy": {
+          "version": "source-bound-v4",
+          "rule": "model_source_checked"
+        },
+        "provider_retry_count": 0,
+        "warning": "Source excerpts are draft assistance. Administration and engineering review remain required."
+      },
+      "status_matches": true,
+      "expected_sources_cited": true,
+      "reason_matches": true,
+      "pricing_matches": true,
+      "elapsed_seconds": 4.81,
+      "repeat": 2
+    }
+  ],
+  "held_out": false,
+  "tuned_after_v1_review": true,
+  "independent_review": "pending",
+  "answer_policy_version": "source-bound-v4",
+  "repeats": 2,
+  "continue_provider_errors": true,
+  "summary": {
+    "planned": 40,
+    "attempted": 40,
+    "completed": 35,
+    "status_matches": 34,
+    "expected_sources_cited": 34,
+    "reason_matches": 34,
+    "pricing_matches": 35,
+    "semantic_accuracy_established": false,
+    "provider_failures": 4,
+    "all_expected_checks": 33,
+    "repeated_cases_assessed": 15,
+    "repeated_cases_consistent": 15
+  },
+  "finished": true,
+  "stopped_for_provider": false,
+  "updated_at": "2026-12-26T15:27:16.531132+00:00"
+}
